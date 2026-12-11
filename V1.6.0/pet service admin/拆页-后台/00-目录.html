@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN" data-lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>宠物服务 主后台 拆页目录 · 1.6.0</title><link rel="stylesheet" href="_deck.css"></head><body><div class="lang-switch" role="group" aria-label="Annotation language"><button type="button" data-l="zh" aria-pressed="true">中文</button><button type="button" data-l="en" aria-pressed="false">English</button><button type="button" data-l="both" aria-pressed="false">双语 / Both</button></div><header class="doc-header"><h1>1.6.0 宠物服务 · 主后台 拆页目录</h1><p>2026-12-12 已定稿（Hex 原话「主后台定稿拆页」）· 共 99 屏 · 一屏一个文件。研发先读整合稿 <code>../ui-admin-1-6-0-pet-services-integrated-v1.html</code> 的页头（研发执行说明、文案表、拍板记录只写在那里），再逐屏做。PRD：<code>../1-6-0宠物服务-后台prd.md</code>。共用文件：<code>_deck.css</code>（稿件外框样式）、<code>_admin-css.js</code>（后台样式，用来渲染每屏）。</p></header><section class="lane">
+  <h2><span class="zh">A · 菜单与权限</span><span class="en">A · Menu &amp; permissions</span></h2>
+  <p class="desc zh">AB-108。侧栏新增一级菜单「宠物服务」（界面不叫「团购」，代码和权限码用 petservice（Hex 12-12 改，原定 groupbuy）），下挂 7 个页面，按权限显示；角色页新增宠物服务权限组（14 个权限码），默认岗位按 PRD 2.9。</p>
+  <p class="desc en">AB-108. A new top-level sidebar menu "Pet services" (the UI never says "group buy"; code and permission codes use petservice (Hex 12-12; was groupbuy)) with 7 pages, each shown by permission. The role page gets a Pet services permission group (14 codes); default roles per PRD 2.9.</p>
+  
+  
+
+  <ul class="toc"><li><a href="A1-侧栏-宠物服务菜单.html">A1 · 侧栏·宠物服务菜单</a></li><li><a href="A2-角色编辑-宠物服务权限组.html">A2 · 角色编辑·宠物服务权限组</a></li><li><a href="A3-侧栏-客服账号.html">A3 · 侧栏·客服账号</a></li></ul></section><section class="lane">
+  <h2><span class="zh">B · 宠物服务配置</span><span class="en">B · Pet services config</span></h2>
+  <p class="desc zh">AB-100。新页面，一张表单：PawCoin 开关、沉淀资金两档预警阈值、预警接收人、默认佣金、QRIS 手续费率、结算周期（改后 7 天生效）、批次生成时间、各渠道转账手续费、各品类默认有效期与退款锁定小时；表单下方「修改记录」。</p>
+  <p class="desc en">AB-100. New page, one form: PawCoin switch, two held-funds alert thresholds, alert recipients, default commission, QRIS fee rate, payout cycle (takes effect 7 days after a change), batch time, transfer fee per channel, default validity and refund-lock hours per category; "Change history" below the form.</p>
+  
+  
+  
+  <ul class="toc"><li><a href="B1-配置页-+-修改记录.html">B1 · 配置页 + 修改记录</a></li><li><a href="B9-保存前确认.html">B9 · 保存前确认</a></li><li><a href="B2-保存成功.html">B2 · 保存成功</a></li><li><a href="B3-结算周期待生效.html">B3 · 结算周期待生效</a></li><li><a href="B8-撤销待生效周期-二次确认.html">B8 · 撤销待生效周期·二次确认</a></li><li><a href="B4-校验错误-不能保存.html">B4 · 校验错误·不能保存</a></li><li><a href="B5-预警接收人-飞书选人.html">B5 · 预警接收人·飞书选人</a></li><li><a href="B6-修改记录-空.html">B6 · 修改记录·空</a></li><li><a href="B7-只读-仅查看权限.html">B7 · 只读·仅查看权限</a></li></ul></section><section class="lane">
+  <h2><span class="zh">C · 门店与服务总览</span><span class="en">C · Stores &amp; services</span></h2>
+  <p class="desc zh">AB-101（含 AB-102 的门店原因记录）。门店列表 + 门店抽屉（宠物服务资料、商家资料核验、停止合作信息、服务与改价、最近 30 天预约统计、门店原因记录）；操作：下架 / 重新上架服务、暂停 / 恢复接单、改宠物服务资料、改收款账户、撤销门店原因判定。</p>
+  <p class="desc en">AB-101 (plus the store-fault records from AB-102). Store list + store drawer (pet-service profile, merchant verification, partnership status, services and price history, last-30-day booking stats, store-fault records). Actions: delist / relist a service, pause / resume intake, edit the profile, change the payout account, revoke a store-fault ruling.</p>
+  
+  
+  
+  <ul class="toc"><li><a href="C1-门店列表.html">C1 · 门店列表</a></li><li><a href="C2-门店列表-无结果.html">C2 · 门店列表·无结果</a></li><li><a href="C3-门店抽屉-资料与核验.html">C3 · 门店抽屉·资料与核验</a></li><li><a href="C4-门店抽屉-服务与改价记录.html">C4 · 门店抽屉·服务与改价记录</a></li><li><a href="C5-门店抽屉-门店原因记录.html">C5 · 门店抽屉·门店原因记录</a></li><li><a href="C6-门店抽屉-到期待停用.html">C6 · 门店抽屉·到期待停用</a></li><li><a href="C7-门店抽屉-已停用.html">C7 · 门店抽屉·已停用</a></li><li><a href="C8-下架服务-填原因.html">C8 · 下架服务·填原因</a></li><li><a href="C9-重新上架-二次确认.html">C9 · 重新上架·二次确认</a></li><li><a href="C10-暂停接单-原因.html">C10 · 暂停接单·原因</a></li><li><a href="C11-暂停接单-原因为空.html">C11 · 暂停接单·原因为空</a></li><li><a href="C12-恢复接单-备注.html">C12 · 恢复接单·备注</a></li><li><a href="C13-编辑宠物服务资料.html">C13 · 编辑宠物服务资料</a></li><li><a href="C14-改收款账户-二次确认.html">C14 · 改收款账户·二次确认</a></li><li><a href="C15-撤销门店原因判定.html">C15 · 撤销门店原因判定</a></li><li><a href="C16-只读-仅查看权限.html">C16 · 只读·仅查看权限</a></li></ul></section><section class="lane">
+  <h2><span class="zh">D · 场所页标识</span><span class="en">D · Places page labels</span></h2>
+  <p class="desc zh">AB-101。现有场所页 <code>/admin/places</code>：签约门店的场所在列表和抽屉显示「签约门店：{门店名}」，门店已停用的显示「已停止合作：{门店名}」；签约门店的场所不能在这里解除关联；下架签约门店的场所要二次确认。</p>
+  <p class="desc en">AB-101. Existing places page <code>/admin/places</code>: a contracted store's place shows "Contracted store: {name}" in the list and drawer; a deactivated one shows "Partnership ended: {name}". It can't be unlinked here; taking a contracted store's place down needs a confirm.</p>
+  
+  
+
+  <ul class="toc"><li><a href="D1-场所列表-签约门店标识.html">D1 · 场所列表·签约门店标识</a></li><li><a href="D2-场所抽屉-签约门店.html">D2 · 场所抽屉·签约门店</a></li><li><a href="D3-下架签约门店的场所-二次确认.html">D3 · 下架签约门店的场所·二次确认</a></li><li><a href="D4-场所抽屉-门店已停用.html">D4 · 场所抽屉·门店已停用</a></li></ul></section><section class="lane">
+  <h2><span class="zh">E · 订单与券、客服操作</span><span class="en">E · Orders, vouchers &amp; CS actions</span></h2>
+  <p class="desc zh">AB-102。新页面：按券码 / 订单号 / 用户 / 门店查询，按券状态、品类、付款方式、下单日期筛选；订单抽屉看全部日志。客服操作五种，都要填原因、二次确认、写审计：代用户退款、已核销券退款、撤销未到店标记、登记门店原因（只计次）这四种还要选门店原因编号 M1–M6 并传证据；撤销核销（超过 30 分钟）只填原因。</p>
+  <p class="desc en">AB-102. New page: search by voucher code / order no. / user / store; filter by voucher status, category, payment method, order date; the order drawer shows every log. Five CS actions, each needing a reason, a confirm and an audit entry. Four of them also need a store-fault code M1–M6 and evidence: refund for the user, refund a redeemed voucher, undo a no-show mark, log a store fault (count only). Undoing a redemption (after 30 min) needs only a reason.</p>
+  
+  
+  
+  <ul class="toc"><li><a href="E1-订单列表.html">E1 · 订单列表</a></li><li><a href="E2-查询无结果.html">E2 · 查询无结果</a></li><li><a href="E3-订单抽屉-订单与券.html">E3 · 订单抽屉·订单与券</a></li><li><a href="E4-订单抽屉-日志-滚动后.html">E4 · 订单抽屉·日志（滚动后）</a></li><li><a href="E5-代用户退款-商家原因.html">E5 · 代用户退款（商家原因）</a></li><li><a href="E6-已核销券退款.html">E6 · 已核销券退款</a></li><li><a href="E7-退款-二次确认.html">E7 · 退款·二次确认</a></li><li><a href="E8-M3-M4-二次确认.html">E8 · M3 / M4·二次确认</a></li><li><a href="E9-撤销核销-超过-30-分钟.html">E9 · 撤销核销（超过 30 分钟）</a></li><li><a href="E10-撤销未到店标记.html">E10 · 撤销未到店标记</a></li><li><a href="E11-已进批次-不能撤销.html">E11 · 已进批次·不能撤销</a></li><li><a href="E12-登记门店原因.html">E12 · 登记门店原因</a></li><li><a href="E13-登记门店原因-该券已计过.html">E13 · 登记门店原因·该券已计过</a></li><li><a href="E14-操作成功.html">E14 · 操作成功</a></li><li><a href="E15-缺原因编号或证据.html">E15 · 缺原因编号或证据</a></li><li><a href="E16-提交失败.html">E16 · 提交失败</a></li><li><a href="E17-只读-仅查看权限.html">E17 · 只读·仅查看权限</a></li><li><a href="E18-用户抽屉-宠物服务爽约次数.html">E18 · 用户抽屉·宠物服务爽约次数</a></li></ul></section><section class="lane">
+  <h2><span class="zh">F · 宠物服务退款打款</span><span class="en">F · Pet-service refund payouts</span></h2>
+  <p class="desc zh">AB-103。新页面，照电商退款打款页 <code>/admin/shop/refund-payouts</code> 做，页签和操作一致：待选去向 / 待打款 / 打款失败 / 已打款 / 已退 PawCoin / 注销用户。操作人不能是这张退款单的发起人（超管也不豁免）；导出 CSV。</p>
+  <p class="desc en">AB-103. New page copying the shop refund payouts page <code>/admin/shop/refund-payouts</code>, same tabs and actions: awaiting destination / to pay / failed / paid / refunded as PawCoin / deleted users. Whoever started a refund can't pay it out (super admin included); CSV export.</p>
+  
+  
+  
+  <ul class="toc"><li><a href="F1-待选去向.html">F1 · 待选去向</a></li><li><a href="F2-待打款.html">F2 · 待打款</a></li><li><a href="F3-打款失败.html">F3 · 打款失败</a></li><li><a href="F4-已打款.html">F4 · 已打款</a></li><li><a href="F5-已退-PawCoin.html">F5 · 已退 PawCoin</a></li><li><a href="F6-注销用户.html">F6 · 注销用户</a></li><li><a href="F7-退款单抽屉.html">F7 · 退款单抽屉</a></li><li><a href="F8-标记已打款.html">F8 · 标记已打款</a></li><li><a href="F9-标记失败.html">F9 · 标记失败</a></li><li><a href="F10-职责分离-不可操作.html">F10 · 职责分离·不可操作</a></li><li><a href="F11-只读-仅查看权限.html">F11 · 只读·仅查看权限</a></li><li><a href="F12-页签为空.html">F12 · 页签为空</a></li><li><a href="F13-导出-CSV.html">F13 · 导出 CSV</a></li><li><a href="F14-线下结案.html">F14 · 线下结案</a></li></ul></section><section class="lane">
+  <h2><span class="zh">G · 商家结算</span><span class="en">G · Merchant settlement</span></h2>
+  <p class="desc zh">AB-104。新页面：顶部「当前沉淀资金」（四项 + 合计占 Rp1 miliar 的进度条，两档变色，每 10 分钟刷新）；批次列表（自动生成；手动从门店抽屉「提前结算」）、批次详情、打款 / 失败 / 重新打款、结算调整、门店欠款「登记结清」、违规停用冻结打款、导出 xlsx（三张表）；越档时飞书机器人私聊预警。</p>
+  <p class="desc en">AB-104. New page: "Funds currently held" on top (four items + a bar of the total against Rp1 miliar, two warning colours, refreshed every 10 min); batch list (auto; manual "Settle early" from the store drawer), batch detail, mark paid / failed / pay again, adjustments, "Mark debt settled" for store debt, payouts frozen after a violation, xlsx export (three sheets); a Lark bot DM when a tier is crossed.</p>
+  
+  
+  
+  <ul class="toc"><li><a href="G1-结算页-沉淀资金正常-+-批次列表.html">G1 · 结算页·沉淀资金正常 + 批次列表</a></li><li><a href="G2-沉淀资金-越过第一档.html">G2 · 沉淀资金·越过第一档</a></li><li><a href="G3-沉淀资金-越过第二档.html">G3 · 沉淀资金·越过第二档</a></li><li><a href="G4-批次列表-空.html">G4 · 批次列表·空</a></li><li><a href="G5-批次详情-待打款.html">G5 · 批次详情·待打款</a></li><li><a href="G6-批次详情-已打款.html">G6 · 批次详情·已打款</a></li><li><a href="G7-标记已打款.html">G7 · 标记已打款</a></li><li><a href="G8-标记已打款-缺项.html">G8 · 标记已打款·缺项</a></li><li><a href="G9-打款失败-原因.html">G9 · 打款失败·原因</a></li><li><a href="G10-重新打款.html">G10 · 重新打款</a></li><li><a href="G11-结算调整.html">G11 · 结算调整</a></li><li><a href="G12-提前结算.html">G12 · 提前结算</a></li><li><a href="G13-提前结算-不生成.html">G13 · 提前结算·不生成</a></li><li><a href="G14-欠款批次详情.html">G14 · 欠款批次详情</a></li><li><a href="G15-登记结清.html">G15 · 登记结清</a></li><li><a href="G16-欠款已结清.html">G16 · 欠款已结清</a></li><li><a href="G17-违规停用-打款冻结.html">G17 · 违规停用·打款冻结</a></li><li><a href="G18-导出-超过-5-万行.html">G18 · 导出·超过 5 万行</a></li><li><a href="G19-飞书预警消息.html">G19 · 飞书预警消息</a></li><li><a href="G20-xlsx-导出-三张表.html">G20 · xlsx 导出·三张表</a></li><li><a href="G21-只读-仅查看权限.html">G21 · 只读·仅查看权限</a></li></ul></section><section class="lane">
+  <h2><span class="zh">H · BD 业绩表</span><span class="en">H · BD performance</span></h2>
+  <p class="desc zh">AB-105。新页面：周期 本周 / 本月 / 上月 / 自定义；每个 BD 一行四项指标（签约并上架商家数、核销交易额、带来的新用户数、活跃商家数）；点一行展开名下门店；导出 CSV。口径与商家 ops 的 BD 业绩页一致。</p>
+  <p class="desc en">AB-105. New page: period this week / this month / last month / custom; one row per BD with four metrics (stores signed and live, redeemed sales, new users brought, active stores); click a row to expand its stores; CSV export. Same definitions as the BD page in merchant ops.</p>
+  
+  
+
+  <ul class="toc"><li><a href="H1-BD-业绩表.html">H1 · BD 业绩表</a></li><li><a href="H2-展开门店明细.html">H2 · 展开门店明细</a></li><li><a href="H3-自定义周期.html">H3 · 自定义周期</a></li><li><a href="H4-无数据.html">H4 · 无数据</a></li></ul></section><section class="lane">
+  <h2><span class="zh">I · 预约超时待办</span><span class="en">I · Booking to-dos</span></h2>
+  <p class="desc zh">AB-106。新页面：提交超过 24 小时门店仍未处理的预约（门店、负责 BD、服务、用户、期望时间、已等多久、门店电话），操作「记录联系」（选方式、填备注，12-12 对齐商家 ops）；门店处理后自动移出。同时列出「用户 48 小时未处理商家改约」的预约（只看）。侧栏显示待办数。</p>
+  <p class="desc en">AB-106. New page: bookings a store hasn't handled 24 h after submission (store, BD, service, user, requested time, waiting time, store phone), with "Log contact" (method + note, aligned with merchant ops 12-12); they drop off once the store acts. Also lists bookings where the user hasn't answered a store's new time in 48 h (view only). Sidebar shows the count.</p>
+  
+  
+
+  <ul class="toc"><li><a href="I1-待办列表.html">I1 · 待办列表</a></li><li><a href="I2-记录联系.html">I2 · 记录联系</a></li><li><a href="I3-已联系后的行.html">I3 · 已联系后的行</a></li><li><a href="I4-用户-48-小时未处理改约.html">I4 · 用户 48 小时未处理改约</a></li><li><a href="I5-没有待办.html">I5 · 没有待办</a></li></ul></section><section class="lane">
+  <h2><span class="zh">J · 入口、跳转目标与成长体系</span><span class="en">J · Entry points, link targets &amp; growth</span></h2>
+  <p class="desc zh">AB-107。1.5.6 的跳转目标选择器（入口配置区、运营推送、运营弹窗、推广 banner 共用）加两类目标：「宠物服务门店列表」（可选品类）、「宠物服务门店」（搜索签约门店，暂停 / 停用标灰）；目标列表里指向已停用门店的行标红；成长体系配置页加「宠物服务」档位。</p>
+  <p class="desc en">AB-107. The 1.5.6 link-target picker (shared by the entry row, ops push, ops pop-up, promo banner) gains two targets: "Pet-service store list" (optional category) and "Pet-service store" (search contracted stores; paused / deactivated greyed). Rows pointing at a deactivated store turn red. The EXP config page gains a "Pet services" tier.</p>
+  
+  
+
+  <ul class="toc"><li><a href="J1-入口配置区-跳转宠物服务.html">J1 · 入口配置区·跳转宠物服务</a></li><li><a href="J2-banner-跳转宠物服务门店.html">J2 · banner·跳转宠物服务门店</a></li><li><a href="J2b-banner-跳转宠物服务某品类.html">J2b · banner·跳转宠物服务某品类</a></li><li><a href="J3-目标列表-门店已停用.html">J3 · 目标列表·门店已停用</a></li><li><a href="J4-成长体系-宠物服务档位.html">J4 · 成长体系·宠物服务档位</a></li></ul></section><script>
+(function(){var root=document.documentElement,btns=document.querySelectorAll('.lang-switch button');
+function set(l){root.setAttribute('data-lang',l);root.lang=l==='en'?'en':'zh-CN';btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false');});try{localStorage.setItem('deckLang',l);}catch(e){}}
+btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l);});});
+try{var s=localStorage.getItem('deckLang');if(s)set(s);}catch(e){}})();
+</script></body></html>
