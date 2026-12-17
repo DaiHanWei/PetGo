@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>D1 我的券·多个品类·长名字（手机） · 电商品类管理（网页商城）V1.6.2</title><link rel="stylesheet" href="_fonts.css"><link rel="stylesheet" href="_deck.css"></head>
+<body>
+<div class="lang-switch" role="group" aria-label="Annotation language"><button type="button" data-l="zh" aria-pressed="true">中文</button><button type="button" data-l="en" aria-pressed="false">English</button><button type="button" data-l="both" aria-pressed="false">双语 / Both</button></div>
+<div class="deck">
+<nav class="sp-nav"><a href="00-%E7%9B%AE%E5%BD%95.html">目录 / Index</a><a href="C3-%E5%B7%B2%E9%80%89%E4%B8%80%E4%B8%AA%E5%A4%A7%E7%B1%BB-%E6%89%8B%E6%9C%BA.html">← 上一屏 / Prev C3 已选一个大类·手机</a></nav>
+<section class="lane">
+  <div class="lane-title"><h2><span class="zh">D · 我的券·适用品类</span><span class="en">D · My coupons · category scope</span></h2><span class="lane-fr">AB-98</span><span class="lane-n"><span class="zh">1 屏</span><span class="en">1 frames</span></span></div>
+  <p class="desc zh">网页「我的券」（I6）券卡最后一行的适用范围，规则同 App D 泳道。第一步写的「第二步对照网页 I6 看」在这里补上。</p>
+  <p class="desc en">The scope line at the end of each card in web My Coupons (I6), same rule as App lane D. This is the "check against web I6 in step 2" item from step 1.</p>
+  <div class="flow zh"><em>主路径：</em>我的 <i>→ 我的券 →</i> <s>D1</s></div>
+  <div class="flow en"><em>Main path:</em> account <i>→ My coupons →</i> <s>D1</s></div>
+  <div class="frames">
+<div class="frame-card" id="D1">
+  <div class="tagrow"><div class="frame-tag"><span class="zh">D1 我的券·多个品类·长名字（手机）</span><span class="en">D1 My coupons · several categories · long names (mobile)</span></div></div>
+  <div class="phone-shell"><div class="scr"><div class="sb"><span>9:41</span><span><span class="ms f">signal_cellular_alt</span> <span class="ms f">wifi</span> <span class="ms f">battery_full</span></span></div><div class="url"><div><span class="ms">lock</span>tailtopia.id/akun/kupon</div></div><div class="body cI-pg st-brand"><div class="tb"><span class="bk"><span class="ms">chevron_left</span></span><h1>Kupon Saya</h1></div><div class="cI-rd"><div class="r"><div class="inp">PAYDAY25</div><span class="tk">Tukar</span></div></div><div class="cI-tb"><span class="on">Bisa dipakai (3)</span><span>Sudah dipakai</span></div><div style="padding:16px"><div class="cI-cp dd-ticket"><div class="amt">Rp 15.000</div><span class="cut"></span><div class="bd"><b>Promo perlengkapan rumah</b><p>min. belanja Rp 150.000</p><p>s/d 31 Jan 2027</p><p class="sc">Kategori Makan &amp; Minum, Pasir &amp; Kebersihan, Rumah &amp; Tidur, Obat Cacing</p></div></div><div class="cI-cp dd-ticket"><div class="amt">Rp 20.000</div><span class="cut"></span><div class="bd"><b>Diskon makanan anjing</b><p>min. belanja Rp 300.000</p><p>s/d 30 Jan 2027</p><p class="sc">Kategori Makanan</p></div></div><div class="cI-cp dd-ticket"><div class="amt">Gratis ongkir<small>Rp 15.000</small></div><span class="cut"></span><div class="bd"><b>Gratis ongkir</b><p>s/d 15 Jan 2027</p><p class="sc">Semua produk</p></div></div></div></div></div></div>
+  <p class="frame-cap zh"><span class="kd mod"><span class="zh">改现有</span><span class="en">Changed</span></span><span class="ref">AB-98 · AC63</span> · <b>原有模块全部保留</b>（照网页 I6：兑换区、两个 Tab、车票券卡）。券卡最后一行适用范围 <code>.sc</code> 规则同 App D1 / D2：显示接口给的品类名，多个用「, 」连接，<b>不限行数、全部显示</b>，卡片跟着变高（代码 <code>MyCouponCard</code> 现有行为，不改）。<b>后端下发</b>：网页请求带 <code>X-Client: web</code>，不按 <code>X-App-Version</code> 判成老版 App，直接拿新的品类 token 和新品类名，不会显示成老版的「Produk tertentu」（中文意思：指定商品）（AC63）。<b>本屏用长名字示例</b>（4 个品类）。电脑版（网页 I6 电脑）同规则，不另画。</p>
+  <p class="frame-cap en"><span class="kd mod"><span class="zh">改现有</span><span class="en">Changed</span></span><span class="ref">AB-98 · AC63</span> · <b>All existing blocks kept</b> (as web I6: redeem box, two tabs, ticket cards). The scope line <code>.sc</code> at the end of each card follows App D1 / D2: names from the API, joined with ", ", <b>no line limit, every name shown</b>; the card grows with it (existing <code>MyCouponCard</code> behaviour, unchanged). <b>Backend</b>: web requests carry <code>X-Client: web</code> and aren't judged as an old app by <code>X-App-Version</code>; they get the new category tokens and names, not the old-app "Produk tertentu" (selected products) (AC63). <b>Long-name sample</b> (4 categories). Desktop (web I6 desktop) uses the same rule; not drawn again.</p>
+</div>
+</div>
+</section>
+</div>
+<script>
+(function(){var root=document.documentElement,btns=document.querySelectorAll('.lang-switch button');
+function set(l){root.setAttribute('data-lang',l);root.lang=l==='en'?'en':'zh-CN';btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false');});try{localStorage.setItem('deckLang',l);}catch(e){}}
+btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l);});});
+try{var s=localStorage.getItem('deckLang');if(s)set(s);}catch(e){}})();
+</script>
+</body>
+</html>
