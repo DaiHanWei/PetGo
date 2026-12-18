@@ -1,8 +1,8 @@
 ---
 title: "Feed Combo Like"
-status: draft
+status: final
 created: 2026-12-11
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # PRD: TailTopia Pet App — Feed Combo Like (V1.6.2)
@@ -12,16 +12,17 @@ updated: 2026-12-15
 - **What this is:** on Feed cards, users can **press and hold** to send likes non-stop ("combo likes"), like tapping the screen in a live stream. Combo likes sit **on top of** the normal like:
   - The heart still gives 1 normal like per user, which can be undone.
   - Combo likes can't be taken back.
-  - Each user can send at most **50** combo likes per post.
+  - There's **no limit** on how many combo likes a user can send to a post (Hex, 2026-12-17).
   - The like count on a post shows normal likes + combo likes.
   - Ranking and heat keep counting **people**, not combo likes.
 
-  New users learn the gesture from a full-screen discovery overlay. Where long-press opens Report today (Home and Following cards), it now starts a combo instead; Report stays in the card's "⋯" menu.
+  New users learn the gesture from a full-screen discovery overlay. Where long-press opens Report today (Home, Following, topic and search cards), it now starts a combo instead; Report stays in the card's "⋯" menu.
 - **Who it is for:** product (Albar, Hex), backend and app developers, design (Ihsan, for the combo animation and the overlay), QA.
 - **Release:** V1.6.2 (planned 2026-12-31).
 - **Source:** Hex's handoff "Feed Combo Like (V1.6.2)" (2026-12-10, `Tailtopia-cowork/Task/1-6-2 Feed Combo Like handoff.md`), from Roadmap 1.6.2 "Feed 长按连击点赞" ("Feed long-press combo like"). The agreed direction (handoff §2) is kept as is. Albar decided the handoff's 10 open points and added the discovery overlay (coaching session, 2026-12-11 to 12-14). Appendix D maps each open point to its answer.
-- **Code baseline:** Hex checked `petgo-platform` `origin/dev_1.5.6` (`d988164e3`, 2026-12-10). Albar has no code access: every code fact in §4 comes from Hex's handoff or the PetGo docs (main `13a7d2e`). `[DEV]` re-check against `dev_1.6.0` if it exists when development starts.
+- **Code baseline:** `petgo-platform` `origin/dev_1.6.0` (`3f3609643`, checked 2026-12-17). Facts in §4 marked "code" were checked there; the first draft used `dev_1.5.6` and the PetGo docs.
 - **Numbering:** **FR-456 to FR-466**, **AB-130**, **AC1 to AC85** (ACs added after the numbering was fixed carry a letter, e.g. AC4a). Reserved but unused: FR-467 to FR-469 and AB-131 to AB-134. At final, grep the repo for these IDs and write back the next free number.
+- **Merge order:** the home feed ranking branch merges **first**. This branch then changes its "people who liked" count to likers (FR-464), because that branch counts `content_likes` rows only and would miss people who un-liked but still have combo likes.
 - **Same-release dependency:** the V1.6.2 home feed ranking change also ships in this release. It scores engagement as likes + comments **counted once per person**. For that count, "people who liked" = **likers** as defined in §3: users with a normal like, plus users with at least 1 combo like (even if they later un-liked). Combo likes themselves never add to it (FR-464).
 - **Data meaning changes:** from V1.6.2, `content_likes` rows = normal likes only, and the post's like count = normal + combo. Any query or report that counts `content_likes` rows counts normal likes, not the like count users see (FR-459, FR-464).
 - **Algorithm docs:** this PRD changes what "likes" means for every ranking. Appendix C has the lines to add to `PetGo/2.数据算法/`; Hex commits them, because Albar can't push.
@@ -41,7 +42,7 @@ Two risks shape the design:
    - ranking keeps counting people (FR-464);
    - normal likes and combo likes are kept separate, so un-liking removes exactly the 1 normal like (FR-457);
    - users are told once that combo likes can't be taken back (FR-461);
-   - the liker list always explains the number, because its "×N" badges add up to the count (FR-463).
+   - the liker list always explains the number, because its "×N" badges show where the extra likes come from (FR-463).
 2. **A hidden gesture goes unused.** Nobody discovers press-and-hold on their own. So a discovery overlay teaches it (Albar, 2026-12-14).
 
 **Rejected alternative (Hex, 2026-12-10; don't bring it back):** a single like type where a user sends 30 combo likes, then un-likes, and the count drops by 1 while the other 29 stay silently. It was rejected for three reasons:
@@ -61,14 +62,14 @@ This number frames SM-1 and SM-4.
 - **Persona:** Putri, 24, a cat owner in Bandung who scrolls TailTopia most evenings.
 - **Entry:** she updates to V1.6.2 and opens Home.
 - **Path:**
-  1. On her first Home Feed visit the screen dims. One card lights up, and a hand animation shows a press-and-hold with hearts streaming up, with the line "Suka banget? Tahan aja! Tekan lama foto atau ❤️ buat kirim like beruntun". She taps "Oke" (FR-460).
+  1. On her first Home Feed visit the screen dims, and a hand animation in the middle shows a press-and-hold with hearts streaming up, with the line "Suka banget? Tahan aja! Tekan lama foto atau ❤️ buat kirim like beruntun", and a second line saying combo likes can't be taken back. She taps "Oke" (FR-460).
   2. A few cards later she sees Dimas' corgi wearing a tiny raincoat, with 21 likes. She presses and holds the photo.
   3. The heart button lights up (her 1 normal like), and hearts stream from her finger while a counter climbs +1, +2 … +30. The like count on the card climbs with it.
   4. She lifts her finger. A small bubble by the heart says "+30 like terkirim" and "Like beruntun nggak bisa ditarik lagi ya", and fades by itself (FR-461).
 - **Climax:** the card now shows 52 likes, 31 more than before she started. She can see that she gave a lot, not just one.
 - **Resolution:** her 31 likes (1 normal + 30 combo) are saved, even if she closes the app right away (FR-459).
 - **Edge cases:**
-  - If she keeps holding until 50, nothing more is sent, and the animation tells her she's at the maximum (FR-458, OQ-2).
+  - However long she holds, likes keep being added; there's no maximum (FR-458).
   - If she presses and holds her **own** post, nothing happens (FR-456).
 
 **UJ-2. Putri changes her mind about the heart, not the combo.**
@@ -98,20 +99,19 @@ This number frames SM-1 and SM-4.
 **UJ-6. Sari from Ops checks whether a post's likes are real.**
 - **Path:**
   1. Sari opens a post in admin Content management.
-  2. The detail drawer shows "Likes: 312 (normal 9 · combo 303) · People: 9" (AB-130).
+  2. The detail drawer shows "312", "normal 9 · combo 303", "People: 9" (AB-130).
 - **Resolution:** she can tell a popular post from one pushed up by a few fans.
 
-**Edge case (Report habit):** some Home and Following users long-press a card to report it. After the update, that gesture sends combo likes instead, and they can't be taken back. If the post is one they wanted to report, the author also gets "X mengirim N like ke postinganmu" for it. Reporting the post afterwards doesn't remove those combo likes. Albar accepted this cost: no notice is added, because Report is rare and "⋯" is on Home and Following cards (2026-12-14). SM-C1 and SM-C2 watch it.
+**Edge case (Report habit):** some users long-press a card to report it. After the update, that gesture sends combo likes instead, and they can't be taken back. If the post is one they wanted to report, the author also gets "X mengirim N like ke postinganmu" for it. Reporting the post afterwards doesn't remove those combo likes. Albar accepted this cost: no notice is added, because Report is rare and "⋯" is on every card that loses it (2026-12-14). SM-C1 and SM-C2 watch it.
 
 ## 3. Glossary
 
 | Term | Meaning |
 |---|---|
-| **Normal like** | The existing like: 1 per user per post, toggled with the heart button, added by double tap, or turned on by a long-press (a combo start, or a hold at the cap). Can be undone. Stored as a `content_likes` row, as today. |
+| **Normal like** | The existing like: 1 per user per post, toggled with the heart button, added by double tap, or turned on by a long-press (a combo start). Can be undone. Stored as a `content_likes` row, as today. |
 | **Combo like** | One like sent by pressing and holding. Per user per post, combo likes only go up, never down. Stored outside `content_likes` (FR-459). |
-| **Combo** | One continuous press-and-hold that sends **at least 1** combo like, from the first combo like to finger up (or cancel). A hold that sends 0 combo likes (released before the first one, or started at the cap) isn't a combo: it doesn't stop the overlay, show the notice or count for SM-1. "Sent" means the server accepted at least 1. |
-| **Combo cap** | The most combo likes one user can send to one post: **50**. Normal likes don't count toward it. |
-| **My combo total** | The viewer's own combo likes on a post (0–50). |
+| **Combo** | One continuous press-and-hold that sends **at least 1** combo like, from the first combo like to finger up (or cancel). A hold from which the server accepts nothing isn't a combo: it doesn't stop the overlay, show the notice or count for SM-1. "Sent" means the server accepted at least 1. |
+| **My combo total** | The viewer's own combo likes on a post (0 or more, no maximum). |
 | **Like count** | The number shown on the card and post = normal likes + combo likes. Same field old apps read. |
 | **Liker** | A person who has a normal like **or** at least 1 combo like on the post. Ranking and heat count likers. |
 | **New liker in a window** | A user whose **earliest** like on the post (normal or combo) falls inside the window. Re-liking after an un-like doesn't make someone new. Per-topic figures add up over the topic's posts. |
@@ -119,7 +119,7 @@ This number frames SM-1 and SM-4.
 | **Combo counter** | The running "+N" shown during a combo: the user's total combo likes on this post so far. |
 | **Discovery overlay** | Full-screen dimmed guide that teaches the gesture (FR-460). |
 | **Combo notice** | One-time bubble after the first combo: how many combo likes the user has sent to this post, and that they can't be taken back (FR-461). |
-| **Supported surface** | A card type where combo works (FR-456). |
+| **Supported surface** | A card type or page where combo works (FR-456). |
 
 ## 4. What exists today
 
@@ -128,17 +128,17 @@ Sources: Hex's handoff §3 (code, `dev_1.5.6`) and PetGo docs (main `13a7d2e`).
 | Item | Today |
 |---|---|
 | Like model | Liked / not liked per user per post (`post_like_state.dart`, `PostLikeStore.toggle`). The API is `POST/DELETE /api/v1/content-posts/{id}/like` and is idempotent. Rows live in `content_likes`; automated likes are flagged `is_automated`. There's no per-user count. |
-| Double-tap like | Works on Home Discover, Home Following, topic feed, search result and Diary cards, image area only (PetGo docs). Not on promo cards, text-only cards, post detail or the lightbox. Double tap only likes, never un-likes. The tap window is 220 ms (`post_image_tap_area.dart` + `feed_tap_arbiter.dart`). Liking your own post sends no notification. |
-| Long-press | Code (handoff): only `home_page.dart` and `following_tab_view.dart` pass `onLongPressItem: openReport(...)` through `feed_view.dart` and `masonry_card.dart` down to `post_image_tap_area.dart`. So long-press opens Report on **Home and Following** cards. "⋯" opens Report via `onMoreItem` on those two tabs. Long-press cancels a pending single tap. `[DEV]` What long-press does today on topic, search and Diary cards, and whether they have "⋯" (OQ-4). |
+| Double-tap like | Code: works on the image area of feed cards (Home Discover, Home Following, topic feed, search results), Diary cards **and post detail** (added in V1.5.4; a single tap there opens the lightbox). Not on promo cards, text-only cards or the lightbox. No minimum visible size. Double tap only likes, never un-likes. The tap window is 220 ms (`post_image_tap_area.dart` + `feed_tap_arbiter.dart`). Liking your own post sends no notification. |
+| Long-press | Code: long-press opens Report on **Home Discover, Home Following, topic feed and search result** cards, on both the image and the text below it (`masonry_card.dart`). All four also have "⋯" → Report. Diary cards and post detail images have no long-press action today. Long-press uses Flutter's default, 500 ms, the same on iOS and Android, and cancels a pending single tap. The browsing-history list ("Riwayat") has its own long-press menu and no double tap; it isn't touched. |
 | Like animation | `like_effect_overlay.dart`, `assets/rive/like.riv`: artboard `LikeOverlay`, state machine `Like`, trigger `burst`, event `landed`. A heart flies from the finger to the heart button, the button bounces, and there's a light haptic. |
 | iOS memory lesson | V1.5.4 crash: each `RiveWidget` holds about 3 card-sized GPU surfaces. 23 likes ≈ 533 MB, and iOS killed the app. Fix: create the Rive scene only while playing, and release it about 1 s after. |
 | Guest | Guest double tap opens the login prompt, with no animation and no haptic. The like isn't applied after login (`entrySource = double_tap_like`). |
-| Like count format | ≥ 10,000 shown abbreviated with "K" (e.g. 12,345 → "12.3K"; `[DEV]` confirm today's exact rounding). The like state is held once per post and written back to every list. |
-| Liker list | Tap the count to open it. One row per person. Automated likers appear in it. |
-| Like notification | Merges while unread: "{0} menyukai postinganmu" / "{0} dan {1} lainnya menyukai postinganmu" (key `LIKE:POST:{id}`). Once read, a new like starts a new notification. At most 1 push per post per 10 min. Un-liking doesn't roll back notifications. The "Suka" push switch (type `CONTENT_LIKED`) controls push only; the in-app list still updates. |
+| Like count format | A post's like count is shown in full, not shortened (code). The app already has a shortener, `formatCompactCount`, used for profile numbers: below 1,000 the full number; from 1,000 "K", from 1,000,000 "M"; one decimal, rounded down; decimal comma in Indonesian ("1,2K"), point in English ("1.2K"). The like state is held once per post and written back to every list. |
+| Liker list | Tap the count to open it. One row per person, newest first. Automated likers appear in it. Deactivated users and users the viewer has blocked are left out, but their likes stay in the count (code). |
+| Like notification | Merges while unread: "{0} menyukai postinganmu" / "{0} dan {1} lainnya menyukai postinganmu" (key `LIKE:POST:{id}`). Once read, a new like starts a new notification. At most 1 push per post per 10 min. Un-liking doesn't roll back notifications. The text is rendered by the server in id / en / zh. The "Suka" push switch (type `CONTENT_LIKED`) controls push only; the in-app list still updates. |
 | Ranking and heat | Home feed: the interaction score, the quality old-post pool and the 3-day "already interacted" filter all use likes (today a like-row count). The V1.6.2 change counts likes + comments once per person. Topic heat and Topic Populer count like rows. Pet recommendation and ops-activity heat count real people. Follow suggestions rank by likes received in the last 30 days. |
-| Other like counters | Growth points `LIKE_GIVEN` / `LIKE_RECEIVED`: once per person per post, for life. Others: the first-like milestones, newbie tasks ② and ④, the daily report like row, and profile "Suka" (the total likes a user's posts have **received**). |
-| Admin | The Content management list has a like-count column. The detail drawer shows likes / comments / views. |
+| Other like counters | Growth points `LIKE_GIVEN` / `LIKE_RECEIVED`: once per person per post, for life; un-liking takes them back. Others: the first-like milestones, newbie tasks ② and ④, the daily report like row, and profile "Suka" (the total likes a user's posts have **received**). |
+| Admin | The Content management list has a like-count column. It can't be sorted by likes. With "按点赞时间" (by like time) selected, the column shows likes given inside the chosen dates instead, without automated likes, and rows are ordered by it. The CSV export has the same numbers. The detail drawer shows likes / comments / views. |
 | Website | Shows no posts and no like counts (shop only). |
 | Old apps | `minSupportedVersion` is never raised except for security or data-incompatibility problems. The server knows each user's app version from `users.last_app_version`. |
 
@@ -146,41 +146,45 @@ Sources: Hex's handoff §3 (code, `dev_1.5.6`) and PetGo docs (main `13a7d2e`).
 
 ### FR-456: Combo gesture
 
-**Where it works (supported surfaces):** Home Discover, Home Following, topic feed, search result and Diary cards. These are the card types where double tap works today, and on them combo also works on text-only cards via the heart (Albar, 2026-12-14). Not on promo cards, post detail or the lightbox. `[DEV]` Topic, search and Diary cards may have no long-press handler today. If so, it's added there for combo. `[DEV]` List the card media types in these feeds (single photo, multi-photo, video if any); video cards follow the image-area rule unless dev flags a conflict.
+**Where it works (supported surfaces):** Home Discover, Home Following, topic feed, search result and Diary cards, and **post detail** (Hex, 2026-12-17), i.e. everywhere double tap works today. On the cards, combo also works on text-only cards via the heart (Albar, 2026-12-14). Not on promo cards or the lightbox.
+- **Post detail:** long-press the photo, or the heart in the bottom bar. Tapping the photo still opens the lightbox, and swiping between photos works as today. The rules are the same as on cards; detail pages of text-only posts use the heart only.
+
+Diary cards have no long-press today; it's added there for combo. `[DEV]` List the card media types in these feeds (single photo, multi-photo, video if any); video cards follow the image-area rule unless dev flags a conflict.
 
 **How a combo starts:**
 - Long-press the card's **image area**, or long-press the card's **heart button**.
 - On text-only cards (which have no double tap), only the heart button starts a combo. A long-press on the text body does nothing (Albar, 2026-12-14).
 - Tap and double tap work as today: tapping the heart toggles the normal like, and double-tapping the image adds a normal like. Lifting the finger after a long-press on the heart is **not** a tap: it never toggles the heart.
-- **No minimum visible size** (Albar, 2026-12-15): a combo starts on any visible part of the image or heart button, however little of the post is on screen, the same as double tap. `[DEV]` Confirm that today's double tap has no minimum.
-- The long-press threshold is the platform default. `[DEV]` Give the value. If it differs between iOS and Android, use one value on both.
+- **No minimum visible size** (Albar, 2026-12-15): a combo starts on any visible part of the image or heart button, however little of the post is on screen, the same as double tap.
+- The long-press threshold is 500 ms on iOS and Android, as today (Flutter's default).
+- **Heart button touch area:** on feed cards the heart's touch area is only about 20 × 20 dp today, too small to hold comfortably. Enlarge the long-press area to about 44 × 44 dp without moving anything on the card; it must not cover the like count, which opens the liker list. `[DEV]`
 
 **While holding:**
 1. **Heart:** when the long-press is recognised, if the heart is off it turns on. That is the user's 1 normal like (count +1).
-2. **Combo likes:** the first combo like is added the moment the long-press is recognised (t0), then one every **125 ms** (8 per second) while the finger stays down, until the combo cap. After holding t seconds past t0, the combo has sent floor(t × 8) + 1. From 0, the cap of 50 is reached about 6 s after t0 (Albar, 2026-12-14). 50 was chosen so a full combo is a short, satisfying hold while one fan can't move a post's count without limit (SM-C3). For scale: real users' posts get 1.39 likes on average in their first 48 hours (11-23 to 12-04, Feed Ranking PRD), so one fan can add up to 51 to a post that usually gets 1 or 2.
+2. **Combo likes:** the first combo like is added the moment the long-press is recognised (t0), with no extra delay (Hex, 2026-12-17), then one every **125 ms** (8 per second) for as long as the finger stays down. There's no maximum (Hex, 2026-12-17). After holding t seconds past t0, the combo has sent floor(t × 8) + 1: about 49 after 6 s, about 481 after 1 minute. For scale: real users' posts get 1.39 likes on average in their first 48 hours (11-23 to 12-04, Feed Ranking PRD), so one fan can lift a post's shown count far above other posts. That's accepted, because ranking counts people (FR-464); SM-C3 watches it.
 3. **On screen:** the combo animation plays, the combo counter shows "+N" (my combo total on this post, continuing from earlier combos), and the card's like count rises in real time.
 4. **Haptics:** a haptic pattern plays, following the system haptics setting. `[DESIGN]` Ihsan suggests the pattern with the animation (Appendix B); not one strong pulse per like.
 
 **A combo ends when:**
 - the finger lifts
-- the finger moves enough to start a scroll (vertical feed scroll or a horizontal swipe on a multi-photo card). `[DEV]` Set the distance, the same on iOS and Android, and no smaller than the platform's own scroll threshold, so a small wobble during a 6-second hold doesn't end the combo.
+- the finger moves enough to start a scroll (vertical feed scroll or a horizontal swipe on a multi-photo card). `[DEV]` Set the distance, the same on iOS and Android, and no smaller than the platform's own scroll threshold, so a small wobble during a long hold doesn't end the combo.
 - the post moves and the finger is no longer on its image or heart button, e.g. a photo above it finishes loading and pushes it down (Albar, 2026-12-15). If the finger is still on the image or heart button, the combo continues.
 - the app goes to the background or a system dialog appears
 
 Combo likes already added stay.
 
-**Love meter position** (Albar, 2026-12-15; sizes from UI step 3, `[DESIGN]` may fine-tune them):
-- **Holding the image** (meter 76 dp wide): its centre is about 84 dp above the finger. If it doesn't fit between the top bar and the finger, it shows the same distance below the finger.
-- **Holding the heart button** (meter 60 dp wide): its centre is about 112 dp above the heart button and 24 dp to its right. On a text-only card it is about 64 dp above and 102 dp to the right, so it doesn't cover the author row.
-- **Near a screen edge:** the meter and the at-cap line always stay whole, at least 8 dp from the left and right edges. They shift sideways when the finger is too close to an edge.
+**Combo counter position** (Albar, 2026-12-15; sizes come from the example in the UI deck, the designer's file may change them):
+- **Holding the image** (counter 76 dp wide): its centre is about 84 dp above the finger. If it doesn't fit between the top bar and the finger, it shows the same distance below the finger.
+- **Holding the heart button** (counter 60 dp wide): its centre is about 112 dp above the heart button and 24 dp to its right. On a text-only card it is about 44 dp above and 102 dp to the right, so it doesn't cover the author's name. With only one line of text it may cover part of the type tag while the finger is down; that's accepted (Hex, 2026-12-17).
+- **Near a screen edge:** the counter always stays whole, at least 8 dp from the left and right edges. It shifts sideways when the finger is too close to an edge.
 
 **When only part of the post is visible** (Albar, 2026-12-15):
-- **Layer:** the combo animation and the love meter (the counter; see Cross-cutting) are drawn above the feed, so the edge of the image or card never cuts them. They stay between the top bar and the bottom bar and never cover either.
+- **Layer:** the combo animation and the combo counter are drawn above the feed, so the edge of the image or card never cuts them. They stay between the top bar and the bottom bar and never cover either.
 - **Heart button not visible** (e.g. under the bottom bar): the stream only rises. Nothing flies into the heart button.
 
 **Who can't combo:**
 - **Own post:** long-pressing your own post's image or heart does nothing. The heart still toggles your 1 normal like (Albar, 2026-12-14).
-- **Guests:** long-press opens the login prompt. There's no animation or haptic, and nothing is applied after login, the same as guest double tap today (Albar, 2026-12-14). Tracking `entrySource = combo_like`.
+- **Guests:** long-press opens the login prompt. There's no animation or haptic, and nothing is applied after login, the same as guest double tap today (Albar, 2026-12-14). Tracking: FR-466.
 - **Automated (virtual) accounts** never send combo likes. The server rejects combo requests from them.
 - **Screen reader on** (TalkBack / VoiceOver): long-press doesn't start a combo. The heart and "⋯" work as today, and no combo notice is shown (Albar, 2026-12-14).
 
@@ -188,10 +192,11 @@ Combo likes already added stay.
 
 **Gestures:** only one combo at a time. A second finger on another card is ignored (PRD rule, to keep one animation and one request stream at a time).
 
-**Report** (Albar, 2026-12-14):
-- Wherever long-press opens Report today (Home and Following per the code), it now starts a combo instead. Report stays in "⋯".
-- Clicks to report on Home and Following: before, long-press → Report (1 gesture). After, "⋯" → Report (2 taps).
-- `[DEV]` Before development, list each supported card type's Report entry (long-press, "⋯", post detail). If removing long-press would leave a card type with no Report entry on the card, Report on that type stays reachable from post detail only. No new "⋯" button is added in this release (OQ-4).
+**Report** (Albar, 2026-12-14; list checked in code 2026-12-17):
+- On Home Discover, Home Following, topic and search cards, long-press no longer opens Report. On the image it starts a combo; on the text below the image it does nothing. Report stays in "⋯", which all four have.
+- Diary cards have no long-press Report today, so nothing is lost there.
+- Steps to report: before, long-press → Report (1 gesture). After, "⋯" → Report (2 taps).
+- People who are used to long-pressing to report may send likes by mistake. Accepted, with no extra hint (Hex, 2026-12-17).
 
 **Acceptance**
 - **AC1** Not-liked post (count 10). Hold the image for 2 s after the long-press is recognised → heart on; combo counter +17 (±1); count 28 (±1) (10 + 1 normal + 17 combo).
@@ -199,16 +204,17 @@ Combo likes already added stay.
 - **AC3** Not-liked post. Hold the heart button 2 s, then lift → heart stays on; no un-like request is sent.
 - **AC4** Hold, and the post moves so the finger is no longer on its image or heart button, or a system dialog appears → combo ends; likes already added stay.
 - **AC4a** Hold, and the post moves a little but the finger is still on its image → combo continues.
-- **AC4b** Only a thin strip of the image shows below the top bar. Hold it → combo starts; the love meter shows whole, below the finger; nothing covers the top bar.
-- **AC4c** Only a thin strip of the image shows above the bottom bar, with the heart button hidden. Hold it → combo starts; the love meter shows whole, above the finger, not cut at the image edge; the stream rises and nothing flies down to the heart button.
-- **AC4d** Hold the image 10 dp from the left or right screen edge → the love meter and the at-cap line show whole, at least 8 dp from the edge.
+- **AC4b** Only a thin strip of the image shows below the top bar. Hold it → combo starts; the combo counter shows whole, below the finger; nothing covers the top bar.
+- **AC4c** Only a thin strip of the image shows above the bottom bar, with the heart button hidden. Hold it → combo starts; the combo counter shows whole, above the finger, not cut at the image edge; the stream rises and nothing flies down to the heart button.
+- **AC4d** Hold the image 10 dp from the left or right screen edge → the combo counter shows whole, at least 8 dp from the edge.
 - **AC5** Tap the heart → normal like toggles exactly as today; no combo starts.
 - **AC6** Hold on own post → nothing is sent and no animation plays; tapping own heart still toggles the normal like.
 - **AC7** Guest holds a card → login prompt; after logging in the post is not liked.
 - **AC8** Hold, then start scrolling → combo stops; likes added before the scroll stay.
-- **AC8a** Hold for 6 s while the finger wobbles less than the scroll distance dev set → the combo continues to the cap.
-- **AC9** Long-press on a Home or Following card → combo, not Report; "⋯" → Report still works.
-- **AC10** Long-press on a topic, search or Diary card image → combo. Report is still reachable for that card type, from "⋯" or post detail, as listed by dev.
+- **AC8a** Hold for 6 s while the finger wobbles less than the scroll distance dev set → the combo continues.
+- **AC9** Long-press the image of a Home, Following, topic or search card → combo, not Report; long-press its text → nothing; "⋯" → Report still works on all four.
+- **AC10** Long-press a Diary card image on someone else's Diary → combo.
+- **AC10a** Post detail: long-press the photo → combo, and lifting doesn't open the lightbox; tap the photo → lightbox as today; hold the bottom-bar heart → combo; swipe to the next photo → no combo.
 - **AC11** Text-only card: hold the heart → combo; hold the text → nothing.
 - **AC12** Two fingers on two cards → only the first card gets combo likes.
 - **AC13** A combo request from an automated account → rejected; nothing stored.
@@ -217,11 +223,12 @@ Combo likes already added stay.
 
 ### FR-457: Like count and heart rules
 
-- **Like count** = normal likes + combo likes, everywhere the app shows a post's like count, in the same format as today (≥ 10,000 → e.g. "12.3K").
+- **Like count** = normal likes + combo likes, everywhere the app shows a post's like count.
+- **Format:** shorten it with the existing `formatCompactCount` (§4), because combo likes make big numbers common: 1,306 → "1,3K" in Indonesian, "1.3K" in English. Today it isn't shortened, so this changes every place that shows it. The "×N" badge (FR-463) and `{n}` in notifications (FR-462) use the same format. **The combo counter and the notice (FR-461) show the full number** ("+1.284"; EN "+1,284"), so the user sees it rise on every tick and the two always match.
 - **Un-like** (tap the heart while it's on) removes only the 1 normal like. Count −1. Combo likes stay.
 - **Like again** after un-liking adds 1 normal like (count +1). Combo likes are unchanged.
 - **One shared state:** after a combo, every list showing that post (Home, Following, topic, search, Diary, post detail) shows the same heart state, count and my combo total, the same way the like state is shared today.
-- **What the app gets from the server:** every post payload that carries the like state also carries **my combo total** (0 for guests). The combo cap comes from the server (in the like-state response or app config), never hard-coded in the app. `[DEV]` Choose where.
+- **What the app gets from the server:** every post payload that carries the like state also carries **my combo total** (0 for guests).
 - **Profile "Suka":** the total includes combo likes, because it adds up the like counts users see (Albar, 2026-12-14).
 
 **Acceptance**
@@ -230,26 +237,23 @@ Combo likes already added stay.
 - **AC18** After a combo on Home, open the same post from her profile → same count, heart state and my combo total.
 - **AC19** Putri has 30 combo likes from yesterday. She reopens the app and holds the same post → the counter starts at +31.
 - **AC20** Dimas' profile "Suka" before Putri's combo is 100 → after her 1 normal + 30 combo, it shows 131.
+- **AC20a** A post with 1,306 likes shows "1,3K" in Indonesian and "1.3K" in English; 999 shows "999". While holding, the combo counter shows "+1.284" (EN "+1,284"), and so does the notice.
 
-### FR-458: Combo cap (50)
+### FR-458: No combo limit, server-side speed limit
 
-- The server enforces **at most 50 combo likes per user per post**. The 1 normal like is separate, so a user's maximum on one post is 51.
-- **The cap is atomic:** it holds per (user, post) across every hold, every device and every overlapping request. Stored total = min(cap, stored + accepted). Two phones holding at once can't go past 50.
-- The app stops locally at the cap it got from the server (FR-457); the server stays the judge.
-- **At the cap during a hold:** no more combo likes are sent and the counter stops at "+50". What the animation does is **OQ-2** `[Hex]`. Albar recommends the animation keeps playing as the designer intends, as long as the user can tell nothing more is being added (designer brief "Mencapai batas").
-- **Starting a new hold at the cap:**
-  - No combo likes are added.
-  - The same "at cap" state shows briefly.
-  - If the heart was off, it still turns on, because the normal like isn't part of the cap.
-- **Changing the cap:** it isn't editable in admin. Changing it needs a server config change (OQ-3 `[Hex]`; Albar recommends keeping it fixed at 50). If the cap is ever lowered, existing totals above it are kept; those users just can't add more.
+- **No limit:** a user can send any number of combo likes to one post, in one hold or many (Hex, 2026-12-17). The app never stops a hold by itself, and there is no "maximum reached" state or text.
+- **Speed limit (against scripts):** the server accepts on average at most **8 combo likes per second per account**, measured with **server time** across all posts, holds and devices. A hand holding the screen never reaches this limit.
+  - It works as an allowance that refills at 8 per second and holds at most **4,800** (10 minutes of holding), so likes held back while offline still arrive in one go. `[DEV]` Both numbers are server config; confirm the second one.
+  - Likes above the allowance are dropped silently, and the count corrects itself (FR-459).
+- **Adding is atomic:** overlapping requests for the same (user, post) all count, and none is lost or counted twice.
+- `[DEV]` Store combo totals and the post's like count in a type that can't overflow.
 
 **Acceptance**
-- **AC21** Hold until the counter reaches 50 → the counter stays at +50; the server holds exactly 50 combo likes for that user on that post.
-- **AC22** Combo at 50, heart off → hold → heart turns on (count +1); my combo total stays 50; the at-cap state shows.
-- **AC23** Combo at 50, heart on → hold → the at-cap state shows; nothing is sent.
-- **AC24** A forged request asks for 70 combo likes → the server stores 50.
-- **AC25** Five parallel forged requests with different hold ids, each claiming 50 → the server stores 50.
-- **AC26** Two devices on the same account hold the same post at the same time for 6 s → server total ≤ 50, and both devices settle to the same count.
+- **AC21** Hold for 60 s → the counter keeps rising the whole time and reaches about +481 (±8); the server total equals the counter.
+- **AC22**, **AC23** (removed 2026-12-17 with the limit of 50)
+- **AC24** A forged request with a new hold id claims 100,000 combo likes over a reported hold of 4 hours, from an account with a full allowance → the server stores 4,800.
+- **AC25** A script sends forged combo requests non-stop for 10 minutes from an account with a full allowance → at most 9,600 are stored in total (4,800 allowance + 600 s × 8).
+- **AC26** Two devices on the same account hold the same post at the same time for 6 s → the server total is the sum of both holds, and both devices settle to the same count.
 
 ### FR-459: Storing and sending combo likes
 
@@ -261,7 +265,7 @@ Combo likes already added stay.
 **Sending**
 - The app adds combo likes up locally and sends them **when the finger lifts**, and also **every ~2 s during a long hold**. It doesn't send one request per like (Albar, 2026-12-14).
 - **Each request carries a hold id + the running total for that hold.** The server applies only what's new for that hold id: max(0, running total − already applied for that hold). So a request sent twice, or a periodic send overlapping the lift send, is counted once.
-- **Speed check:** the server caps a hold's running total at 8 × hold time in seconds + 3, using the hold time the app reports (measured from t0), and never above the cap. It's a sanity filter, not a security control. The cap is the only hard guarantee.
+- **Speed check per hold:** the server caps a hold's running total at 8 × hold time in seconds + 3, using the hold time the app reports (measured from t0). It's a sanity filter; the guarantee against scripts is the server-time speed limit in FR-458.
 - **App killed mid-hold:** at most the last ~2 s of combo likes are lost. This is accepted.
 - **Offline or request failed:** the app retries unsent combo likes **once**, while the app is still running: when the connection comes back if it was offline, or right after the failure if it was online. If that fails, it drops them silently. There's no error toast.
 - **What the screen shows:**
@@ -292,22 +296,20 @@ Combo likes already added stay.
 Teaches the gesture to people who would never find it (Albar, 2026-12-14).
 
 **When it shows**
-- On the **first Home Feed visit** (Discover or Following tab) after updating to V1.6.2 or installing it. A **visit** = the Home tab becomes visible: opening the app on Home, or switching back to the Home tab.
-- **Up to 3 times**, at most **once per calendar day** (device clock converted to WIB, UTC+7), each time on a later day, at the first Home Feed visit where it can show. Three showings give a user who skipped it a second and third chance without nagging every day.
-- It stops for good once the user sends their first combo anywhere.
-- Logged-in users **and guests** see it.
-- **Where the count lives:** the showing count is kept on the device. "Has sent a combo" comes from the server, so a logged-in user who already sent a combo on another device doesn't see it (Albar, 2026-12-14). If that server state can't be loaded, the overlay doesn't show and the visit isn't counted. Accepted side effects of the device count: reinstalling gives up to 3 more showings, and on a shared phone a second account may see fewer.
-- **When it checks** (Albar, 2026-12-15): once per visit, as soon as the feed's first posts and the lit card's photo are on screen and, for logged-in users, the server state above has loaded. On a fresh start this is a moment after Home opens, not the instant it opens. If the user scrolls or taps anything before that, the overlay doesn't show on this visit and the visit isn't counted, so it never interrupts someone already using the feed.
-- **Needs a card:** it lights up the **topmost eligible card** (Albar, 2026-12-15). If there's no eligible card, it waits for the next Home Feed visit, and the visit isn't counted. A card is eligible when all of these are true:
-  - It has a photo, and it isn't the user's own post or a promo card.
-  - Its whole author row is visible, and at least **160 dp** of its photo's height is visible above the bottom bar. The rest of the card may be under the bottom bar. 160 dp is enough to show the whole hand demo; requiring the full card would rule out most square and tall photos when the entry row and banner are on Home.
+- **Once per device** (Hex, 2026-12-17): on the first Home Feed visit (Discover or Following tab) where it can show, after updating to V1.6.2 or installing it. A **visit** = the Home tab becomes visible: opening the app on Home, or switching back to the Home tab.
+- It counts as shown only when it was really on screen. A visit where it couldn't show isn't counted, and the next visit tries again.
+- It never shows to a user who has already sent a combo anywhere.
+- Logged-in users **and guests** see it. A guest who has seen it doesn't see it again after logging in on the same device.
+- **Where this is stored:** "already shown" is kept on the device. "Has sent a combo" comes from the server, so a logged-in user who already sent a combo on another device doesn't see it (Albar, 2026-12-14). If that server state can't be loaded, the overlay doesn't show and the visit isn't counted. Accepted side effects: reinstalling shows it once more, and on a shared phone a second account may not see it.
+- **When it checks** (Albar, 2026-12-15): once per visit, as soon as the feed's first posts are on screen and, for logged-in users, the server state above has loaded. On a fresh start this is a moment after Home opens, not the instant it opens. If the user scrolls or taps anything before that, the overlay doesn't show on this visit and the visit isn't counted, so it never interrupts someone already using the feed.
+- **No post is needed or lit** (Hex, 2026-12-17): the overlay doesn't depend on which posts are on screen. This replaces the earlier "topmost eligible card" rule.
 - **Screen reader on:** the overlay isn't shown, because combo is off for screen-reader users (FR-456).
-- **Other popups:** if another popup (ops popup, newbie task, gift notice and so on) shows on the same visit, what happens is **OQ-1** `[Hex]`. Albar recommends the overlay **waits its turn**: it never stacks, it shows on the next Home Feed visit with nothing else showing, and only real showings count toward the 3.
+- **Other popups** (Hex, 2026-12-17): if another popup (ops popup, newbie task, gift notice and so on) shows on the same visit, the overlay **waits its turn**: it never stacks on another popup, and it shows on the next Home Feed visit with nothing else showing.
 
 **What it looks like** (form decided by Albar; visuals `[DESIGN]`)
-- The screen dims, and the chosen card stays bright down to the bottom bar. The bottom bar is dimmed too.
-- A hand animation presses and holds the visible part of that card's photo. Hearts (or the chosen combo element) stream up, and a counter ticks up.
-- One line of text, plus an "Oke" button (copy in Appendix A).
+- The whole screen dims (80%), top and bottom bars included. The hand animation, the text and the button sit in the middle, not inside a card (Hex, 2026-12-17).
+- A hand animation presses and holds in the middle of the screen. Hearts (or the chosen combo element) stream up, and a counter ticks up.
+- A short text, plus an "Oke" button (copy in Appendix A). The text teaches the gesture and says that combo likes can't be taken back (Hex, 2026-12-17).
 - Tapping "Oke" or anywhere closes it.
 - The overlay is a demo: it **sends no likes** and doesn't change any count. The user doesn't practise inside it (Albar chose "watch, then close").
 - It doesn't mention that Report moved (Albar, 2026-12-14).
@@ -315,23 +317,23 @@ Teaches the gesture to people who would never find it (Albar, 2026-12-14).
 
 **Acceptance**
 - **AC38** New install, first Home Feed visit → overlay shows; "Oke" closes it; no like is sent.
-- **AC39** User closes it on day 1 and never combos → it shows again on day 2 and day 3 (first Home Feed visit each day), then never.
+- **AC39** User closes it on day 1 and never combos → it never shows again on that device.
 - **AC40** User closes it on day 1 and sends a combo on day 1 → it never shows again.
-- **AC41** Two Home Feed visits on the same day → it shows at most once that day.
+- **AC41** The overlay showed on the first visit; the user leaves Home and comes back → it doesn't show again.
 - **AC42** Logged-in user who already sent a combo on another device installs on a new phone → no overlay.
-- **AC43** Guest → sees the overlay (up to 3 times); holding a card afterwards opens the login prompt.
-- **AC44** An ops popup shows on the first Home Feed visit → the overlay doesn't stack on it (follows the OQ-1 answer).
-- **AC45** First Home Feed visit, but no eligible card is visible (only own posts, promo cards, or text-only cards) → no overlay; the visit isn't counted.
-- **AC45a** The topmost photo card by someone else shows its author row and 200 dp of a tall photo, and its like row is under the bottom bar → the overlay lights that card; the whole hand demo is visible.
-- **AC45b** The only photo card by someone else shows its author row but only 100 dp of its photo → no overlay; the visit isn't counted.
+- **AC43** Guest → sees the overlay once; holding a card afterwards opens the login prompt; after logging in on the same device it doesn't show again.
+- **AC44** An ops popup shows on the first Home Feed visit → the overlay doesn't show on it; it shows on the next visit with no other popup.
+- **AC45** First Home Feed visit with only own posts, promo cards or text-only cards on screen → the overlay still shows.
+- **AC45a**, **AC45b** (removed 2026-12-17: no card is lit any more)
 - **AC45c** Fresh start on a slow network: Home opens, the feed loads after 3 s, and the user hasn't touched the screen → the overlay shows once the feed is on screen.
 - **AC45d** Same start, but the user scrolls before the overlay shows → no overlay on this visit; it isn't counted, and the next visit can show it.
 
 ### FR-461: Combo notice ("can't take back")
 
 - After a user's **first combo that ends with a lift**, a small bubble appears next to that card's heart button (copy in Appendix A).
+- **Heart button not visible** (e.g. under the bottom bar): the same bubble appears next to the post instead, with its arrow on the visible part of the photo (Hex, 2026-12-17). On post detail it sits above the bottom bar, with its arrow on the bar's heart. It stays at least 8 dp from the screen edges.
 - **Only after the server confirms** (Albar, 2026-12-15): the bubble says "terkirim" (sent), so it shows once the server has accepted that hold's likes. If that takes more than 2 s after the lift (e.g. offline), it doesn't show, and the next combo that ends with a lift shows it instead.
-- The bubble has two lines (Albar, 2026-12-14, UI step 3): first "+{n} like terkirim", where `{n}` = **my combo total** on this post as confirmed by the server (normal like not included; at most 50), so it always matches the number in the love meter (Albar, 2026-12-15); then the "can't take back" sentence.
+- The bubble has two lines (Albar, 2026-12-14, UI step 3): first "+{n} like terkirim", where `{n}` = **my combo total** on this post as confirmed by the server (normal like not included), so it always matches the combo counter (Albar, 2026-12-15); then the "can't take back" sentence.
 - It doesn't block the card: scrolls pass through it, and taps next to it reach the card. A tap on the bubble itself only closes it (so it can't toggle the heart beside it).
 - It closes by itself after about 3 s, or when the user taps it or scrolls.
 - **Counts as seen only after it has been visible for at least 1 s** (Albar, 2026-12-14). If the first combo ends without a lift (scroll, post moving away from the finger, app in background), or the bubble closes within 1 s, it shows again after the next combo that ends with a lift.
@@ -341,7 +343,8 @@ Teaches the gesture to people who would never find it (Albar, 2026-12-14).
 - **AC46** First combo → bubble by the heart on lift; it fades after ~3 s.
 - **AC46a** Putri's first combo sends 1 normal + 30 combo likes and ends with a lift → the bubble reads "+30 like terkirim" / "Like beruntun nggak bisa ditarik lagi ya".
 - **AC46b** Airplane mode, first combo, lift → no bubble. Back online, the next combo that ends with a lift → the bubble shows.
-- **AC46c** Putri's first hold adds 24 and ends by scrolling; she holds the same post again, adds 6 and lifts → the love meter shows +30 and the bubble reads "+30 like terkirim".
+- **AC46c** Putri's first hold adds 24 and ends by scrolling; she holds the same post again, adds 6 and lifts → the combo counter shows +30 and the bubble reads "+30 like terkirim".
+- **AC46d** First combo on a strip of photo at the bottom, heart under the bottom bar → after the lift, the bubble shows next to the post, arrow on the photo.
 - **AC47** Second combo, on any post, after the bubble has been seen → no bubble.
 - **AC48** First combo ends because the user scrolls → no bubble is counted as seen; the next combo that ends with a lift shows it.
 - **AC49** Bubble seen for 3 s on phone A → never shows on phone B for the same account.
@@ -350,18 +353,19 @@ Teaches the gesture to people who would never find it (Albar, 2026-12-14).
 
 Combo likes use the **existing like notification and its merge rules**. The text adds the total (Albar, 2026-12-14).
 - **Merging:** combo likes merge into the same notification as normal likes (key `LIKE:POST:{id}`) while it's unread. Once it's read, new likes (normal or combo) start a new notification. This is today's rule, with one exception (next bullet).
-- **Exception: one hold = one notification** (Albar, 2026-12-14): every batch of the same hold goes into the notification that hold's first like went to, even if the author has read it in the meantime. That notification updates and shows as unread again.
+- **Exception: one hold = one notification** (Albar, 2026-12-14): every batch of the same hold goes into the notification that hold's first like went to, even if the author has read it in the meantime. While the finger is down, only its number updates. **When the hold ends, it shows as unread again, at most once per hold** (Hex, 2026-12-17), so a long hold doesn't keep bringing the red dot back. If the app is killed mid-hold, the server treats the hold as ended when no batch arrives for about 10 s `[DEV]`.
 - **Text:**
   - If no combo likes are in the merged notification, today's text stays.
   - If any are, the text names the number of likes: `{0} mengirim {n} like ke postinganmu` / `{0} dan {1} lainnya mengirim {n} like ke postinganmu`.
   - `{n}` = for each person in this notification, their normal like **if they gave it since this notification started** (counted **at most once**, however often they un-like and like again) + their combo likes received since this notification started. Likes already reported in an earlier notification aren't counted again (Albar, 2026-12-15).
   - For a notification created before V1.6.2 and still unread, `{n}` starts from its current number of likers.
   - `{1}` keeps counting **people**, as today. Automated likes count toward `{n}` and `{1}` the same way they count toward `{1}` today.
-  - `{n}` uses the like-count format (≥ 10,000 → e.g. "12.3K"). English uses "1 like" when `{n}` = 1.
+  - `{n}` uses the like-count format (FR-457), in the language of the text. The server needs the same rounding as the app. English uses "1 like" when `{n}` = 1.
   - The rest of the copy is in Appendix A.
 - **Push:** at most 1 push per post per 10 min, under the existing "Suka" switch. No new switch. The push text is a snapshot of the notification when the push is sent; the in-app notification keeps updating.
 - **Never rolled back:** un-liking doesn't change notifications, as today.
-- **Old apps:** `[DEV]` (OQ-6) check whether the text is rendered by the server or by an app template. If it's an app template, old apps keep showing "menyukai postinganmu" without `{n}`. That's accepted.
+- **Old apps:** the server renders the text, so old apps show the new text too. No app change is needed for it.
+- **Chinese:** the server also has a Chinese text; use the zh column in Appendix A.
 
 **Acceptance**
 - **AC50** Dimas has an unread like notification with 2 new likers (1 normal like each). Putri, heart off, holds his post until the counter shows +30 → one notification "Putri dan 2 lainnya mengirim 33 like ke postinganmu" (2 + 1 + 30); no new notification row.
@@ -369,7 +373,8 @@ Combo likes use the **existing like notification and its merge rules**. The text
 - **AC52** Putri holds for 12 s → Dimas gets at most 1 push for it.
 - **AC53** Dimas has the "Suka" push switch off → no push; the in-app notification still updates.
 - **AC54** Unread notification with 2 normal likes and no combo → today's text "… menyukai postinganmu".
-- **AC55** Dimas opens the notification 1 s after Putri's hold starts → the rest of that hold still goes into the same notification, which shows unread again; no second row.
+- **AC55** Dimas opens the notification 1 s after Putri's hold starts → the rest of that hold still goes into the same notification; it stays read while Putri holds and turns unread once when she lifts; no second row.
+- **AC55a** Putri holds for 60 s and Dimas opens the notification 3 times meanwhile → it turns unread again once, after she lifts.
 - **AC56** Dimas has read the notification; Rina sends a normal like later → a new notification row, as today.
 - **AC56a** Putri liked the post last week and Dimas has read that notification. Today she sends 30 combo likes → a new notification "Putri mengirim 30 like ke postinganmu", not 31.
 - **AC57** Putri un-likes after her combo → Dimas' notification doesn't change.
@@ -386,7 +391,7 @@ Combo likes use the **existing like notification and its merge rules**. The text
 **Acceptance**
 - **AC58** Putri with 1 normal + 30 combo → one row "Putri ×31".
 - **AC59** Putri un-likes → still one row, "Putri ×30", in the same position.
-- **AC60** The list's ×N values plus 1 for each badge-less row add up to the like count.
+- **AC60** On a post where nobody is hidden from the viewer, the list's ×N values plus 1 for each badge-less row add up to the like count, compared as full values, not as the shortened numbers on screen. (Deactivated users and people the viewer blocked are left out of the list but stay in the count, as today.)
 
 ### FR-464: Ranking, heat and other counters count people
 
@@ -403,9 +408,9 @@ Combo likes add to the **like count** only, plus the two things that read it (pr
 | Pet recommendation | No change: already counts real people. |
 | Ops activity heat | No change: already counts people. |
 | Follow suggestions (likes received in 30 days) | Counts new likers in the window. |
-| Growth points `LIKE_GIVEN` / `LIKE_RECEIVED` | Only the normal like earns points, as today (once per person per post). Combo likes earn nothing. |
+| Growth points `LIKE_GIVEN` / `LIKE_RECEIVED` | Only the normal like earns points, as today (once per person per post), and un-liking takes them back as today, even if combo likes stay. Combo likes earn nothing. |
 | First-like milestones, newbie tasks ② and ④ | Triggered by the normal like (including the heart turning on from a long-press). Combo likes add nothing. |
-| Auto-like (fewer than 5 likes at 36–60 h) | No change: it still checks the like count users see (Albar, 2026-12-14). A post with combo likes looks liked to its author, so auto-like is less needed. |
+| Auto-like (fewer than 5 likes at 36–60 h) | Same rule, new code: it still checks the like count users see (Albar, 2026-12-14). The code counts `content_likes` rows today, so it must add combo likes. A post with combo likes looks liked to its author, so auto-like is less needed. |
 | Profile "Suka" | Includes combo likes (FR-457). |
 | Daily report | The like row counts new likers that day (real users). No new row (Albar, 2026-12-14). |
 | Any other reader found by dev (FR-459 reader list) | Counts likers unless this table says otherwise. |
@@ -424,14 +429,14 @@ Combo likes add to the **like count** only, plus the two things that read it (pr
 ### FR-465: Old app versions
 
 "Old app" means any version below 1.6.2.
-- The existing like-count field returns the **total** (normal + combo), so old and new apps show the same number (Albar, 2026-12-14).
+- The existing like-count field returns the **total** (normal + combo), so old and new apps show the same value (Albar, 2026-12-14). From 1,000 new apps shorten it (FR-457) and old apps show it in full.
 - Old apps can't send combo likes. On old apps, long-press still opens Report.
 - Un-like on an old app removes only that user's normal like, the same as on new apps. Their combo likes (sent earlier from V1.6.2+, on any device) stay.
 - No forced update. `minSupportedVersion` doesn't change.
 - **Old-app liker lists:** old apps get the same rows and simply don't show the "×N" badge. `[DEV]` Check that an extra field doesn't break old parsing: add fields, never change existing ones. `[DEV]` Check whether the old liker list shows a count in its header. If it does, it shows the total above fewer rows; that's accepted for old apps.
 
 **Acceptance**
-- **AC67** The same post on V1.5.6 and V1.6.2 → same like count.
+- **AC67** The same post on V1.5.6 and V1.6.2 → same value: 503 on both; 1,306 shows as "1306" on V1.5.6 and "1,3K" on V1.6.2 (Indonesian).
 - **AC68** Un-like on V1.5.6 for a user with 30 combo likes → count −1; combo stays 30.
 - **AC69** The V1.5.6 liker list opens without errors.
 - **AC70** Long-press a Home card on V1.5.6 → Report opens, as today.
@@ -442,54 +447,53 @@ Self-built tracking (not PostHog). Every event carries the user id (or guest dev
 
 | Event | When | Extra fields |
 |---|---|---|
-| `post_like_tapped` (existing) | The heart turns on because of a long-press (combo start or a hold at the cap) | new `trigger` value `combo` |
-| `post_combo_like_sent` | Each combo ends | `entry` (`content` = image area / `heart`), `count_this_hold`, `user_total_after`, `reached_cap` (bool), `hold_ms` (from t0), `end_reason` (`lift` / `scroll` / `post_moved` = the post moved away from the finger / `background`, which includes a system dialog) |
-| `combo_guide_shown` | Discovery overlay shown | `nth` (1–3), `is_guest` |
+| `post_like_tapped` (existing) | The heart turns on because of a long-press (combo start) | new `trigger` value `combo` |
+| `post_combo_like_sent` | Each combo ends | `entry` (`content` = image area / `heart`), `count_this_hold`, `user_total_after`, `hold_ms` (from t0), `end_reason` (`lift` / `scroll` / `post_moved` = the post moved away from the finger / `background`, which includes a system dialog) |
+| `combo_guide_shown` | Discovery overlay shown | `is_guest` |
 | `combo_guide_closed` | Overlay closed | `method` (`ok` / `tap_outside` / `back` / `system`), `visible_ms` |
 | `combo_notice_shown` | Combo notice shown | none |
-| `login_prompt_shown` (existing) | Guest long-press | `entrySource = combo_like` |
+| `login_guide_hard_dialog_shown` (existing) | Guest long-press | `entry_source = combo_like` |
 
-All fields are the app's own values. Counts that matter (SM-1, SM-3) come from the business DB. If the app is killed mid-hold, no `post_combo_like_sent` fires.
+New events and new field values must be added to the server's event list (`event-catalog.yaml`). All fields are the app's own values. Counts that matter (SM-1, SM-3) come from the business DB. If the app is killed mid-hold, no `post_combo_like_sent` fires.
 
 **Acceptance**
 - **AC71** A hold of 3 s past t0 → exactly one `post_combo_like_sent` with `count_this_hold` = 25 (±1).
-- **AC72** Guest long-press → `login_prompt_shown` with `entrySource = combo_like`.
+- **AC72** Guest long-press → `login_guide_hard_dialog_shown` with `entry_source = combo_like`.
 
 ### AB-130: Admin content detail shows the split
 
-- **Content management list:** the like-count column keeps showing the **like count** (total, the same as the app). Sorting by it sorts by the total.
-- **Detail drawer:** the likes row shows `Likes: {total} (normal {nl} · combo {c}) · People: {p}`. "Likes" is the row's label and appears once. Shown in the admin's current language (zh / EN / ID; copy in Appendix A).
+- **Content management list:** the like-count column keeps showing the **like count** (total, the same as the app). With "by like time" selected, the column and the row order count **people who became likers** inside the chosen dates, without automated likes; combo likes don't add. The CSV export follows the same two rules. **The column name and the hints change to say so** (Hex, 2026-12-17; copy in Appendix A), in the list and in the CSV header.
+- **Detail drawer:** the existing "Likes" cell keeps its label and total, and gains two small lines under the number: `normal {nl} · combo {c}` and `People: {p}` (Hex, 2026-12-17: two lines, no brackets, because the cell is narrow). Hovering over the `People` line shows what it counts, the same way "Viewers" does today (copy in Appendix A). Shown in the admin's current language (zh / EN / ID; copy in Appendix A).
   - `normal` + `combo` always add up to `total`.
   - `normal` = normal likes, including automated ones.
   - `combo` = total combo likes.
   - `People` = likers who are real users (automated accounts excluded), including people who un-liked but still have combo likes. So `People` can be lower than `normal` (auto-likes) or higher (combo-only likers).
 - No new page and no new permission: whoever can open the detail drawer today sees it.
-- The combo cap isn't shown or editable in admin (OQ-3).
 
 **Acceptance**
-- **AC73** 9 real likers, all with a normal like, and 303 combo likes → the list shows 312; the drawer shows "Likes: 312 (normal 9 · combo 303) · People: 9".
-- **AC74** A post with no combo likes and 12 real normal likes → "Likes: 12 (normal 12 · combo 0) · People: 12".
-- **AC75** 1 normal liker + 1 user who un-liked but has 30 combo likes → "Likes: 31 (normal 1 · combo 30) · People: 2".
-- **AC76** 5 auto-likes + 2 real normal likes → "Likes: 7 (normal 7 · combo 0) · People: 2".
-- **AC77** Sort the Content management list by likes → ordered by the total.
+- **AC73** 9 real likers, all with a normal like, and 303 combo likes → the list shows 312; the drawer shows "312", "normal 9 · combo 303", "People: 9".
+- **AC74** A post with no combo likes and 12 real normal likes → "12", "normal 12 · combo 0", "People: 12".
+- **AC75** 1 normal liker + 1 user who un-liked but has 30 combo likes → "31", "normal 1 · combo 30", "People: 2".
+- **AC76** 5 auto-likes + 2 real normal likes → "7", "normal 7 · combo 0", "People: 2".
+- **AC77** "By like time" for this week: post A gets 1 new liker with 200 combo likes, post B gets 3 new likers → A shows 1, B shows 3, B is listed first. The CSV shows the same numbers.
 
 ### Cross-cutting: animation, performance and accessibility
 
 - **Feel** `[DESIGN]`: continuous positive feedback for the whole hold, so holding longer feels rewarding. It should feel like the same family as the existing double-tap like (a heart flies from the finger to the heart button), with clearly more going on. The double-tap animation itself doesn't change.
 - **One Rive scene per card**, emitting many elements. **Never one Rive instance per heart** (the V1.5.4 iOS crash). Create the scene when the combo starts and release it about 1 s after the combo ends, the same way the double-tap animation is handled now.
 - **Visual direction** `[DESIGN]`: hearts, claps, paws or something else that suits a pet community. The designer brief is in Appendix B.
-- **Chosen still design (UI step 3, Albar 2026-12-14; stays open until Ihsan's animation arrives):** the "love meter".
-  - The combo counter sits inside a heart above the finger (or above the heart button) that fills by area as the combo grows. It is full at the cap, with a halo the moment it gets there.
-  - The stream mixes hearts and paw prints. Part of it flies into the heart button, which glows (same direction as the double-tap heart).
-  - Suggested split: the love meter is a native view, and Rive only does the stream and the heart-button catch. This keeps the meter with Reduce Motion on or when the asset fails. Settle it with Ihsan and dev in Appendix B.
-- **Reduced motion:** with the system Reduce Motion setting on, a simpler version plays (no particle stream; the love meter and heart state only). `[DESIGN]`
+- **The designer's file decides the final look** (Hex, 2026-12-17). The "love meter" in the UI deck (a heart that fills as you hold, with the counter inside) is **only an example**. Build the animation and the counter from Ihsan's file, not from the deck. Until it arrives, only these points are fixed:
+  - The user sees "+N" rising during the whole hold.
+  - The animation can run for as long as the finger stays down. There's no end or "full" state, because there's no limit (FR-458).
+  - The counter is never cut off or covered by the finger (position rules in FR-456).
+  - The counter still shows with Reduce Motion on or when the animation file fails to load. Settle with Ihsan and dev which parts are native (Appendix B).
+- **Reduced motion:** with the system Reduce Motion setting on, a simpler version plays (no particle stream; the combo counter and heart state only). `[DESIGN]`
 - **Fallback:** if the `.riv` asset fails to load, the combo still works with no animation. The counter and count still update.
-- **If the animation isn't ready for 12-31:** OQ-8 `[Hex]`.
-- **Smoothness:** stays smooth while it fires 8 times a second on low-end Android. `[DEV]` Before dev starts, name the low-end test device and the frame budget (share of frames over 16 ms during a 10 s hold, measured with Flutter DevTools).
+- **Smoothness:** stays smooth while it fires 8 times a second on low-end Android. `[DEV]` Before dev starts, name the low-end test device and the frame budget (share of frames over 16 ms during a 60 s hold, measured with Flutter DevTools).
 - **Rive handoff:** once the design is chosen, fill in Appendix B's table in this PRD before dev starts.
 
 **Acceptance (QA cases from the handoff)**
-- **AC78** Hold 10 s or more on the named low-end device → frames over 16 ms stay within the budget dev set; the counter stops at the cap.
+- **AC78** Hold 60 s on the named low-end device → frames over 16 ms stay within the budget dev set, and the animation and counter keep running to the end.
 - **AC79** Scroll mid-combo → the combo ends cleanly; no leftover animation on other cards.
 - **AC80** Send the app to the background mid-combo → the combo ends; sent likes are kept; no animation is stuck on return.
 - **AC81** Combo on two cards one right after the other → each card's animation plays and is released.
@@ -501,12 +505,12 @@ All fields are the app's own values. Counts that matter (SM-1, SM-3) come from t
 ## 6. Non-goals
 
 - **Web:** the website shows no posts or like counts (Albar, 2026-12-14).
-- Combo likes on comments, post detail, the lightbox or promo cards.
+- Combo likes on comments, the lightbox or promo cards.
 - Taking back combo likes, in any form.
 - The rejected single-like-type design in §1.
-- An admin setting for the combo cap (OQ-3).
+- A limit on combo likes per user per post, or an admin setting for one.
 - A notice that Report moved to "⋯" (Albar, 2026-12-14).
-- A new "⋯" button on card types that don't have one (OQ-4).
+- A new "⋯" button on Diary cards.
 - Practising inside the overlay, or the overlay sending likes.
 - A new notification type, a new push switch, or a separate "combo" notification.
 - Top-fan rankings, badges for fans, or any reward for sending combo likes.
@@ -530,21 +534,17 @@ All figures use the full calendar month after release (January 2027) unless the 
 **Counter-metrics (do not optimise)**
 - **SM-C1 Reports:** Feed reports per 1,000 active users per day, January vs the baseline period, all app versions in both (business DB report records). A drop of more than 30% suggests the Report move hurt and should be revisited. Always show the raw report counts next to the rate: about 140 people browse Home a day, so a few reports can move it by 30%. Counterbalances FR-456's Report change.
 - **SM-C2 Combo then report:** the share of combos where the same user reports the same post within 10 min (`post_combo_like_sent` × business DB report records). These are most likely "I meant to report". Watch the trend.
-- **SM-C3 Count inflation:** of posts created in January with ≥ 3 likers (posts average 1.39 likes in 48 hours, so ≥ 10 would leave almost none), the share where combo likes are more than 3× the likers, as of Jan 31 (business DB). A high share means the shown count says little. Counterbalances SM-1: don't push combo by raising the cap.
+- **SM-C3 Count inflation:** of posts created in January with ≥ 3 likers (posts average 1.39 likes in 48 hours, so ≥ 10 would leave almost none), the share where combo likes are more than 3× the likers, as of Jan 31 (business DB). A high share means the shown count says little. Counterbalances SM-1. Combo likes have no limit, so check this one first; if it's high, revisit the limit.
 - **SM-C4 Overlay annoyance:** the median `visible_ms` of `combo_guide_closed`. Under 1 s means people dismiss it without looking. Counterbalances SM-2.
 
 ## 8. Open questions
 
 | # | Question | Owner | Albar's recommendation |
 |---|---|---|---|
-| OQ-1 | Overlay vs other popups on the same Home Feed visit: which wins? | `[Hex]` | Overlay waits its turn; never stacks; only real showings count. |
-| OQ-2 | At the cap, what does the user see while still holding? | `[Hex]` `[DESIGN]` | Animation keeps playing per the designer; the counter shows +50 and the user can tell nothing more is added. UI step 3 draws the full love meter with a halo plus the at-cap line; a full heart reads without the line if Hex drops it. |
-| OQ-3 | Should the combo cap be editable in admin? | `[Hex]` | No: fixed at 50 in server config. Hex to know when confirming 50: posts average 1.39 likes in 48 hours, so one full combo is far above a normal post's count (FR-456, SM-C3). |
-| OQ-4 | For topic, search and Diary cards: what does long-press do today, and where is Report? | `[DEV]` | Combo works on all 5 card types. A card type left without Report on the card keeps Report via post detail; no new "⋯" this release (Albar, 2026-12-14). |
-| OQ-5 | Backend: where combo totals are stored, the reader list, and where my combo total and the cap are delivered. | `[DEV]` | Store combo likes outside `content_likes` as a per-user-per-post total plus one record per hold with its time; return my combo total and the cap with the like state (FR-457, FR-459). |
-| OQ-6 | Is the like notification text rendered by the server or by an app template (old-app behaviour)? | `[DEV]` | Either is fine (FR-462). |
+| OQ-5 | Backend: where combo totals are stored, the reader list, and where my combo total is delivered. | `[DEV]` | Store combo likes outside `content_likes` as a per-user-per-post total plus one record per hold with its time; return my combo total with the like state (FR-457, FR-459). |
 | OQ-7 | Animation direction and Rive details (Appendix B). | `[DESIGN]` Ihsan | Brief sent from Appendix B. |
-| OQ-8 | If the full animation isn't ready for 12-31: ship combo with the simple (Reduce Motion) version, or hold the whole feature? | `[Hex]` | Albar left this to Hex (2026-12-14). |
+
+Closed by Hex on 2026-12-17: OQ-1 (overlay waits its turn, FR-460), OQ-2 and OQ-3 (no limit, so no at-cap state or setting, FR-458), OQ-8 (the animation will be ready; no fallback plan needed). Closed by a code check the same day: OQ-4 (every card type that loses long-press Report has "⋯", FR-456) and OQ-6 (the server renders the text, FR-462).
 
 ## 9. Assumptions index
 
@@ -552,30 +552,36 @@ None open. All 7 draft assumptions were confirmed by Albar on 2026-12-14:
 - Text-only cards: only the heart starts a combo (FR-456).
 - Rate: 8 per second (FR-456).
 - Profile "Suka" includes combo likes (FR-457).
-- Overlay showing count per device ("has sent a combo" from the server) (FR-460).
+- Overlay shown-state per device ("has sent a combo" from the server) (FR-460).
 - Combo notice seen-state per account (FR-461).
 - Liker list: first like time (FR-463).
 - Auto-like: checks the like count shown (FR-464).
 
-## Appendix A. Copy (approved by Albar, 2026-12-14)
+## Appendix A. Copy (approved by Albar, 2026-12-14; overlay second sentence added 2026-12-17)
 
 App screens are in Indonesian. The app's English UI uses the EN column.
 
 | Where | Indonesian | English | Meaning (zh) |
 |---|---|---|---|
-| Overlay line | Suka banget? Tahan aja! Tekan lama foto atau ❤️ buat kirim like beruntun | Really love it? Just hold! Press and hold the photo or ❤️ to send combo likes | 特别喜欢？长按照片或 ❤️ 连续点赞 |
+| Overlay line 1 | Suka banget? Tahan aja! Tekan lama foto atau ❤️ buat kirim like beruntun | Really love it? Just hold! Press and hold the photo or ❤️ to send combo likes | 特别喜欢？长按照片或 ❤️ 连续点赞 |
+| Overlay line 2 (new, Hex 2026-12-17) | Like beruntun nggak bisa ditarik lagi ya | Combo likes can't be taken back | 连击点赞不能撤回哦 |
 | Overlay button | Oke | Got it | 知道了 |
 | Combo notice, line 1 (Albar, 2026-12-14) | +{n} like terkirim | +{n} likes sent ({n} = 1: "+1 like sent") | 已送出 +{n} 个赞 |
 | Combo notice, line 2 | Like beruntun nggak bisa ditarik lagi ya | Combo likes can't be taken back | 连击点赞不能撤回哦 |
-| At cap (only if OQ-2 needs text) | Udah maks {cap} like nih | That's the max: {cap} likes | 已经到 {cap} 个上限了 |
 | Notification, 1 person | {0} mengirim {n} like ke postinganmu | {0} sent {n} likes to your post ({n} = 1: "sent 1 like") | {0} 给你的帖子点了 {n} 个赞 |
-| Notification, several | {0} dan {1} lainnya mengirim {n} like ke postinganmu | {0} and {1} others sent {n} likes to your post | {0} 和其他 {1} 人给你的帖子点了 {n} 个赞 |
+| Notification, several | {0} dan {1} lainnya mengirim {n} like ke postinganmu | {0} and {1} others sent {n} likes to your post ({1} = 1: "1 other", as in today's text) | {0} 和另外 {1} 人给你的帖子点了 {n} 个赞 |
 | Liker list badge | ×{N} | ×{N} | ×N |
-| Admin drawer (admin UI in zh / EN / ID; Albar 2026-12-15) | Suka: {total} (biasa {nl} · kombo {c}) · Orang: {p} | Likes: {total} (normal {nl} · combo {c}) · People: {p} | 点赞：{total}（普通 {nl} · 连击 {c}）· 人数：{p} (this is the admin's Chinese UI text) |
+| Admin drawer, line 1 under the total (Hex, 2026-12-17) | biasa {nl} · kombo {c} | normal {nl} · combo {c} | 普通 {nl} · 连击 {c} |
+| Admin drawer, line 2 | Orang: {p} | People: {p} | 人数：{p} |
+| Admin drawer, hover note on line 2 (Hex, 2026-12-17) | Hanya pengguna asli, tanpa suka otomatis. Orang yang membatalkan suka biasa tetapi masih punya suka kombo tetap dihitung, jadi angkanya bisa berbeda dari "biasa". | Real users only, without auto-likes. People who un-liked but still have combo likes count, so this can differ from "normal". | 只算真实用户，不含自动点赞；取消了普通赞但还有连击赞的人也算，所以可能和「普通」的数字不同。 |
+| Admin list and CSV, column name with "by like time" (was "Likes in range"; Hex, 2026-12-17) | Orang yang menyukai dalam rentang | People who liked in range | 区间内点赞人数 |
+| Admin list, hint with "by like time" | Dihitung berdasar kapan suka terjadi: menampilkan konten yang disukai dalam rentang ini; angkanya adalah jumlah orang yang baru menyukai dalam rentang (bukan total sejak awal), diurutkan menurut angka itu. Dihitung per orang; suka kombo tidak dihitung berulang. Tanggal kosong berarti 7 hari terakhir. Kolom spesies menampilkan “—” pada mode ini. | Counting by when likes happened: lists posts that were liked in this range; the number is how many people newly liked each post in the range (not the all-time total), sorted by it. Each person counts once; combo likes don't add. Empty dates default to the last 7 days. Species columns show “—” in this mode. | 当前按「点赞发生的时间」统计：列出这段时间里被点过赞的内容，数字是这段时间内新点赞的人数（不是至今累计），并按它从多到少排序。按人数算，连击不重复计。留空日期默认最近 7 天。⚠️ 这一档不做物种推导，物种两列显示「—」。 |
+| Admin list, hint when the pool is full | Konten yang disukai pada rentang ini melebihi batas sekali ambil; hanya kelompok dengan orang yang menyukai terbanyak yang dihitung — ini bukan gambaran utuh. Persempit rentangnya. | More posts were liked in this range than one pass can take in; only those liked by the most people are counted — this is not the full picture. Narrow the range. | 这段时间里有赞的内容超过了单次纳入上限，只算了点赞人数最多的一批 —— 现在看到的不是全部。请收窄时间范围后再看。 |
+| Admin CSV, note when the pool is full | Lebih dari {0} postingan disukai dalam rentang ini; hanya yang disukai orang terbanyak yang dihitung. Persempit rentang dan ekspor bertahap | More than {0} posts were liked in this range; only those liked by the most people are included. Narrow the range and export in batches | 这段时间里有赞的内容超过单次上限 {0} 条，只算了点赞人数最多的一批，请收窄时间范围后分批导出 |
 
 ## Appendix B. Animation: designer brief and Rive handoff
 
-**Brief for Ihsan (Indonesian, ready to forward).** This is Hex's brief from the handoff, updated with the rate, the cap of 50, where the press works, and the discovery overlay.
+**Brief for Ihsan (Indonesian, ready to forward).** This is Hex's brief from the handoff, updated with the rate, where the press works, and the discovery overlay. **Changed 2026-12-17:** there's no limit any more, so the "mencapai batas" state is gone. If Ihsan already has the earlier brief (maximum 50), tell him.
 
 > ### 1.6.2 Like Beruntun di Feed: Brief Animasi
 >
@@ -583,7 +589,7 @@ App screens are in Indonesian. The app's English UI uses the EN column.
 > Kami dapat masukan dari pengguna: mereka ingin cara nge-like yang bisa ditekan terus untuk menunjukkan rasa "suka banget", mirip seperti tap layar terus-menerus di live streaming sampai muncul banyak hati. Saat ini Feed hanya punya like dengan double tap, dan setiap orang hanya bisa memberi 1 like, jadi tingkat sukanya tidak tersampaikan.
 >
 > **Fiturnya Seperti Apa**
-> - Tekan dan tahan foto di kartu Feed, atau tekan dan tahan tombol hati, untuk memberi like secara beruntun (kartu tanpa foto: hanya tombol hati). Semakin lama ditahan, semakin banyak like-nya: sekitar 8 like per detik, maksimal 50 per orang per postingan.
+> - Tekan dan tahan foto di kartu Feed, atau tekan dan tahan tombol hati, untuk memberi like secara beruntun (kartu tanpa foto: hanya tombol hati). Semakin lama ditahan, semakin banyak like-nya: sekitar 8 like per detik, tanpa batas jumlah.
 > - Like beruntun adalah tambahan di luar like biasa:
 >   - Like biasa (tombol hati): 1 per orang, bisa dibatalkan.
 >   - Like beruntun: sekali terkirim, tidak bisa ditarik kembali.
@@ -601,12 +607,12 @@ App screens are in Indonesian. The app's English UI uses the EN column.
 >
 > **Kondisi yang Wajib Ada**
 > - Mulai like beruntun, selama ditahan, dan saat dilepas.
-> - Mencapai batas: setiap orang maksimal 50 like beruntun per postingan. Saat mencapai batas, pengguna harus paham bahwa "sudah tidak bisa ditambah lagi". Kalau sudah di batas lalu menekan lama lagi, keadaan "sudah maks" muncul sebentar.
+> - Tidak ada batas jumlah: selama jari masih menahan, animasi harus bisa terus berjalan (bisa 1 menit atau lebih) tanpa terasa monoton, dan angkanya terus naik.
 > - Petunjuk "tidak bisa ditarik kembali" setelah like beruntun pertama.
 > - Kalau pengaturan sistem "Kurangi Gerakan / Reduce Motion" aktif, perlu versi yang lebih sederhana.
-> - **Baru:** saran pola getaran (haptic) selama ditahan dan saat mencapai batas. Ringan saja, jangan satu getaran kuat untuk setiap like.
+> - **Baru:** saran pola getaran (haptic) selama ditahan. Ringan saja, jangan satu getaran kuat untuk setiap like.
 > - **Baru:** kalau tombol hati tidak terlihat di layar (misalnya tertutup bar bawah), efeknya hanya naik ke atas, tidak ada yang terbang ke tombol hati.
-> - **Baru:** overlay panduan untuk pengguna yang belum tahu fitur ini: layar jadi gelap, satu kartu tetap terang, animasi tangan menekan lama kartu itu sampai like beterbangan, satu kalimat pendek dan tombol "Oke". Kalau Reduce Motion aktif, overlay pakai gambar diam.
+> - **Baru:** overlay panduan untuk pengguna yang belum tahu fitur ini: seluruh layar jadi gelap, di tengah ada animasi tangan menekan lama sampai like beterbangan, lalu teks pendek dan tombol "Oke". Tidak ada kartu yang tetap terang. Kalau Reduce Motion aktif, overlay pakai gambar diam.
 >
 > **Batasan Teknis** (batasan wajib dari tim developer)
 > - Dibuat dengan Rive, sama seperti like double tap yang sekarang.
@@ -623,12 +629,12 @@ App screens are in Indonesian. The app's English UI uses the EN column.
 |---|---|
 | `.riv` file | TBD |
 | Artboard / state machine | TBD |
-| Runtime inputs (name, type, default, range) | TBD, e.g. a trigger per combo like, a bool for "at cap", a bool for "heart button visible" (off = stream only rises, FR-456) (UI suggests the love meter and its number stay native; see Cross-cutting) |
+| Runtime inputs (name, type, default, range) | TBD, e.g. a trigger per combo like, a bool for "heart button visible" (off = stream only rises, FR-456) (suggestion: the number stays native; see Cross-cutting) |
 | Safe to fire triggers repeatedly at 8/s? | TBD |
 | Events out (e.g. "landed") | TBD |
 | Reduced-motion variant | TBD |
 | Overlay hand animation | TBD (same file or separate) |
-| Haptic pattern (holding, at cap) | TBD: Ihsan suggests, dev confirms what iOS and Android support (FR-456) |
+| Haptic pattern (holding) | TBD: Ihsan suggests, dev confirms what iOS and Android support (FR-456) |
 | Fallback if the asset fails | No animation; counter and count still work (Cross-cutting, AC85) |
 
 ## Appendix C. Lines for `2.数据算法/` (Hex to commit)
@@ -648,17 +654,17 @@ The folder is `PetGo/2.数据算法/` in the PetGo repo (the handoff calls it `T
 
 | # | Open point | Answer | Where |
 |---|---|---|---|
-| 1 | Combo cap | 50 per user per post, atomic; at-cap behaviour OQ-2 | FR-458 |
+| 1 | Combo cap | No limit (Hex, 2026-12-17; was 50); server-side speed limit of 8 per second per account | FR-458 |
 | 2 | Sending to the server | Batch on lift + every ~2 s with hold id + running total; retry once; drop silently | FR-459 |
 | 3 | Author notifications | Existing merge + total "mengirim {n} like"; same push limit and switch | FR-462 |
 | 4 | Liker list | One row per person, "×N" badge | FR-463 |
 | 5 | Where combo works | Everywhere double tap works | FR-456 |
 | 6 | Guests | Login prompt, as with double tap; guests see the overlay | FR-456, FR-460 |
 | 7 | Old apps | Same field shows the total; un-like removes 1; no forced update | FR-465 |
-| 8 | Admin | Drawer split (AB-130); cap not editable (OQ-3); no new permission | AB-130 |
+| 8 | Admin | Drawer split (AB-130); no new permission | AB-130 |
 | 9 | Web | Out of scope: the website shows no posts | §6 |
 | 10 | Notice copy | Approved by Albar 2026-12-14 | Appendix A |
-| + | Discovery (Albar) | Full overlay on the first Home Feed visit; up to 3 showings, at most 1 a day, until the user sends a combo | FR-460 |
+| + | Discovery (Albar) | Full overlay once per device, on the first Home Feed visit with no other popup (Hex, 2026-12-17; was up to 3 times) | FR-460 |
 
 ## Change log
 
@@ -674,3 +680,9 @@ The folder is `PetGo/2.数据算法/` in the PetGo repo (the handoff calls it `T
 | 2026-12-15 | Posts only partly on screen (Albar): no minimum visible size to start a combo; "the card leaves the screen" replaced by "the post moves and the finger is no longer on its image or heart button"; animation and love meter drawn above the feed, between the two bars; love meter goes below the finger when there's no room above; stream only rises when the heart button is hidden (FR-456, AC4 changed, new AC4a–AC4c). Wording aligned in FR-461; Appendix B gets one brief line and one Rive input. |
 | 2026-12-15 | Discovery overlay card rule (Albar): "topmost fully visible card" replaced by "author row + at least 160 dp of the photo visible above the bottom bar", because square and tall photos don't fit below the entry row and banner (FR-460, AC45 reworded, new AC45a–AC45b). |
 | 2026-12-15 | Review round 4 (cross-check of PRD, both decks and Hex's Feed Ranking PRD; Albar took all recommendations): one record per hold with its time (FR-459, OQ-5, AC27a); overlay checks once the feed has loaded and skips the visit if the user is already scrolling (FR-460, AC45c–AC45d); combo notice shows only after the server confirms, and `{n}` = my combo total (FR-461, AC46b–AC46c, AC47 wording); `{n}` in notifications leaves out likes already reported (FR-462, AC56a); love meter position when holding the heart and near screen edges (FR-456, AC4d); scroll distance for dev to set (AC8a); ranking rows and Appendix C use the Feed Ranking PRD's terms and add the backfill pool (FR-464, AC64a); SM-4 compares equal 24-day periods, SM-C1 shows raw counts, SM-C3 from 3 likers; like averages noted for the cap (OQ-3); haptics added to Ihsan's brief; `end_reason` `offscreen` → `post_moved`; admin row label once, in three languages. |
+| 2026-12-17 | Hex reviewed the logic: no limit on combo likes (was 50), so at-cap states, copy and AC22–AC23 are gone and FR-458 becomes a server-time speed limit; overlay once per device instead of up to 3 times, waiting for other popups, with a second sentence saying combo likes can't be taken back; combo starts with no extra delay; people who long-press to report may send likes by mistake, accepted; the designer's file decides the look and the love meter is only an example; OQ-1, OQ-2, OQ-3 and OQ-8 closed. |
+| 2026-12-17 | Code check against `dev_1.6.0`: long-press Report also exists on topic and search cards, and all of them have "⋯" (OQ-4 closed); double tap also works on post detail; long-press threshold 500 ms; heart touch area too small to hold; notification text comes from the server (OQ-6 closed); liker list leaves some people out, so AC60 gets a condition; un-liking takes growth points back; admin list can't be sorted by likes, so AC77 is replaced and "by like time" gets a rule; login event name corrected; merge order with the ranking branch added. |
+| 2026-12-17 | Hex: combo also works on post detail (new AC10a); a notification the author already read turns unread at most once per hold, when the hold ends (AC55 changed, new AC55a). |
+| 2026-12-17 | **Final** (Hex). IDs checked across the repo: FR-456 to FR-466 and AB-130 are used only here. Still open for dev and design: OQ-5, OQ-7. |
+| 2026-12-17 | After final, from the UI check against code: today's like count isn't shortened (the PRD said ≥ 10,000 → "12.3K"). FR-457 now shortens it from 1,000 with the app's `formatCompactCount`; the combo counter and the notice keep the full number. FR-462 and §4 follow. FR-456: on a text-only card the counter sits 44 dp above the heart, not 64 (live cards show at most 2 lines of text, so 64 would cover the author row). |
+| 2026-12-17 | From the UI review (Hex): notice position when the heart is hidden and on post detail (FR-461, AC46d); the overlay is a full-screen guide with nothing lit, so the eligible-card rule and AC45a–AC45b are gone (FR-460); the admin "People" line gets a hover note; admin drawer shows two lines without brackets; admin "by like time" column, hints and CSV header say "people" (AB-130, Appendix A). |

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>目录 · Feed 长按连击点赞（后台）V1.6.2</title><link rel="stylesheet" href="_deck.css"></head>
+<body>
+<div class="lang-switch" role="group" aria-label="Annotation language"><button type="button" data-l="zh" aria-pressed="true">中文</button><button type="button" data-l="en" aria-pressed="false">English</button><button type="button" data-l="both" aria-pressed="false">双语 / Both</button></div>
+<div class="deck">
+<header class="doc-header"><h1><span class="zh">Feed 长按连击点赞（后台）V1.6.2 · 定稿（2026-12-18）</span><span class="en">Feed Combo Like (Admin) V1.6.2 · Final (2026-12-18)</span></h1><p class="sub zh">共 2 屏，一屏一个文件，内容和整合稿逐字相同。改动说明、文案表、核对记录只写在整合稿页头：<a href="../ui-admin-1-6-2-feed-combo-like-integrated-v1.html">ui-admin-1-6-2-feed-combo-like-integrated-v1.html</a>，请先看它。</p><p class="sub en">2 screens, one file each, identical to the integrated file. Change notes, copy table and checks are only in the header of <a href="../ui-admin-1-6-2-feed-combo-like-integrated-v1.html">ui-admin-1-6-2-feed-combo-like-integrated-v1.html</a>; read it first.</p></header>
+<section class="lane">
+  <div class="lane-title"><span class="lane-dot"></span><h2><span class="zh">AD · 内容管理详情抽屉</span><span class="en">AD · Content detail drawer</span></h2><span class="lane-fr">AB-130</span><span class="lane-n">2</span></div>
+  <p class="desc zh">运营打开帖子抽屉，看点赞是不是少数粉丝刷出来的。普通 + 连击永远等于总数；人数只算真人（不含虚拟账号），含取消了普通赞但有连击的人。</p>
+  <p class="desc en">UJ-6, Sari: opens a post's drawer to see whether its likes came from a few fans. normal + combo always equals the total; People counts real users only (no automated accounts), including people who un-liked but have combo likes.</p>
+  <div class="flow zh"><em>主路径：</em><i>内容管理列表 → 点一行 →</i> <s>AD1</s> 抽屉·有连击<span class="nl"></span><em>变体：</em><s>AD2</s> 没有连击（combo 0）</div>
+  <div class="flow en"><em>Main path:</em><i>Content list → click a row →</i> <s>AD1</s> drawer, with combo<span class="nl"></span><em>Variant:</em><s>AD2</s> no combo likes (combo 0)</div>
+    <ul class="sp-toc"><li><a href="AD1-%E8%AF%A6%E6%83%85%E6%8A%BD%E5%B1%89-%E6%9C%89%E8%BF%9E%E5%87%BB.html"><span class="zh">AD1 详情抽屉·有连击</span><span class="en">AD1 Detail drawer · with combo</span></a></li><li><a href="AD2-%E8%AF%A6%E6%83%85%E6%8A%BD%E5%B1%89-%E6%B2%A1%E6%9C%89%E8%BF%9E%E5%87%BB.html"><span class="zh">AD2 详情抽屉·没有连击</span><span class="en">AD2 Detail drawer · no combo</span></a></li></ul></section>
+</div>
+<script>
+(function(){var root=document.documentElement,btns=document.querySelectorAll('.lang-switch button');
+function set(l){root.setAttribute('data-lang',l);root.lang=l==='en'?'en':'zh-CN';btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false');});try{localStorage.setItem('deckLang',l);}catch(e){}}
+btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l);});});
+try{var s=localStorage.getItem('deckLang');if(s)set(s);}catch(e){}})();
+</script>
+</body>
+</html>
