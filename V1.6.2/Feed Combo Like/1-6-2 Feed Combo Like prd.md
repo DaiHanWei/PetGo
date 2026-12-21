@@ -2,7 +2,7 @@
 title: "Feed Combo Like"
 status: final
 created: 2026-12-11
-updated: 2026-12-17
+updated: 2026-12-20
 ---
 
 # PRD: TailTopia Pet App — Feed Combo Like (V1.6.2)
@@ -62,10 +62,10 @@ This number frames SM-1 and SM-4.
 - **Persona:** Putri, 24, a cat owner in Bandung who scrolls TailTopia most evenings.
 - **Entry:** she updates to V1.6.2 and opens Home.
 - **Path:**
-  1. On her first Home Feed visit the screen dims, and a hand animation in the middle shows a press-and-hold with hearts streaming up, with the line "Suka banget? Tahan aja! Tekan lama foto atau ❤️ buat kirim like beruntun", and a second line saying combo likes can't be taken back. She taps "Oke" (FR-460).
+  1. On her first Home Feed visit the screen dims, and a hand animation in the middle shows a press-and-hold with balloons lifting off, with the line "Suka banget? Tahan aja! Tekan lama foto atau ❤️ buat kirim like beruntun", and a second line saying combo likes can't be taken back. She taps "Oke" (FR-460).
   2. A few cards later she sees Dimas' corgi wearing a tiny raincoat, with 21 likes. She presses and holds the photo.
-  3. The heart button lights up (her 1 normal like), and hearts stream from her finger while a counter climbs +1, +2 … +30. The like count on the card climbs with it.
-  4. She lifts her finger. A small bubble by the heart says "+30 like terkirim" and "Like beruntun nggak bisa ditarik lagi ya", and fades by itself (FR-461).
+  3. The heart button lights up (her 1 normal like). A heart charges under her finger, then balloons start lifting off, one per like, and gather into a bouquet tied to her finger; a counter pops "10 like", "20 like", "30 like". The like count on the card climbs with it.
+  4. She lifts her finger. The balloons fly into the heart button, and a "+30 like" bubble rises from it and pops. Then a small bubble by the heart says "Like beruntun nggak bisa ditarik lagi ya" and fades by itself (FR-461).
 - **Climax:** the card now shows 52 likes, 31 more than before she started. She can see that she gave a lot, not just one.
 - **Resolution:** her 31 likes (1 normal + 30 combo) are saved, even if she closes the app right away (FR-459).
 - **Edge cases:**
@@ -116,9 +116,10 @@ This number frames SM-1 and SM-4.
 | **Liker** | A person who has a normal like **or** at least 1 combo like on the post. Ranking and heat count likers. |
 | **New liker in a window** | A user whose **earliest** like on the post (normal or combo) falls inside the window. Re-liking after an un-like doesn't make someone new. Per-topic figures add up over the topic's posts. |
 | **Active user** | A real (non-automated), logged-in user with at least 1 app session event in the period (tracking DB). |
-| **Combo counter** | The running "+N" shown during a combo: the user's total combo likes on this post so far. |
+| **Combo counter** | The label that pops every 10 combo likes during a hold ("10 like", "20 like" …): the combo likes of **this hold** so far. Drawn by the animation file. |
+| **Release bubble** | The "+N like" bubble that rises from the heart button after a hold ends: N = the combo likes of that hold. Drawn by the animation file. |
 | **Discovery overlay** | Full-screen dimmed guide that teaches the gesture (FR-460). |
-| **Combo notice** | One-time bubble after the first combo: how many combo likes the user has sent to this post, and that they can't be taken back (FR-461). |
+| **Combo notice** | One-time bubble after the first combo, saying that combo likes can't be taken back (FR-461). |
 | **Supported surface** | A card type or page where combo works (FR-456). |
 
 ## 4. What exists today
@@ -161,9 +162,10 @@ Diary cards have no long-press today; it's added there for combo. `[DEV]` List t
 
 **While holding:**
 1. **Heart:** when the long-press is recognised, if the heart is off it turns on. That is the user's 1 normal like (count +1).
-2. **Combo likes:** the first combo like is added the moment the long-press is recognised (t0), with no extra delay (Hex, 2026-12-17), then one every **125 ms** (8 per second) for as long as the finger stays down. There's no maximum (Hex, 2026-12-17). After holding t seconds past t0, the combo has sent floor(t × 8) + 1: about 49 after 6 s, about 481 after 1 minute. For scale: real users' posts get 1.39 likes on average in their first 48 hours (11-23 to 12-04, Feed Ranking PRD), so one fan can lift a post's shown count far above other posts. That's accepted, because ranking counts people (FR-464); SM-C3 watches it.
-3. **On screen:** the combo animation plays, the combo counter shows "+N" (my combo total on this post, continuing from earlier combos), and the card's like count rises in real time.
-4. **Haptics:** a haptic pattern plays, following the system haptics setting. `[DESIGN]` Ihsan suggests the pattern with the animation (Appendix B); not one strong pulse per like.
+2. **Combo likes:** when the long-press is recognised (t0), a heart charges for **0.8 s**; the first combo like is added at t0 + 0.8 s, then one every **125 ms** (8 per second) for as long as the finger stays down (timing from the animation file, Hex, 2026-12-18). Lifting before t0 + 0.8 s adds no combo like (the heart stays on, as the normal like). There's no maximum (Hex, 2026-12-17). After holding t seconds past t0 (t ≥ 0.8), the combo has sent floor((t − 0.8) × 8) + 1: 10 after 2 s, 42 after 6 s, 474 after 1 minute. For scale: real users' posts get 1.39 likes on average in their first 48 hours (11-23 to 12-04, Feed Ranking PRD), so one fan can lift a post's shown count far above other posts. That's accepted, because ranking counts people (FR-464); SM-C3 watches it.
+3. **On screen:** the combo animation plays (balloons, 1 balloon = 1 combo like), the combo counter pops every 10 combo likes with this hold's total ("10 like", "20 like" …), and the card's like count rises in real time. On lift the balloons fly into the heart button and the release bubble shows "+N like" for this hold. Each hold starts the counter from zero; my combo total on the post still adds up across holds (FR-457).
+4. **Haptics** (Hex, 2026-12-20), following the system haptics setting: one medium pulse at the first combo like, then one light pulse each time the combo counter pops (every 10 combo likes, about every 1.25 s). No pulse per like, none on lift.
+5. **Counting:** the app counts combo likes with its own clock on the same grid (t0 + 0.8 s, then every 125 ms), so counting works even if the animation fails to load. The animation's `likeLaunched` / `likesStep` events are used only for haptics and to keep the picture in step.
 
 **A combo ends when:**
 - the finger lifts
@@ -173,14 +175,11 @@ Diary cards have no long-press today; it's added there for combo. `[DEV]` List t
 
 Combo likes already added stay.
 
-**Combo counter position** (Albar, 2026-12-15; sizes come from the example in the UI deck, the designer's file may change them):
-- **Holding the image** (counter 76 dp wide): its centre is about 84 dp above the finger. If it doesn't fit between the top bar and the finger, it shows the same distance below the finger.
-- **Holding the heart button** (counter 60 dp wide): its centre is about 112 dp above the heart button and 24 dp to its right. On a text-only card it is about 44 dp above and 102 dp to the right, so it doesn't cover the author's name. With only one line of text it may cover part of the type tag while the finger is down; that's accepted (Hex, 2026-12-17).
-- **Near a screen edge:** the counter always stays whole, at least 8 dp from the left and right edges. It shifts sideways when the finger is too close to an edge.
+**Combo counter and bouquet position:** decided by the animation file (Hex, 2026-12-18). The bouquet sits above the finger (or the heart button) and stays where the press started, even if the finger wobbles. The counter appears just above the bouquet, and the file keeps everything at least 16 dp inside the animation area.
 
 **When only part of the post is visible** (Albar, 2026-12-15):
-- **Layer:** the combo animation and the combo counter are drawn above the feed, so the edge of the image or card never cuts them. They stay between the top bar and the bottom bar and never cover either.
-- **Heart button not visible** (e.g. under the bottom bar): the stream only rises. Nothing flies into the heart button.
+- **Layer:** the combo animation (counter and release bubble included) is one overlay above the feed, so the edge of the image or card never cuts it. `[DEV]` Size the overlay to the area **between the top bar and the bottom bar** (not the full screen); the file adapts to that size, so nothing covers either bar.
+- **Heart button not visible** (e.g. under the bottom bar): on lift the balloons float up and fade, nothing flies into the heart button, and there's no release bubble.
 
 **Who can't combo:**
 - **Own post:** long-pressing your own post's image or heart does nothing. The heart still toggles your 1 normal like (Albar, 2026-12-14).
@@ -199,14 +198,15 @@ Combo likes already added stay.
 - People who are used to long-pressing to report may send likes by mistake. Accepted, with no extra hint (Hex, 2026-12-17).
 
 **Acceptance**
-- **AC1** Not-liked post (count 10). Hold the image for 2 s after the long-press is recognised → heart on; combo counter +17 (±1); count 28 (±1) (10 + 1 normal + 17 combo).
+- **AC1** Not-liked post (count 10). Hold the image for 2 s after the long-press is recognised → heart on; the combo counter popped "10 like"; count 21 (±1) (10 + 1 normal + 10 combo); after lift the release bubble shows "+10 like" (±1).
+- **AC1a** Not-liked post. Lift 0.5 s after the long-press is recognised → heart on (count +1); no combo like, no balloon, no release bubble, no combo notice.
 - **AC2** Already-liked post. Hold the heart button → heart stays on; only combo likes are added; lifting doesn't toggle the heart.
 - **AC3** Not-liked post. Hold the heart button 2 s, then lift → heart stays on; no un-like request is sent.
 - **AC4** Hold, and the post moves so the finger is no longer on its image or heart button, or a system dialog appears → combo ends; likes already added stay.
 - **AC4a** Hold, and the post moves a little but the finger is still on its image → combo continues.
-- **AC4b** Only a thin strip of the image shows below the top bar. Hold it → combo starts; the combo counter shows whole, below the finger; nothing covers the top bar.
-- **AC4c** Only a thin strip of the image shows above the bottom bar, with the heart button hidden. Hold it → combo starts; the combo counter shows whole, above the finger, not cut at the image edge; the stream rises and nothing flies down to the heart button.
-- **AC4d** Hold the image 10 dp from the left or right screen edge → the combo counter shows whole, at least 8 dp from the edge.
+- **AC4b** Only a thin strip of the image shows below the top bar. Hold it → combo starts; the bouquet and counter show whole, inside the area between the bars; nothing covers the top bar.
+- **AC4c** Only a thin strip of the image shows above the bottom bar, with the heart button hidden. Hold it → combo starts; the bouquet and counter show whole, above the finger, not cut at the image edge; on lift the balloons float up and fade, nothing flies down to the heart button, and no release bubble shows.
+- **AC4d** Hold the image 10 dp from the left or right screen edge → the bouquet and counter show whole, at least 16 dp from the edge.
 - **AC5** Tap the heart → normal like toggles exactly as today; no combo starts.
 - **AC6** Hold on own post → nothing is sent and no animation plays; tapping own heart still toggles the normal like.
 - **AC7** Guest holds a card → login prompt; after logging in the post is not liked.
@@ -224,7 +224,7 @@ Combo likes already added stay.
 ### FR-457: Like count and heart rules
 
 - **Like count** = normal likes + combo likes, everywhere the app shows a post's like count.
-- **Format:** shorten it with the existing `formatCompactCount` (§4), because combo likes make big numbers common: 1,306 → "1,3K" in Indonesian, "1.3K" in English. Today it isn't shortened, so this changes every place that shows it. The "×N" badge (FR-463) and `{n}` in notifications (FR-462) use the same format. **The combo counter and the notice (FR-461) show the full number** ("+1.284"; EN "+1,284"), so the user sees it rise on every tick and the two always match.
+- **Format:** shorten it with the existing `formatCompactCount` (§4), because combo likes make big numbers common: 1,306 → "1,3K" in Indonesian, "1.3K" in English. Today it isn't shortened, so this changes every place that shows it. The "×N" badge (FR-463) and `{n}` in notifications (FR-462) use the same format. **The combo counter and the release bubble show the full number** with the language's thousands separator ("1.280 like", "+1.284 like"; EN "1,280 likes", "+1,284 likes"). `[DESIGN]` `[DEV]` The file must show the separator (or take the text from the app); see Appendix B.
 - **Un-like** (tap the heart while it's on) removes only the 1 normal like. Count −1. Combo likes stay.
 - **Like again** after un-liking adds 1 normal like (count +1). Combo likes are unchanged.
 - **One shared state:** after a combo, every list showing that post (Home, Following, topic, search, Diary, post detail) shows the same heart state, count and my combo total, the same way the like state is shared today.
@@ -235,9 +235,9 @@ Combo likes already added stay.
 - **AC16** Putri has 1 normal + 30 combo on a post with count 52. She un-likes → heart off, count 51.
 - **AC17** She likes again → heart on, count 52. Her combo likes stay 30.
 - **AC18** After a combo on Home, open the same post from her profile → same count, heart state and my combo total.
-- **AC19** Putri has 30 combo likes from yesterday. She reopens the app and holds the same post → the counter starts at +31.
+- **AC19** Putri has 30 combo likes from yesterday. She reopens the app and holds the same post for 2 s → the counter pops "10 like" (this hold only); her combo total on the post becomes 40.
 - **AC20** Dimas' profile "Suka" before Putri's combo is 100 → after her 1 normal + 30 combo, it shows 131.
-- **AC20a** A post with 1,306 likes shows "1,3K" in Indonesian and "1.3K" in English; 999 shows "999". While holding, the combo counter shows "+1.284" (EN "+1,284"), and so does the notice.
+- **AC20a** A post with 1,306 likes shows "1,3K" in Indonesian and "1.3K" in English; 999 shows "999". After a hold of 1,284 combo likes, the release bubble shows "+1.284 like" (EN "+1,284 likes").
 
 ### FR-458: No combo limit, server-side speed limit
 
@@ -249,7 +249,7 @@ Combo likes already added stay.
 - `[DEV]` Store combo totals and the post's like count in a type that can't overflow.
 
 **Acceptance**
-- **AC21** Hold for 60 s → the counter keeps rising the whole time and reaches about +481 (±8); the server total equals the counter.
+- **AC21** Hold for 60 s → balloons and counter pops keep coming the whole time; the last counter pop is "470 like"; the release bubble shows about "+474 like" (±8); the server's added total equals the release bubble.
 - **AC22**, **AC23** (removed 2026-12-17 with the limit of 50)
 - **AC24** A forged request with a new hold id claims 100,000 combo likes over a reported hold of 4 hours, from an account with a full allowance → the server stores 4,800.
 - **AC25** A script sends forged combo requests non-stop for 10 minutes from an account with a full allowance → at most 9,600 are stored in total (4,800 allowance + 600 s × 8).
@@ -269,7 +269,7 @@ Combo likes already added stay.
 - **App killed mid-hold:** at most the last ~2 s of combo likes are lost. This is accepted.
 - **Offline or request failed:** the app retries unsent combo likes **once**, while the app is still running: when the connection comes back if it was offline, or right after the failure if it was online. If that fails, it drops them silently. There's no error toast.
 - **What the screen shows:**
-  - While unsent combo likes exist, count and counter = the latest server value + local unsent likes, so the number never jumps back mid-hold.
+  - While unsent combo likes exist, the like count = the latest server value + local unsent likes, so the number never jumps back mid-hold.
   - A response older than one already applied for that post is ignored.
   - When nothing is unsent, the app shows the server's values. If something was dropped, the count corrects itself.
 - **Deleted or hidden post:** if the post was deleted or hidden mid-combo, unsent likes are dropped silently.
@@ -278,10 +278,10 @@ Combo likes already added stay.
 - **Updating lists during a hold:** only the held card updates on each tick. Other lists showing the post update when a batch response arrives (keeps low-end Android smooth).
 
 **Acceptance**
-- **AC27** Hold 6 s with network on → at most 4 combo requests (one about every 2 s, plus one on lift); the server total equals the counter.
+- **AC27** Hold 6 s with network on → at most 4 combo requests (one about every 2 s, plus one on lift); the server's added total equals the release bubble.
 - **AC27a** Putri holds the same post for 2 s on Monday and 3 s on Thursday → the server has two hold records with their own amounts and times, and they add up to her combo total.
-- **AC28** Hold 6 s on a throttled network → the count and counter never go down, during or after the hold.
-- **AC29** Hold 5 s, then kill the app 1 s after the last periodic send → on reopen the count is at most ~2 s of likes lower than the counter showed, and never higher.
+- **AC28** Hold 6 s on a throttled network → the like count never goes down, during or after the hold.
+- **AC29** Hold 5 s, then kill the app 1 s after the last periodic send → on reopen the count is at most ~2 s of likes lower than the card showed, and never higher.
 - **AC30** Airplane mode, hold 3 s, turn the network back on within the same session → all likes arrive once; the count matches the server.
 - **AC31** Airplane mode, hold 3 s, kill the app → on reopen the count shows the server value with no duplicate likes.
 - **AC32** The same request (same hold id, same running total) is sent twice → counted once.
@@ -330,21 +330,21 @@ Teaches the gesture to people who would never find it (Albar, 2026-12-14).
 
 ### FR-461: Combo notice ("can't take back")
 
-- After a user's **first combo that ends with a lift**, a small bubble appears next to that card's heart button (copy in Appendix A).
+- After a user's **first combo that ends with a lift**, once the release animation is over (the release bubble has popped; if the heart button was hidden, once the balloons have faded), a small bubble appears next to that card's heart button (copy in Appendix A). It never shows at the same time as the release bubble (Hex, 2026-12-20).
 - **Heart button not visible** (e.g. under the bottom bar): the same bubble appears next to the post instead, with its arrow on the visible part of the photo (Hex, 2026-12-17). On post detail it sits above the bottom bar, with its arrow on the bar's heart. It stays at least 8 dp from the screen edges.
-- **Only after the server confirms** (Albar, 2026-12-15): the bubble says "terkirim" (sent), so it shows once the server has accepted that hold's likes. If that takes more than 2 s after the lift (e.g. offline), it doesn't show, and the next combo that ends with a lift shows it instead.
-- The bubble has two lines (Albar, 2026-12-14, UI step 3): first "+{n} like terkirim", where `{n}` = **my combo total** on this post as confirmed by the server (normal like not included), so it always matches the combo counter (Albar, 2026-12-15); then the "can't take back" sentence.
+- **Only after the server confirms** (Albar, 2026-12-15): it shows only if the server has accepted that hold's likes within 2 s of the lift. If not (e.g. offline), it doesn't show, and the next combo that ends with a lift shows it instead.
+- The bubble has **one line**, the "can't take back" sentence. The number is already shown by the release bubble, so the "+{n} like terkirim" line is gone (Hex, 2026-12-20).
 - It doesn't block the card: scrolls pass through it, and taps next to it reach the card. A tap on the bubble itself only closes it (so it can't toggle the heart beside it).
 - It closes by itself after about 3 s, or when the user taps it or scrolls.
 - **Counts as seen only after it has been visible for at least 1 s** (Albar, 2026-12-14). If the first combo ends without a lift (scroll, post moving away from the finger, app in background), or the bubble closes within 1 s, it shows again after the next combo that ends with a lift.
 - **Shown once per account.** Guests never send combos, so they never see it. Whether the account has seen it is stored on the server, so it doesn't repeat on a new phone (Albar, 2026-12-14).
 
 **Acceptance**
-- **AC46** First combo → bubble by the heart on lift; it fades after ~3 s.
-- **AC46a** Putri's first combo sends 1 normal + 30 combo likes and ends with a lift → the bubble reads "+30 like terkirim" / "Like beruntun nggak bisa ditarik lagi ya".
+- **AC46** First combo → after the release bubble pops, the notice shows by the heart; it fades after ~3 s.
+- **AC46a** Putri's first combo sends 1 normal + 30 combo likes and ends with a lift → the release bubble shows "+30 like" and pops; then the notice reads "Like beruntun nggak bisa ditarik lagi ya"; the two are never on screen together.
 - **AC46b** Airplane mode, first combo, lift → no bubble. Back online, the next combo that ends with a lift → the bubble shows.
-- **AC46c** Putri's first hold adds 24 and ends by scrolling; she holds the same post again, adds 6 and lifts → the combo counter shows +30 and the bubble reads "+30 like terkirim".
-- **AC46d** First combo on a strip of photo at the bottom, heart under the bottom bar → after the lift, the bubble shows next to the post, arrow on the photo.
+- **AC46c** Putri's first hold adds 24 and ends by scrolling (no notice); she holds the same post again, adds 6 and lifts → the release bubble shows "+6 like"; then the notice shows; her combo total on the post is 30.
+- **AC46d** First combo on a strip of photo at the bottom, heart under the bottom bar → after the lift the balloons fade with no release bubble; then the notice shows next to the post, arrow on the photo.
 - **AC47** Second combo, on any post, after the bubble has been seen → no bubble.
 - **AC48** First combo ends because the user scrolls → no bubble is counted as seen; the next combo that ends with a lift shows it.
 - **AC49** Bubble seen for 3 s on phone A → never shows on phone B for the same account.
@@ -368,7 +368,7 @@ Combo likes use the **existing like notification and its merge rules**. The text
 - **Chinese:** the server also has a Chinese text; use the zh column in Appendix A.
 
 **Acceptance**
-- **AC50** Dimas has an unread like notification with 2 new likers (1 normal like each). Putri, heart off, holds his post until the counter shows +30 → one notification "Putri dan 2 lainnya mengirim 33 like ke postinganmu" (2 + 1 + 30); no new notification row.
+- **AC50** Dimas has an unread like notification with 2 new likers (1 normal like each). Putri, heart off, holds his post until 30 combo likes are sent (release bubble "+30 like") → one notification "Putri dan 2 lainnya mengirim 33 like ke postinganmu" (2 + 1 + 30); no new notification row.
 - **AC51** Within that unread notification, Putri un-likes and likes again 3 times → `{n}` doesn't change.
 - **AC52** Putri holds for 12 s → Dimas gets at most 1 push for it.
 - **AC53** Dimas has the "Suka" push switch off → no push; the in-app notification still updates.
@@ -457,7 +457,7 @@ Self-built tracking (not PostHog). Every event carries the user id (or guest dev
 New events and new field values must be added to the server's event list (`event-catalog.yaml`). All fields are the app's own values. Counts that matter (SM-1, SM-3) come from the business DB. If the app is killed mid-hold, no `post_combo_like_sent` fires.
 
 **Acceptance**
-- **AC71** A hold of 3 s past t0 → exactly one `post_combo_like_sent` with `count_this_hold` = 25 (±1).
+- **AC71** A hold of 3 s past t0 → exactly one `post_combo_like_sent` with `count_this_hold` = 18 (±1).
 - **AC72** Guest long-press → `login_guide_hard_dialog_shown` with `entry_source = combo_like`.
 
 ### AB-130: Admin content detail shows the split
@@ -479,28 +479,24 @@ New events and new field values must be added to the server's event list (`event
 
 ### Cross-cutting: animation, performance and accessibility
 
-- **Feel** `[DESIGN]`: continuous positive feedback for the whole hold, so holding longer feels rewarding. It should feel like the same family as the existing double-tap like (a heart flies from the finger to the heart button), with clearly more going on. The double-tap animation itself doesn't change.
-- **One Rive scene per card**, emitting many elements. **Never one Rive instance per heart** (the V1.5.4 iOS crash). Create the scene when the combo starts and release it about 1 s after the combo ends, the same way the double-tap animation is handled now.
-- **Visual direction** `[DESIGN]`: hearts, claps, paws or something else that suits a pet community. The designer brief is in Appendix B.
-- **The designer's file decides the final look** (Hex, 2026-12-17). The "love meter" in the UI deck (a heart that fills as you hold, with the counter inside) is **only an example**. Build the animation and the counter from Ihsan's file, not from the deck. Until it arrives, only these points are fixed:
-  - The user sees "+N" rising during the whole hold.
-  - The animation can run for as long as the finger stays down. There's no end or "full" state, because there's no limit (FR-458).
-  - The counter is never cut off or covered by the finger (position rules in FR-456).
-  - The counter still shows with Reduce Motion on or when the animation file fails to load. Settle with Ihsan and dev which parts are native (Appendix B).
-- **Reduced motion:** with the system Reduce Motion setting on, a simpler version plays (no particle stream; the combo counter and heart state only). `[DESIGN]`
-- **Fallback:** if the `.riv` asset fails to load, the combo still works with no animation. The counter and count still update.
-- **Smoothness:** stays smooth while it fires 8 times a second on low-end Android. `[DEV]` Before dev starts, name the low-end test device and the frame budget (share of frames over 16 ms during a 60 s hold, measured with Flutter DevTools).
-- **Rive handoff:** once the design is chosen, fill in Appendix B's table in this PRD before dev starts.
+- **The animation file** is Ihsan's balloon file, delivered 2026-12-18 (Hex: build it as the file does). Names, inputs and events are in Appendix B. While holding: a heart charges under the finger for 0.8 s, then one heart-shaped balloon lifts off per combo like and gathers into a bouquet tied to the finger (at most 20 shown; from the 21st the oldest floats away; no maximum). The counter pops every 10 combo likes. On lift the balloons fly into the heart button one by one and the release bubble "+N like" rises from it and pops. The "love meter" in the UI deck was only an example and is not built.
+- **One Rive scene at a time**, emitting many elements. **Never one Rive instance per balloon** (the V1.5.4 iOS crash). One overlay between the top and bottom bars (FR-456), wrapped so it takes no touches; the app detects the long-press and drives the file. Create the scene when the combo starts and release it once the release animation is over (about 3–4 s after lift with a full bouquet). A new press clears the previous hold's animation at once.
+- **Reduced motion** (from the file, Hex, 2026-12-18): with the system Reduce Motion setting on, the charge, the punch and the counter stay the same, but there's no bouquet and no strings: each balloon rises a short way and drops into the heart button. The release bubble fades in, rises a little in a straight line and fades out.
+- **Fallback** (Hex, 2026-12-20): if the `.riv` asset fails to load, the combo still works with no animation and no counter: the heart turns on, the card's like count rises in real time, haptics still play, and combo likes are sent as usual. No native counter is built.
+- **Font:** the counter and the release bubble use a referenced font. `[DEV]` Supply the app's font (Poppins) through the asset loader, not the Inter file that comes with it; `[DESIGN]` Ihsan checks that Poppins still keeps 16 dp from the edges.
+- **Smoothness:** stays smooth at 8 balloons a second on low-end Android. `[DEV]` Before dev starts, name the low-end test device and the frame budget (share of frames over 16 ms during a 60 s hold, measured with Flutter DevTools). If it drops frames, ask Ihsan for a lighter export (fewer balloons in the bouquet, no soft shadows); don't change it in code.
+- **First check on a real device** (`[DEV]`, before other integration work): the file uses Rive scripting, so it needs the latest rive 0.14.x and Flutter 3.32+. Load it, set the touch point and `holding = true`: balloons must appear from 0.8 s. If only the heart shows, the scripts aren't running.
 
 **Acceptance (QA cases from the handoff)**
-- **AC78** Hold 60 s on the named low-end device → frames over 16 ms stay within the budget dev set, and the animation and counter keep running to the end.
+- **AC78** Hold 60 s on the named low-end device → frames over 16 ms stay within the budget dev set, and balloons and counter pops keep coming to the end.
 - **AC79** Scroll mid-combo → the combo ends cleanly; no leftover animation on other cards.
 - **AC80** Send the app to the background mid-combo → the combo ends; sent likes are kept; no animation is stuck on return.
-- **AC81** Combo on two cards one right after the other → each card's animation plays and is released.
+- **AC81** Combo on two cards one right after the other → the first hold's animation clears at once when the second press starts; the second plays and is released.
 - **AC82** Named low-end Android device → share of frames over 16 ms during a combo is no worse than during the double-tap animation.
 - **AC83** iOS: 50 combos across different posts in one session → memory (Xcode memory gauge; baseline = after 10 s idle on Home) returns to baseline ± 50 MB after the animations release; no crash.
-- **AC84** Reduce Motion on → the simple version plays; the overlay shows a still image.
-- **AC85** Rive asset missing → combo likes still send; the counter and count update.
+- **AC84** Reduce Motion on → no bouquet or strings; each balloon rises a little and drops into the heart; the counter still pops; the discovery overlay shows a still image.
+- **AC85** Rive asset missing → combo likes still send; no animation and no counter; the heart turns on and the like count updates; haptics play.
+- **AC85a** Hold with the heart button visible, lift after 3 s → balloons fly into the heart one by one; the release bubble shows "+18 like" (±1) and pops; the like count on the card matches.
 
 ## 6. Non-goals
 
@@ -542,7 +538,7 @@ All figures use the full calendar month after release (January 2027) unless the 
 | # | Question | Owner | Albar's recommendation |
 |---|---|---|---|
 | OQ-5 | Backend: where combo totals are stored, the reader list, and where my combo total is delivered. | `[DEV]` | Store combo likes outside `content_likes` as a per-user-per-post total plus one record per hold with its time; return my combo total with the like state (FR-457, FR-459). |
-| OQ-7 | Animation direction and Rive details (Appendix B). | `[DESIGN]` Ihsan | Brief sent from Appendix B. |
+| OQ-7 | Animation file follow-ups (Appendix B): remove the unused Maximum state, show "like" / "likes" from the app's language and the thousands separator, check Poppins, add the discovery overlay's hand animation and still image. | `[DESIGN]` Ihsan | Balloon file delivered 2026-12-18; these follow-ups go back to Ihsan. |
 
 Closed by Hex on 2026-12-17: OQ-1 (overlay waits its turn, FR-460), OQ-2 and OQ-3 (no limit, so no at-cap state or setting, FR-458), OQ-8 (the animation will be ready; no fallback plan needed). Closed by a code check the same day: OQ-4 (every card type that loses long-press Report has "⋯", FR-456) and OQ-6 (the server renders the text, FR-462).
 
@@ -566,8 +562,9 @@ App screens are in Indonesian. The app's English UI uses the EN column.
 | Overlay line 1 | Suka banget? Tahan aja! Tekan lama foto atau ❤️ buat kirim like beruntun | Really love it? Just hold! Press and hold the photo or ❤️ to send combo likes | 特别喜欢？长按照片或 ❤️ 连续点赞 |
 | Overlay line 2 (new, Hex 2026-12-17) | Like beruntun nggak bisa ditarik lagi ya | Combo likes can't be taken back | 连击点赞不能撤回哦 |
 | Overlay button | Oke | Got it | 知道了 |
-| Combo notice, line 1 (Albar, 2026-12-14) | +{n} like terkirim | +{n} likes sent ({n} = 1: "+1 like sent") | 已送出 +{n} 个赞 |
-| Combo notice, line 2 | Like beruntun nggak bisa ditarik lagi ya | Combo likes can't be taken back | 连击点赞不能撤回哦 |
+| Combo notice (one line; the "+{n} like terkirim" line was removed by Hex on 2026-12-20) | Like beruntun nggak bisa ditarik lagi ya | Combo likes can't be taken back | 连击点赞不能撤回哦 |
+| Combo counter, in the animation file (Hex, 2026-12-20) | {n} like | {n} likes ({n} = 1 never happens: it pops at 10, 20 …) | {n} 个赞 |
+| Release bubble, in the animation file (Hex, 2026-12-20) | +{n} like | +{n} likes ({n} = 1: "+1 like") | +{n} 个赞 |
 | Notification, 1 person | {0} mengirim {n} like ke postinganmu | {0} sent {n} likes to your post ({n} = 1: "sent 1 like") | {0} 给你的帖子点了 {n} 个赞 |
 | Notification, several | {0} dan {1} lainnya mengirim {n} like ke postinganmu | {0} and {1} others sent {n} likes to your post ({1} = 1: "1 other", as in today's text) | {0} 和另外 {1} 人给你的帖子点了 {n} 个赞 |
 | Liker list badge | ×{N} | ×{N} | ×N |
@@ -623,19 +620,22 @@ App screens are in Indonesian. The app's English UI uses the EN column.
 > - Konsep animasi: boleh kirim arah atau beberapa opsi dulu, kita lihat bareng lalu dikembangkan.
 > - Setelah konsep fix, baru diskusi dengan developer soal penamaan dan parameter Rive untuk integrasi.
 
-**Rive handoff (fill in once the design is chosen)** `[DESIGN]` `[DEV]`
+**Rive handoff** (filled in 2026-12-20 from Ihsan's `SPEC.md` and `HANDOFF.md`, which dev gets with the file) `[DESIGN]` `[DEV]`
 
 | Item | Value |
 |---|---|
-| `.riv` file | TBD |
-| Artboard / state machine | TBD |
-| Runtime inputs (name, type, default, range) | TBD, e.g. a trigger per combo like, a bool for "heart button visible" (off = stream only rises, FR-456) (suggestion: the number stays native; see Cross-cutting) |
-| Safe to fire triggers repeatedly at 8/s? | TBD |
-| Events out (e.g. "landed") | TBD |
-| Reduced-motion variant | TBD |
-| Overlay hand animation | TBD (same file or separate) |
-| Haptic pattern (holding) | TBD: Ihsan suggests, dev confirms what iOS and Android support (FR-456) |
-| Fallback if the asset fails | No animation; counter and count still work (Cross-cutting, AC85) |
+| `.riv` file | `superlike_balloon.riv` (125 KB), uses Rive scripting: rive Flutter latest 0.14.x, Flutter 3.32+ |
+| Artboard / state machine / view model | `StreakLike` / `StreakLike` / `StreakLike`, default instance `Default`; `Fit.layout`; design size 390 × 844, adapts to the overlay's real size |
+| Inputs the app sets | `holding` (bool, false): true at t0, false when the combo ends · `tapX`, `tapY` (number, 195 / 620): touch point, set before `holding` · `targetX`, `targetY` (number, 40 / 780): heart button centre · `targetVisible` (bool, true) · `fromButton` (bool, false): press started on the heart · `reduceMotion` (bool, false) · `likeCount` (number, 0): counter number, + `stepLikes` on each `likesStep`, 0 at a new hold · `totalLikes` (number, 0): release bubble number, set on lift to this hold's combo likes · `stepLikes` (number, 10): keep 10 · counter colours (optional) |
+| Never set | `editorTouch` (false by default; editor test only) and `limit` (no maximum in this PRD, so the app never fires it). All other properties are internal |
+| Events out | `likeLaunched` (each balloon = 1 combo like), `likesStep` (every 10th), `balloonArrived` (each balloon reaching the heart on release), `limitReached` (never, since `limit` is never fired) |
+| Timing | Charge 0 – 0.8 s from `holding = true`; balloon n at 0.8 + (n − 1) × 0.125 s; release before 0.8 s = nothing |
+| Safe to fire repeatedly at 8/s? | Yes: one clock inside the file, fixed reused pools, nothing created per frame |
+| Reduced-motion variant | `reduceMotion = true` (Cross-cutting) |
+| Overlay hand animation | Not delivered yet (OQ-7) |
+| Haptic pattern (holding) | App side (Hex, 2026-12-20): medium at the first combo like, light at each counter pop (FR-456) |
+| Font | Referenced font asset `AppFont`: supply Poppins through the asset loader |
+| Fallback if the asset fails | No animation and no counter; count, heart and haptics still work (Cross-cutting, AC85) |
 
 ## Appendix C. Lines for `2.数据算法/` (Hex to commit)
 
@@ -686,3 +686,4 @@ The folder is `PetGo/2.数据算法/` in the PetGo repo (the handoff calls it `T
 | 2026-12-17 | **Final** (Hex). IDs checked across the repo: FR-456 to FR-466 and AB-130 are used only here. Still open for dev and design: OQ-5, OQ-7. |
 | 2026-12-17 | After final, from the UI check against code: today's like count isn't shortened (the PRD said ≥ 10,000 → "12.3K"). FR-457 now shortens it from 1,000 with the app's `formatCompactCount`; the combo counter and the notice keep the full number. FR-462 and §4 follow. FR-456: on a text-only card the counter sits 44 dp above the heart, not 64 (live cards show at most 2 lines of text, so 64 would cover the author row). |
 | 2026-12-17 | From the UI review (Hex): notice position when the heart is hidden and on post detail (FR-461, AC46d); the overlay is a full-screen guide with nothing lit, so the eligible-card rule and AC45a–AC45b are gone (FR-460); the admin "People" line gets a hover note; admin drawer shows two lines without brackets; admin "by like time" column, hints and CSV header say "people" (AB-130, Appendix A). |
+| 2026-12-20 | Ihsan's balloon file arrived (Hex: build it as the file does). First combo like at t0 + 0.8 s; the counter pops every 10 with this hold's total, and a release bubble shows "+N like" after lift; Reduce Motion and fallback follow the file (no native counter); the app counts with its own clock; overlay sized between the bars; haptics medium at the first like and light at each counter pop; the combo notice keeps only the "can't take back" line and waits for the release bubble to pop. Numbers recalculated (AC1, AC19, AC21, AC46–AC46d, AC50, AC71), new AC1a and AC85a; Appendix B table filled in; Appendix A counter and bubble copy added. Needs Hex's review again. |
