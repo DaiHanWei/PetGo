@@ -1,6 +1,6 @@
 ---
 title: "电商当日达：Lalamove API 叫车 + 收货地址地图钉点"
-status: draft
+status: final
 created: 2026-12-21
 updated: 2026-12-21
 ---
@@ -405,3 +405,4 @@ Lalamove 企业号和 API 已开通（Hex 12-20）。接上之后：
 | 2026-12-21 | 补：Lalamove 开关同时管结算报价（关掉后结算不报价，Hex 定，AC40a、OQ-H）；OQ-B 改为钉点也用于报价；§10 加结算报价 5 分钟复用、开关和缺配置时直接「问不到」、上线检查清单；加 OQ-8 报价频率限制 | Hex / Claude |
 | 2026-12-21 | Hex 定：新版 App 结算时三城地址没钉点就拦住、先补钉点再下单（旧版 App、网页商城不拦，后端按版本号兜底 `ADDRESS_PIN_REQUIRED`）；去掉离区太远提醒，不导入区中心点（删 OQ-5、上线清单第 3 项）；AC3、AC4、AC6、AC7 改写；加 OQ-I | Hex / Claude |
 | 2026-12-21 | OQ-7 关闭：Hex 已把 Lalamove 账号交给研发 | Hex / Claude |
+| 2026-12-21 | **定稿**（Hex）：全仓核对 FR-481 ~ 485 / AB-140 ~ 143 无撞号；OQ-1、2、4、8 开发时由研发核实，不挡定稿；进 UI 流程 | Hex / Claude |
