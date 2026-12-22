@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="zh-CN" data-lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>目录 · 电商优惠专区 网页商城 V1.6.2</title><link rel="stylesheet" href="_fonts.css"><link rel="stylesheet" href="_deck.css"></head><body><div class="deck">
+<header class="doc-header">
+<h1>电商优惠专区 + 三档运费 + 不可单买（网页商城）V1.6.2 · 定稿 · 2026-12-22</h1>
+<p class="sub"><b>已定稿拆页（2026-12-22，Hex「定稿，拆页吧」）：</b>23 屏，一屏一个文件，在同目录 <code>拆页-网页/</code>，从 <code>00-目录.html</code> 进；拆页内容和本稿逐字一致，以本稿为准。独立审稿做了首审 + 两轮复审，客观错误已改。PRD：<code>Toko Deal Zone/1-6-2 Toko Deal Zone prd.md</code>（12-21 定稿）。同目录还有 App 稿、后台稿。规则和 App 一致，唯一不同：<b>网页 1.6.2 没有地址钉点，原价档（普通件不到 100.000）当日达不报价、不出，只能选 Reguler</b>；满门槛后当日达照现在按补贴价出（Hex 12-21 晚定，PRD §5.5 已同步）。</p>
+<p class="sub">示例数字和 App 稿同一套：专区商品原价 50.000 / 专区价 35.000；省运费门槛 100.000；雅加达补贴 Reguler 10.000、Sameday 26.000；原价档 Biteship 19.000（网页不出当日达）；满额免运 200.000 封顶 10.000。示例商品和 App 稿一致：专区 WG Freeze Dried Duck Liver 100 g、普通件 Goodies Long Lasting Dental Bar 85 g（Rp 40.000，小件）、不可单买 Profelin…Scallop Toping 85 g（Rp 21.000，生产库最长商品名，压测换行）。金额写法照网页现有「Rp 35.000」（Rp 后有空格，<code>Price</code> 组件）。</p>
+<h3>12-21 Hex 六轮决定已落（第五版）</h3><ul><li>专区商品卡：「Hemat Rp x」胶囊换成折扣比例「-30%」：折扣比例写在划线价后面，深绿实底白字小胶囊（Hex 12-22；<code>--ok</code> 实底白字，向下取整、最少 1%）；售罄卡不显示比例；加购钮回到网页 <code>.pc</code> 现有位置（价格行右侧）。商品流「最低专区价」卡按 PRD §5.9 只显示最低专区价 + 划线价 + Promo 角标，不加折扣比例（Hex 12-21 定）。</li>
+<li>「Promo」角标只留在商品流 / 搜索 / 品类页的商品卡上，改深红底白字，和「Lagi promo」分开；专区商品不显示「Lagi promo」。首页区块卡、专区页卡不放角标（PRD §5.7 / §5.8，同 App）。购物车、结算商品行的「Promo」小标签同样深红底白字。售罄统一「Stok habis」。</li>
+<li>手机首页区块最后加「Lihat semua」收尾卡（新增 A3）；电脑一行 5 张、超出照品类行 A4 画出右侧「下一页」箭头（A2）。</li>
+<li>E6 补保价行（照代码 checkout.ts:379-381）。</li>
+<li>购物车「ongkir mulai」、结算「ongkir jadi」；新增 D5「Pilih 1 produk lain biar bisa checkout」（不带按钮）；结算两条提示同时满足只出不可单买；详情页选中专区规格隐藏券行；B4 空态加「Lihat produk lain」。</li>
+<li>省运费提示条保持网页浅紫、全部售罄提示卡用网页现有卡片样式，不跟 App 统一。</li></ul>
+<h3>每条泳道</h3>
+<ul>
+<li><b>A 商城首页</b>：品类入口下面、券带上面加「Promo Hemat」横滑区块，卡片显示专区价、划线原价、划线价后面深绿实底白字折扣小胶囊「-30%」、加购钮（左上不放角标），手机横滑最后一张「Lihat semua」收尾卡；商品流里的专区商品卡显示最低专区价 + 划线 + 角标（搜索、品类页同样）。</li>
+<li><b>B 专区页</b> <code>/toko/promo</code>：面包屑 + 标题 + 两行规则小字 + 商品网格；有售罄（Stok habis，折扣条变灰）、空态（带「Lihat produk lain」）、全部售罄三种状态。</li>
+<li><b>C 商品详情</b>：专区规格显示专区价 + 划线 + 每单限 1 件；数量 ≥ 2 加「第 2 件起」小字；三城不到门槛的估运费只写「买满 Rp100.000 运费 Rp10.000 起」；不可单买规格只剩加入购物车；选中专区规格时隐藏券行。</li>
+<li><b>D 购物车</b>：专区行拆价；原价档「还没算运费」+「再买 RpX」；不可单买没有搭配件时 Checkout 灰 + 提示条；有可搭配但没勾时只提示勾选、不带按钮。</li>
+<li><b>E 结算</b>：报价中、原价档（只出 Reguler 实时价 + 再买提示）、补贴档（当日达价目表价；Reguler 划线原价）、原价档的配送方式列表（没有当日达）、Reguler 也问不到（再买 RpX 按 RpY 下单 + 去逛逛 / 重新计算）、停留时被设成不可单买。</li>
+</ul>
+<h3>不出稿的（只改行为或文字，界面不变）</h3>
+<ul>
+<li>购物指南 FAQ 第 6 条的保价费率改为读后台（FR-486）：版面和文案不变，只是数字来源变了。</li>
+<li>专区件不能用优惠券：沿用现有券列表「不满足门槛」的样子；PawCoin 照常能付，结算页不加提示。</li>
+<li>结算停留超过 30 分钟提交：沿用现有「报价过期请刷新」。Banner 跳专区页只是多一个跳转目标，落到 B1。</li>
+<li>专区页加载中、加载失败，首页区块不显示、没有品类入口时紧接紫色大块：网页同 App 规则，不重复画（各屏说明里写了）。</li>
+</ul>
+<h3>核对摘要</h3>
+<ul>
+<li><b>现状来源</b>：商城首页照品类管理网页稿 A1 / A2；商品详情、购物车照 V1.1 网页商城定稿 D / E 泳道；结算页基准稿过时，<b>读了代码</b>（<code>origin/dev_1.6.0</code> <code>0bacd1665</code>，见 E 泳道说明）。专区页骨架照品类页 B1 / B2 / B5。</li>
+<li><b>文案</b>：PRD 写好的印尼语原样用；沿用网页现有词条「Belum termasuk ongkir」「Menghitung ongkir…」「Kamu hemat Rp x di pesanan ini」「Belanja Rp x lagi untuk potongan ongkir」「Ditambahkan ke keranjang」；新句子的英文写在各屏说明里。</li>
+<li><b>token 核对</b>：见下方「token_audit」一段。</li>
+</ul>
+<h3>token_audit</h3>
+<p class="sub"><code>token_audit.py</code>（第三版重跑）：11 种值不在 App token 表里——字号 48，行高 1.5，间距 6 / 14 / 20 / 26 / 28 / 34 / 40 / 120 / 324。
+<b>全部来自照搬的网页商城现有样式</b>：48 是电脑页标题 <code>.kw-top.d .kw-h</code> 和商品卡占位图标；1.5 是网页正文行高 <code>.scr</code> / 空态 <code>.cC-fail .empty p</code>；6 / 20 <code>.dP-dock</code>、14 <code>.dd-ticket.sm</code>、20 <code>.dC-g</code> / <code>.dP-buy</code>、28 <code>.dP-rvs</code>、34 <code>.stick</code> / <code>.sheet</code>、40 / 120 电脑页边距 <code>.kw-top.d</code>、324 是 C3 底稿（网页 D2）往上滚的偏移；26 是状态栏画框。
+上一版的 3 / 10（<code>.pill.promo</code>）随「Promo」角标换色已不再出现。
+网页用网页商城自己的尺寸体系（正文 16），不走 App token。本稿新增的 <code>dz-</code> 样式全部落在 token 值上（2 / 4 / 8 / 12 / 16 / 24 / 32 / 48）。
+另报 1 条「#f8f2ff 底 + 白卡 ← E4」：是网页现有「Pilih kurir」底部抽屉（V1.1 F4 的 <code>.sheet</code>，白色圆角）盖在结算页浅紫底上，结构照搬，不是自创浅底白卡。</p>
+</header><section class="lane"><h2>A · 商城首页「Promo Hemat」区块</h2><ul class="sp-toc"><li><a href="A1-%E5%95%86%E5%9F%8E%E9%A6%96%E9%A1%B5-%E6%89%8B%E6%9C%BA.html"><b>A1</b>商城首页 · 手机</a></li><li><a href="A2-%E5%95%86%E5%9F%8E%E9%A6%96%E9%A1%B5-%E7%94%B5%E8%84%91.html"><b>A2</b>商城首页 · 电脑</a></li><li><a href="A3-%E5%95%86%E5%9F%8E%E9%A6%96%E9%A1%B5-%E5%8C%BA%E5%9D%97%E6%BB%91%E5%88%B0%E6%9C%80%E5%90%8E-%E6%89%8B%E6%9C%BA.html"><b>A3</b>商城首页 · 区块滑到最后（手机）</a></li></ul></section><section class="lane"><h2>B · 专区页</h2><ul class="sp-toc"><li><a href="B1-%E4%B8%93%E5%8C%BA%E9%A1%B5-%E6%89%8B%E6%9C%BA.html"><b>B1</b>专区页 · 手机</a></li><li><a href="B2-%E4%B8%93%E5%8C%BA%E9%A1%B5-%E7%94%B5%E8%84%91.html"><b>B2</b>专区页 · 电脑</a></li><li><a href="B3-%E4%B8%93%E5%8C%BA%E9%A1%B5-%E6%9C%89%E5%94%AE%E7%BD%84-%E6%89%8B%E6%9C%BA-%E6%BB%91%E5%88%B0%E5%BA%95.html"><b>B3</b>专区页 · 有售罄（手机，滑到底）</a></li><li><a href="B4-%E4%B8%93%E5%8C%BA%E9%A1%B5-%E7%A9%BA%E6%80%81-%E6%89%8B%E6%9C%BA.html"><b>B4</b>专区页 · 空态（手机）</a></li><li><a href="B5-%E4%B8%93%E5%8C%BA%E9%A1%B5-%E5%85%A8%E9%83%A8%E5%94%AE%E7%BD%84-%E6%89%8B%E6%9C%BA.html"><b>B5</b>专区页 · 全部售罄（手机）</a></li></ul></section><section class="lane"><h2>C · 商品详情：专区价、估运费、不可单买</h2><ul class="sp-toc"><li><a href="C1-%E5%95%86%E5%93%81%E8%AF%A6%E6%83%85-%E4%B8%93%E5%8C%BA%E8%A7%84%E6%A0%BC-%E6%89%8B%E6%9C%BA.html"><b>C1</b>商品详情 · 专区规格（手机）</a></li><li><a href="C2-%E5%95%86%E5%93%81%E8%AF%A6%E6%83%85-%E4%B8%93%E5%8C%BA%E8%A7%84%E6%A0%BC-%E6%95%B0%E9%87%8F-3-%E7%94%B5%E8%84%91.html"><b>C2</b>商品详情 · 专区规格 · 数量 3（电脑）</a></li><li><a href="C3-%E5%95%86%E5%93%81%E8%AF%A6%E6%83%85-%E4%BC%B0%E8%BF%90%E8%B4%B9%E5%8E%9F%E4%BB%B7%E6%A1%A3-%E6%89%8B%E6%9C%BA-%E6%B8%B8%E5%AE%A2.html"><b>C3</b>商品详情 · 估运费原价档（手机，游客）</a></li><li><a href="C4-%E5%95%86%E5%93%81%E8%AF%A6%E6%83%85-%E4%B8%8D%E5%8F%AF%E5%8D%95%E4%B9%B0%E8%A7%84%E6%A0%BC-%E6%89%8B%E6%9C%BA.html"><b>C4</b>商品详情 · 不可单买规格（手机）</a></li></ul></section><section class="lane"><h2>D · 购物车</h2><ul class="sp-toc"><li><a href="D1-%E8%B4%AD%E7%89%A9%E8%BD%A6-%E5%8E%9F%E4%BB%B7%E6%A1%A3-%E6%89%8B%E6%9C%BA.html"><b>D1</b>购物车 · 原价档（手机）</a></li><li><a href="D2-%E8%B4%AD%E7%89%A9%E8%BD%A6-%E8%A1%A5%E8%B4%B4%E6%A1%A3-%E7%94%B5%E8%84%91.html"><b>D2</b>购物车 · 补贴档（电脑）</a></li><li><a href="D3-%E8%B4%AD%E7%89%A9%E8%BD%A6-%E6%B2%A1%E6%9C%89%E6%90%AD%E9%85%8D%E4%BB%B6-%E6%89%8B%E6%9C%BA.html"><b>D3</b>购物车 · 没有搭配件（手机）</a></li><li><a href="D4-%E8%B4%AD%E7%89%A9%E8%BD%A6-%E5%8F%AA%E6%9C%89%E4%B8%93%E5%8C%BA%E4%BB%B6%E5%8F%AF%E6%90%AD%E9%85%8D-%E6%89%8B%E6%9C%BA.html"><b>D4</b>购物车 · 只有专区件可搭配（手机）</a></li><li><a href="D5-%E8%B4%AD%E7%89%A9%E8%BD%A6-%E6%9C%89%E5%8F%AF%E6%90%AD%E9%85%8D%E4%BD%86%E6%B2%A1%E5%8B%BE-%E6%89%8B%E6%9C%BA.html"><b>D5</b>购物车 · 有可搭配但没勾（手机）</a></li></ul></section><section class="lane"><h2>E · 结算</h2><ul class="sp-toc"><li><a href="E1-%E7%BB%93%E7%AE%97-%E6%8A%A5%E4%BB%B7%E4%B8%AD-%E6%89%8B%E6%9C%BA.html"><b>E1</b>结算 · 报价中（手机）</a></li><li><a href="E2-%E7%BB%93%E7%AE%97-%E5%8E%9F%E4%BB%B7%E6%A1%A3-%E6%89%8B%E6%9C%BA.html"><b>E2</b>结算 · 原价档（手机）</a></li><li><a href="E3-%E7%BB%93%E7%AE%97-%E8%A1%A5%E8%B4%B4%E6%A1%A3-%E7%94%B5%E8%84%91.html"><b>E3</b>结算 · 补贴档（电脑）</a></li><li><a href="E4-%E7%BB%93%E7%AE%97-%E5%8E%9F%E4%BB%B7%E6%A1%A3%E7%9A%84%E9%85%8D%E9%80%81%E6%96%B9%E5%BC%8F%E5%88%97%E8%A1%A8-%E6%89%8B%E6%9C%BA.html"><b>E4</b>结算 · 原价档的配送方式列表（手机）</a></li><li><a href="E5-%E7%BB%93%E7%AE%97-Reguler-%E4%B9%9F%E9%97%AE%E4%B8%8D%E5%88%B0-%E6%89%8B%E6%9C%BA.html"><b>E5</b>结算 · Reguler 也问不到（手机）</a></li><li><a href="E6-%E7%BB%93%E7%AE%97-%E5%81%9C%E7%95%99%E6%97%B6%E8%A2%AB%E8%AE%BE%E6%88%90%E4%B8%8D%E5%8F%AF%E5%8D%95%E4%B9%B0-%E6%89%8B%E6%9C%BA.html"><b>E6</b>结算 · 停留时被设成不可单买（手机）</a></li></ul></section></div></body></html>
