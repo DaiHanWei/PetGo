@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>L1 飞书·叫车异常（立刻发） · Lalamove 叫车 · 后台 V1.6.2</title><link rel="stylesheet" href="_fonts.css"><link rel="stylesheet" href="_deck.css"></head><body><div class="deck"><nav class="sp-nav"><a href="00-%E7%9B%AE%E5%BD%95.html">目录</a><span><a href="F7-Lalamove-%E5%8D%A1-%E5%8F%AA%E8%AF%BB.html">← 上一屏 F7 Lalamove 卡·只读</a>　<a href="L2-%E9%A3%9E%E4%B9%A6-%E5%BD%93%E6%97%A5%E8%BE%BE%E6%B1%87%E6%80%BB%E5%8A%A0%E5%8F%AB%E8%BD%A6%E7%8A%B6%E6%80%81.html">下一屏 L2 飞书·当日达汇总加叫车状态 →</a></span></nav><section class="lane"><h2>L 泳道 · 飞书提醒</h2><p class="desc">叫车异常立刻进运营群；现有当日达每小时汇总带上叫车状态。</p><div class="flow"><em>触发：</em>运单变红色状态、取货后被取消、自动取消 Lalamove 失败 <i>→</i> <s>L1</s> ／ 每小时任务 <i>→</i> <s>L2</s></div><div class="frames"><div class="frame"><span class="frame-tag">L1 · 飞书·叫车异常（立刻发）</span><div class="spec-shell"><h4>◇ 飞书群消息（状态一变立刻发，进现有运营群；每张运单每种提醒只发一次）</h4>
+<div class="lark"><div class="who">TailTopia 运营机器人 · 11-27 10:20</div>[Lalamove] 骑手取消，请重新叫车或手工发货：
+TOKO-20261127-B5BT1B ｜送达 11-27 ｜Cikupa ｜摩托 ｜Lalamove 单号 3462718823022051 ｜原因：骑手取消
+后台订单：https://ops.tailtopia.id/admin/shop/orders?open=Lw4Tz8cN1e</div>
+<div class="lark" style="margin-top:10px"><div class="who">TailTopia 运营机器人 · 11-27 11:12</div>[Lalamove][紧急] 骑手取货后订单被取消，货可能在骑手手上，请马上联系 Lalamove：
+TOKO-20261127-T4H8WC ｜送达 11-27 ｜Kebayoran Baru ｜汽车 ｜Lalamove 单号 3462718823019911 ｜原因：Lalamove 回传取货后取消
+后台订单：https://ops.tailtopia.id/admin/shop/orders?open=Hd2Vb6sY3u</div>
+<div class="lark" style="margin-top:10px"><div class="who">TailTopia 运营机器人 · 11-27 12:03</div>[Lalamove] 没叫到骑手，请重新叫车或手工发货：
+TOKO-20261127-P2LX8C ｜送达 11-27 ｜Serpong ｜摩托 ｜Lalamove 单号 3462718823019274
+后台订单：https://ops.tailtopia.id/admin/shop/orders?open=p7Qm2xKa9R</div>
+<div class="lark" style="margin-top:10px"><div class="who">TailTopia 运营机器人 · 11-27 14:45</div>[Lalamove] 订单已取消，但自动取消 Lalamove 失败，请到 Lalamove 企业后台手动取消：
+TOKO-20261127-R6J2PL ｜Lalamove 单号 3462718823024418 ｜原因：Lalamove 暂时连不上
+后台订单：https://ops.tailtopia.id/admin/shop/orders?open=Qe5Kr7mJ2w</div></div><p class="frame-cap">新增，纯文本（沿用 [物流] / [当日达] 前缀写法，新前缀 [Lalamove]）。四种：没叫到骑手 / 骑手取消或被拒单（带原因）/ 取货后被取消（加 [紧急]）/ 取消 Lalamove 失败。每条：订单号、送达日、收货区、车型、Lalamove 单号、原因（后三种）、后台订单链接（照现有直达参数 <code>?open=订单 token</code>，点开直接弹出该单抽屉）。第 4 种因订单已取消，只写订单号、Lalamove 单号、原因和链接。<b>不含</b>收件人姓名、电话、详细地址，也不含 API key。同一运单同一种提醒只发一次（重复回调不重发）。后台域名以实际为准。</p></div></div></section></div></body></html>

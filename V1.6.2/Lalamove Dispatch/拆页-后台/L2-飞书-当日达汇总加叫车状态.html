@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>L2 飞书·当日达汇总加叫车状态 · Lalamove 叫车 · 后台 V1.6.2</title><link rel="stylesheet" href="_fonts.css"><link rel="stylesheet" href="_deck.css"></head><body><div class="deck"><nav class="sp-nav"><a href="00-%E7%9B%AE%E5%BD%95.html">目录</a><span><a href="L1-%E9%A3%9E%E4%B9%A6-%E5%8F%AB%E8%BD%A6%E5%BC%82%E5%B8%B8-%E7%AB%8B%E5%88%BB%E5%8F%91.html">← 上一屏 L1 飞书·叫车异常（立刻发）</a>　</span></nav><section class="lane"><h2>L 泳道 · 飞书提醒</h2><p class="desc">叫车异常立刻进运营群；现有当日达每小时汇总带上叫车状态。</p><div class="flow"><em>触发：</em>运单变红色状态、取货后被取消、自动取消 Lalamove 失败 <i>→</i> <s>L1</s> ／ 每小时任务 <i>→</i> <s>L2</s></div><div class="frames"><div class="frame"><span class="frame-tag">L2 · 飞书·当日达汇总加叫车状态</span><div class="spec-shell"><h4>◇ 飞书群消息（每小时一次，现有汇总；只改两段 [当日达]）</h4><div class="lark"><div class="who">TailTopia 运营机器人 · 11-27 17:05</div>[当日达] 3 单送达日已过 17:00 仍未发货，请尽快叫车：
+· TOKO-20261127-P2LX8C ｜送达 11-27 ｜Serpong ｜摩托 ｜付款 11-27 08:40 ｜叫车：骑手前往取货
+· TOKO-20261127-K7Q2M9 ｜送达 11-27 ｜Kelapa Gading ｜汽车 ｜付款 11-27 08:41 ｜叫车：未叫车
+· TOKO-20261127-B5BT1B ｜送达 11-27 ｜Cikupa ｜摩托 ｜付款 11-27 09:12 ｜叫车：找骑手中
+
+[当日达] 1 单发货超过 24 小时还没标送达，请核实是否已送到：
+· TOKO-20261126-W8J3NA ｜送达 11-26 ｜Lalamove ｜单号 3462718823008140 ｜https://share.lalamove.com/?ID-3462718823008140 ｜发货 11-26 11:02
+
+[物流] 1 单 Biteship 运单超过 72 小时无新物流状态（已标停滞），请到 Biteship 追件：TOKO-20261123-ABC123</div></div><p class="frame-cap">底稿：1.5.4 物流后台稿 L1。现有每小时汇总：「17:00 后还没发货」每行末尾加「叫车：{状态}」，状态和列表 I1 的叫车列一致：未叫车 / 找骑手中 / 骑手前往取货 / 没叫到骑手 / 骑手取消 / 被拒单（后三种是叫过车失败、还没重新叫的，Hex 12-22 定写失败原因）；叫了车但还没取货的单照样提醒；「发货 24 小时还没送达」算上 Lalamove 运单（从取货时间起算），写法同手工运单。[物流] 段不变。</p></div></div></section></div></body></html>
