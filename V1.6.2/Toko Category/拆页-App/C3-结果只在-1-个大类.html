@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>C3 结果只在 1 个大类 · 电商品类管理（App）V1.6.2</title><link rel="stylesheet" href="_fonts.css"><link rel="stylesheet" href="_deck.css"></head>
+<body>
+<div class="lang-switch" role="group" aria-label="Annotation language"><button type="button" data-l="zh" aria-pressed="true">中文</button><button type="button" data-l="en" aria-pressed="false">English</button><button type="button" data-l="both" aria-pressed="false">双语 / Both</button></div>
+<div class="deck">
+<nav class="sp-nav"><a href="00-%E7%9B%AE%E5%BD%95.html">目录 / Index</a><a href="C2-%E5%B7%B2%E9%80%89%E4%B8%80%E4%B8%AA%E5%A4%A7%E7%B1%BB-Mainan.html">← 上一屏 / Prev C2 已选一个大类（Mainan）</a><a href="C4-%E6%90%9C%E7%B4%A2%E6%97%A0%E7%BB%93%E6%9E%9C.html">下一屏 / Next → C4 搜索无结果</a></nav>
+<section class="lane">
+  <div class="lane-title"><h2><span class="zh">C · 搜索结果按品类筛</span><span class="en">C · Search results by category</span></h2><span class="lane-fr">FR-454</span><span class="lane-n"><span class="zh">4 屏</span><span class="en">4 frames</span></span></div>
+  <p class="desc zh">Toko 自己的搜索页（<code>shop_search_page.dart</code>）结果上方加一行大类 chip。Sosial 搜索的「商品」Tab 不改（Q3 已定）。</p>
+  <p class="desc en">Toko's own search page (<code>shop_search_page.dart</code>) gets a row of category chips above the results. The "Produk" tab of Sosial search is unchanged (Q3, decided).</p>
+  <div class="flow zh"><em>主路径：</em>Toko 顶栏搜索框 <i>→ 现有搜索页 → 输入 →</i> <s>C1</s> <i>→ 点大类 →</i> <s>C2</s> <i>→ 换关键词 →</i> <s>C1</s>（回到 Semua）<span class="nl"></span><em>变体（替代 C1）：</em><s>C3</s> 结果只在 1 个大类，不出 chip 行 <i>／</i> <s>C4</s> 无结果</div>
+  <div class="flow en"><em>Main path:</em> Toko search box <i>→ existing search page → type →</i> <s>C1</s> <i>→ tap a category →</i> <s>C2</s> <i>→ new keyword →</i> <s>C1</s> (back to Semua)<span class="nl"></span><em>Variants (replace C1):</em> <s>C3</s> results in only 1 category, no chip row <i>／</i> <s>C4</s> no results</div>
+  <div class="frames">
+<div class="frame-card" id="C3">
+  <div class="tagrow"><div class="frame-tag"><span class="zh">C3 结果只在 1 个大类</span><span class="en">C3 Results in only 1 category</span></div></div>
+  <div class="phone-shell"><div class="t142"><div class="phone-screen s152"><div class="pg ks"><div class="ks-top"><div class="sb" style="color:#2E2A45;background:#fff"><span>9:41</span><span class="sb-r"><span class="ms" style="font-size:14px;color:#2E2A45;font-variation-settings:'FILL' 1;">signal_cellular_alt</span><span class="ms" style="font-size:14px;color:#2E2A45;font-variation-settings:'FILL' 1;">wifi</span><span class="ms" style="font-size:14px;color:#2E2A45;font-variation-settings:'FILL' 1;">battery_full</span></span></div><div class="sab"><span class="bk"><span class="ms" style="font-size:28px;color:#2E2A45;font-variation-settings:'FILL' 0;">chevron_left</span></span><span class="sinp"><span class="ms" style="font-size:18px;color:#8C859F;font-variation-settings:'FILL' 0;">search</span>pasir<span style="flex:1"></span><span class="ms" style="font-size:16px;color:#8C859F;font-variation-settings:'FILL' 0;">close</span></span></div></div><div style="height:12px"></div><div class="pgrid"><div class="pc"><div class="pim"><span class="ph w">🧹</span></div><div class="pin"><div class="pn">Pasir Kucing Wangi Lavender 10 L</div><div class="prow"><span class="pp">Rp&nbsp;68.000</span><span class="padd"><i><span class="ms" style="font-size:18px;color:#fff;font-variation-settings:'FILL' 0;">add</span></i></span></div></div></div><div class="pc"><div class="pim"><span class="ph w">🧹</span></div><div class="pin"><div class="pn">Pasir Kucing Tofu Original 6 L</div><div class="prow"><span class="pp">Rp&nbsp;72.000</span><span class="padd"><i><span class="ms" style="font-size:18px;color:#fff;font-variation-settings:'FILL' 0;">add</span></i></span></div></div></div><div class="pc"><div class="pim"><span class="ph w">🧹</span></div><div class="pin"><div class="pn">Pasir Kucing Gumpal Bentonite 25 L</div><div class="prow"><span class="pp">Rp&nbsp;95.000</span><span class="padd"><i><span class="ms" style="font-size:18px;color:#fff;font-variation-settings:'FILL' 0;">add</span></i></span></div></div></div></div><div class="foot">Sudah semua untuk saat ini</div></div></div></div></div>
+  <p class="frame-cap zh"><span class="kd mod"><span class="zh">改现有</span><span class="en">Changed</span></span><span class="ref">FR-454（Q2 已定 / Q2 decided） · AC43</span> · 结果全在「Pasir & Kebersihan」一个大类 → 不出 chip 行，和现在的搜索结果一样。</p>
+  <p class="frame-cap en"><span class="kd mod"><span class="zh">改现有</span><span class="en">Changed</span></span><span class="ref">FR-454（Q2 已定 / Q2 decided） · AC43</span> · All results are in one category ("Pasir & Kebersihan") → no chip row, same as today's results.</p>
+</div>
+</div>
+</section>
+</div>
+<script>
+(function(){var root=document.documentElement,btns=document.querySelectorAll('.lang-switch button');
+function set(l){root.setAttribute('data-lang',l);root.lang=l==='en'?'en':'zh-CN';btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false');});try{localStorage.setItem('deckLang',l);}catch(e){}}
+btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l);});});
+try{var s=localStorage.getItem('deckLang');if(s)set(s);}catch(e){}})();
+</script>
+</body>
+</html>

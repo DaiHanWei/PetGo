@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>C1 搜索结果·品类 chip·手机 · 电商品类管理（网页商城）V1.6.2</title><link rel="stylesheet" href="_fonts.css"><link rel="stylesheet" href="_deck.css"></head>
+<body>
+<div class="lang-switch" role="group" aria-label="Annotation language"><button type="button" data-l="zh" aria-pressed="true">中文</button><button type="button" data-l="en" aria-pressed="false">English</button><button type="button" data-l="both" aria-pressed="false">双语 / Both</button></div>
+<div class="deck">
+<nav class="sp-nav"><a href="00-%E7%9B%AE%E5%BD%95.html">目录 / Index</a><a href="B7-%E5%93%81%E7%B1%BB%E4%B8%8D%E5%AD%98%E5%9C%A8-404.html">← 上一屏 / Prev B7 品类不存在 → 404</a><a href="C2-%E6%90%9C%E7%B4%A2%E7%BB%93%E6%9E%9C-%E5%93%81%E7%B1%BB-chip-%E7%94%B5%E8%84%91.html">下一屏 / Next → C2 搜索结果·品类 chip·电脑</a></nav>
+<section class="lane">
+  <div class="lane-title"><h2><span class="zh">C · 搜索结果按品类筛</span><span class="en">C · Search results by category</span></h2><span class="lane-fr">FR-454</span><span class="lane-n"><span class="zh">3 屏</span><span class="en">3 frames</span></span></div>
+  <p class="desc zh">网页商城搜索结果（按回车或点 Cari 才搜、每次搜索有独立网址）上方加大类 chip，规则同 App C 泳道。</p>
+  <p class="desc en">Web shop search results (search on Enter or Cari; each search has its own URL) get the category chips above them, same rules as App lane C.</p>
+  <div class="flow zh"><em>主路径：</em>搜索 <i>→</i> <s>C1</s> 手机 <i>／</i> <s>C2</s> 电脑 <i>→ 点大类 →</i> <s>C3</s>（大类写进网址） <i>→ 换关键词 → 回到 Semua</i><span class="nl"></span><em>不改：</em>网页 C6 搜索无结果（没有 chip 行）</div>
+  <div class="flow en"><em>Main path:</em> search <i>→</i> <s>C1</s> mobile <i>／</i> <s>C2</s> desktop <i>→ tap a category →</i> <s>C3</s> (category in the URL) <i>→ new keyword → back to Semua</i><span class="nl"></span><em>Unchanged:</em> web C6 no results (no chip row)</div>
+  <div class="frames">
+<div class="frame-card" id="C1">
+  <div class="tagrow"><div class="frame-tag"><span class="zh">C1 搜索结果·品类 chip·手机</span><span class="en">C1 Search results · category chips · mobile</span></div></div>
+  <div class="phone-shell"><div class="scr"><div class="sb"><span>9:41</span><span><span class="ms f">signal_cellular_alt</span> <span class="ms f">wifi</span> <span class="ms f">battery_full</span></span></div><div class="url"><div><span class="ms">lock</span>tailtopia.id/toko/cari?q=kucing</div></div><div class="body" style="background:#fff"><div class="wh"><span class="logo"></span><span class="ib"><span class="ms">shopping_cart</span><span class="cnt">3</span></span><span class="ib"><span class="av">SW</span></span><span class="ib"><span class="ms">menu</span></span></div><div class="dC-top" style="padding-top:12px"><div class="dC-sf" style="margin-top:0"><span class="ms">search</span><span class="tx cC-q">kucing</span><span class="ms cC-cl">close</span><span class="btn pri">Cari</span></div></div><div class="kw-chips kw-srch"><span class="chip on">Semua</span><span class="chip">Makanan</span><span class="chip">Camilan</span><span class="chip">Pasir &amp; Kebersihan</span><span class="chip">Kesehatan</span><span class="chip">Perawatan</span><span class="chip">Mainan</span><span class="chip">Aksesoris</span></div><div class="dC-sec" style="padding-top:24px"><div class="dC-g"><div class="pc"><div class="pi s-pi st-cat"><span class="ms" style="font-size:48px">rice_bowl</span></div><div class="pb"><p class="pn">Royal Canin Kitten 2 kg</p><div class="pr"><span class="pp">Rp 310.000</span><span class="pa"><span class="ms">add</span></span></div></div></div><div class="pc"><div class="pi s-pi st-cat"><span class="ms" style="font-size:48px">cookie</span></div><div class="pb"><p class="pn">Snack Kucing Creamy Tuna 4 pcs</p><div class="pr"><span class="pp">Rp 32.000</span><span class="pa"><span class="ms">add</span></span></div></div></div><div class="pc"><div class="pi s-pi st-cat"><span class="ms" style="font-size:48px">sports_baseball</span></div><div class="pb"><p class="pn">Mainan Kucing Tongkat Bulu</p><div class="pr"><span class="pp">Rp 22.000</span><span class="pa"><span class="ms">add</span></span></div></div></div><div class="pc"><div class="pi s-pi st-cat"><span class="ms" style="font-size:48px">notifications</span></div><div class="pb"><p class="pn">Kalung Kucing Lonceng Bintang</p><div class="pr"><span class="pp">Rp 25.000</span><span class="pa"><span class="ms">add</span></span></div></div></div></div></div></div></div></div>
+  <p class="frame-cap zh"><span class="kd mod"><span class="zh">改现有</span><span class="en">Changed</span></span><span class="ref">AC14 · AC16 · AC35</span> · <b>原有模块全部保留</b>（照代码 <code>toko/cari</code>：页头、带关键词的搜索框 + 清除 + Cari、结果网格；页面标题只给读屏软件念，不显示）。<b>新增</b>一行大类 chip 插在搜索框和结果之间，规则同 App C1：结果跨 2 个及以上大类才出、按全部结果算、按后台排序。</p>
+  <p class="frame-cap en"><span class="kd mod"><span class="zh">改现有</span><span class="en">Changed</span></span><span class="ref">AC14 · AC16 · AC35</span> · <b>All existing blocks kept</b> (as <code>toko/cari</code> in code: header, search box with keyword + clear + Cari, results grid; the page heading is for screen readers only and not visible). <b>New</b>: a row of category chips between the search box and the results, same rules as App C1: shown only when results span 2+ categories, counted over all results, in admin order.</p>
+</div>
+</div>
+</section>
+</div>
+<script>
+(function(){var root=document.documentElement,btns=document.querySelectorAll('.lang-switch button');
+function set(l){root.setAttribute('data-lang',l);root.lang=l==='en'?'en':'zh-CN';btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false');});try{localStorage.setItem('deckLang',l);}catch(e){}}
+btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l);});});
+try{var s=localStorage.getItem('deckLang');if(s)set(s);}catch(e){}})();
+</script>
+</body>
+</html>
