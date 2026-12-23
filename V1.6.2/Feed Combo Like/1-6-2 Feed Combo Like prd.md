@@ -18,7 +18,7 @@ updated: 2026-12-20
 
   New users learn the gesture from a full-screen discovery overlay. Where long-press opens Report today (Home, Following, topic and search cards), it now starts a combo instead; Report stays in the card's "⋯" menu.
 - **Who it is for:** product (Albar, Hex), backend and app developers, design (Ihsan, for the combo animation and the overlay), QA.
-- **Release:** V1.6.2 (planned 2026-12-31).
+- **Release:** V1.6.2.
 - **Source:** Hex's handoff "Feed Combo Like (V1.6.2)" (2026-12-10, `Tailtopia-cowork/Task/1-6-2 Feed Combo Like handoff.md`), from Roadmap 1.6.2 "Feed 长按连击点赞" ("Feed long-press combo like"). The agreed direction (handoff §2) is kept as is. Albar decided the handoff's 10 open points and added the discovery overlay (coaching session, 2026-12-11 to 12-14). Appendix D maps each open point to its answer.
 - **Code baseline:** `petgo-platform` `origin/dev_1.6.0` (`3f3609643`, checked 2026-12-17). Facts in §4 marked "code" were checked there; the first draft used `dev_1.5.6` and the PetGo docs.
 - **Numbering:** **FR-456 to FR-466**, **AB-130**, **AC1 to AC85** (ACs added after the numbering was fixed carry a letter, e.g. AC4a). Reserved but unused: FR-467 to FR-469 and AB-131 to AB-134. At final, grep the repo for these IDs and write back the next free number.
