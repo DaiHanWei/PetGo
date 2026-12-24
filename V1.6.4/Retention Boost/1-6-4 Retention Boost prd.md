@@ -17,7 +17,7 @@ updated: 2026-12-24
 - **读者：** 产品（Hex），后端、App、后台研发，QA，设计（App 一键作答弹层、后台跟进工作台）。
 - **版本：** V1.6.4。Roadmap 条目「留存优化」（2026-12-18 新增）。
 - **代码基线：** `petgo-platform` `origin/dev_1.6.2`（`75d162530`，2026-12-23；和 `856f3b86a` 相比，本 PRD 涉及的文件没有改动）。另：自动评论「每个作者回 2 帖、跳 1 帖」在 `origin/main`（`b261e7252`，12-14 已上线生产），dev_1.6.2 还没合进来，本 PRD 按线上行为写。
-- **编号：** **FR-504 ~ FR-509**、**AB-146 ~ AB-147**、**AC1 ~ AC38**。全局下一个可用编号以 Roadmap 为准。
+- **编号：** **FR-504 ~ FR-509**、**AB-146 ~ AB-147**、**AC1 ~ AC44**。全局下一个可用编号以 Roadmap 为准。
 - **决策：** Hex，2026-12-18 定方向，2026-12-23 定细节。记录见 `V1.6.4/.decision-log.md`。
 - **UI：** 要出稿（App：健康提醒一键作答弹层；后台：跟进工作台的 AI 草稿区）。2026-12-24 PRD 定稿，进 UI 流程。
 - **分支：** 一个分支 `feat/1.6.4-retention`（后端 + App + 后台页同一仓库）。不新增通知类型，不动 `ck_notifications_type`。提醒：`origin/main` 的 `b261e7252`（回 2 跳 1）还不在 dev_1.6.2 里，开发时留意合并。
@@ -117,13 +117,14 @@ App 接口 `CommentLikeService.like`；**没有以虚拟号身份点赞评论的
 - 首驱虫遇「怀孕」或「狗 + 家里有猫」：照旧落列表页、出警示框，不弹弹层（这两种要用户自己判断药）
 
 **弹层内容**
-- 标题：问句，带宠物名（文案见附录 A）
+- 标题：问句，带宠物名；标题下一句说明，告诉用户记成什么（驱虫默认记成体内驱虫、疫苗下一次提醒自动排、绝育会更新档案状态）。文案见附录 A
 - 三个按钮，从上到下：
   1. **「今天刚做了」**
   2. **「之前做过」** → 原地展开三个时间选项：「1 个月内」「1 ~ 3 个月前」「3 个月以前」，点一个就提交。**对应日期早于宠物生日的选项不显示**（如 2 月龄小猫只显示「1 个月内」）；「1 个月内」始终显示，算出的日期早于生日就记成生日当天；没填生日的不限制
   3. **「还没做，过几天提醒我」**
 - 底部一行小字链接「填写详细记录」：打开原来的添加表单（类型已选、日期为空），给想填准确日期、疫苗种类、驱虫药名的人
 - 关闭弹层（下滑 / 点遮罩）= 不作答，什么都不记
+- 点「还没做，过几天提醒我」：弹层收起，同时出 App 通用提示条「好的，7 天后再提醒你」（文案见附录 A）
 
 **点了之后记什么**
 
@@ -135,7 +136,7 @@ App 接口 `CommentLikeService.like`；**没有以虚拟号身份点赞评论的
 | 之前做过 · 3 个月以前 | 今天往前 120 天 | 同上 | 同上 | 同上 |
 | 还没做，过几天提醒我 | 不记 | 7 天后再提醒一次 | 7 天后再提醒一次 | 7 天后再提醒一次 |
 
-- 「之前做过」记下的记录打一个「大概时间」标记（新增字段，不占用户可编辑的备注），健康页这条记录的日期旁边显示小字「大概时间」（`Perkiraan waktu`），让用户知道可以改；用户改了日期后标记去掉
+- 「之前做过」记下的记录打一个「大概时间」标记（新增字段，不占用户可编辑的备注）。健康页这条记录的胶囊行里，在「下一次」胶囊左边多一个灰色胶囊「大概时间」（`Perkiraan waktu`），样式同现有胶囊（小图标 + 文字，图标用日历编辑 `edit_calendar_rounded`）、换灰色，两个放不下就换行；让用户知道可以改，用户改了日期后标记去掉。Diary 时间线里的健康记录不显示这个标记
 - **下一次提醒怎么排**：
   - 驱虫：按现有体内驱虫规则（不满 8 周 +14 天，不满 6 个月 +1 个月，否则 +3 个月）
   - 疫苗：一键作答记的疫苗没有种类，**新增规则：下一次 = 记录日期 +4 周**（幼宠首针系列的常见间隔）。只对一键作答的记录生效，从「填写详细记录」进去不选种类的照旧不给下一次
@@ -144,22 +145,25 @@ App 接口 `CommentLikeService.like`；**没有以虚拟号身份点赞评论的
 - 「过几天提醒我」是对现有「每种提醒每只宠物一生只发一次」的唯一例外，**每只宠物每种只生效一次**，只多发这一次；照常占「每宠每日一条」名额。再从通知中心点开第一条提醒，弹层也不再有第三个按钮
 - 补发的那条仍受原有年龄限制：到时首疫苗已满 6 个月、绝育已满 12 个月的不发
 - 「过几天提醒我」那一条再发时，内容和第一次一样，弹层里**没有**第三个按钮，只剩「今天刚做了」「之前做过」，再关掉就不再提醒；期间用户自己记了同类记录，就不再发
-- 记好后弹层变成结果：「已记好 ✓」+ 下一次提醒日期（绝育写「已更新为已绝育」），2 秒后自动收起，健康页列表里出现这条记录
-- **状态：** 点按钮后按钮转圈、不能再点；提交失败或断网时弹层不关，提示「没记上，再试一次」（`Gagal menyimpan, coba lagi`），按钮恢复可点
+- 记好后弹层变成结果：复用现有文案「记录已保存」+「下一次提醒：{日期}」；绝育写「档案已更新」+「{宠物名} 现在是已绝育」。2 秒后自动收起，健康页列表里出现这条记录
+- **里程碑：** 和现在用完整表单记录一样，记好后检查新解锁的里程碑（第一次疫苗、第一次驱虫等），有就在结果收起后弹出现有的里程碑庆祝，没有就直接回健康页。庆祝页本身不改
+- **状态：** 点按钮后按钮转圈、不能再点，其他按钮和「填写详细记录」链接都变淡、不能点；提交失败或断网时弹层不关，提示「没记上，再试一次」（`Gagal menyimpan, coba lagi`），按钮恢复可点
 - **埋点**（走自家服务器 `Analytics.capture`）：弹层出现记 `health_quick_answer_shown`（提醒类型、第几次提醒）；点按钮记 `health_quick_answer_tapped`（提醒类型、按钮：today / before_1m / before_1_3m / before_older / later / detail_form）；关闭弹层没作答记 `health_quick_answer_dismissed`；一键记下的 `health_record_saved` 的 source 记为 `health_reminder_quick`，和从表单记的区分开
 
 **验收**
 - **AC1**：点开首驱虫提醒（宠物没有驱虫记录、未怀孕、不是狗 + 家里有猫），出一键作答弹层，不出添加表单
 - **AC2**：3 月龄猫点「今天刚做了」，生成一条体内驱虫记录（日期今天），下一次 = 今天 +1 个月；健康页列表出现这条记录
-- **AC3**：首疫苗点「之前做过 · 1 ~ 3 个月前」，生成疫苗记录（日期今天往前 60 天，备注「Perkiraan waktu」）；+4 周已过去，下一次 = 今天 +7 天
+- **AC3**：首疫苗点「之前做过 · 1 ~ 3 个月前」，生成疫苗记录（日期今天往前 60 天，带「大概时间」标记，健康页显示「Perkiraan waktu」胶囊）；+4 周已过去，下一次 = 今天 +7 天
 - **AC4**：生日在 50 天前的小狗点开首疫苗提醒、点「之前做过」，只出现「1 个月内」；点了记成今天往前 15 天
-- **AC5**：绝育建议点「今天刚做了」，生成绝育记录，档案绝育状态变为已绝育，结果写「已更新为已绝育」，没有下一次提醒
+- **AC5**：绝育建议点「今天刚做了」，生成绝育记录，档案绝育状态变为已绝育，结果写「档案已更新」，没有下一次提醒
 - **AC6**：首驱虫点「还没做，过几天提醒我」，7 天后 10:00 WIB 再收到同一提醒；点开的弹层只有两个按钮
 - **AC7**：点了「过几天提醒我」后，用户在第 3 天自己记了驱虫，第 7 天不再收到
 - **AC8**：点「填写详细记录」，出原来的表单（类型已选、日期为空），保存后行为和现在一样
 - **AC9**：宠物已有疫苗记录时点开首疫苗提醒，定位到那条记录，不出弹层
 - **AC10**：双击或网络重试只生成一条记录
 - **AC11**：从通知中心点开和从推送点开，弹层一致
+- **AC39**：宠物第一次记驱虫走一键作答，结果收起后弹「第一次驱虫」里程碑庆祝；已解锁过的不再弹
+- **AC40**：点「还没做，过几天提醒我」后出提示条「Oke, kami ingatkan lagi 7 hari lagi」
 
 ### FR-505：三条建档提醒的正文带宠物名
 
@@ -220,7 +224,7 @@ App 接口 `CommentLikeService.like`；**没有以虚拟号身份点赞评论的
 - **范围：** 跟进队列里的条目（不分是不是楼主），**只起草「入队满 1 天还没处理、且值得回」的**。1 天内运营照常手写回复
 - **值得回：** AI 先判断真人的回复有没有接话的必要。只是道谢、只有表情、「ok」「iya」这类收尾话，判为「无需回复」，不起草，条目自动标为已读（新增处理方式「系统标已读」，处理人显示「系统」），运营在已处理里能看到；判错了可以点「重新打开」（见 AB-146）变回待处理再回；有问题、有新内容、在接话的，判为值得回
 - **入队时间：** 指这一条变为待处理时的第一条真人回复的时间；「满 24 小时」和上线时的「超过 3 天」都按它算，之后的回复不重新计时
-- **什么时候起草：** 条目入队满 24 小时仍待处理时，异步判断 + 生成一条草稿；之后同一条虚拟评论下真人又回复了（待回条数增加），立刻重新判断、重新生成，覆盖旧草稿
+- **什么时候起草：** 条目入队满 24 小时仍待处理时，异步判断 + 生成一条草稿；之后同一条虚拟评论下真人又回复了（待回条数增加），立刻重新判断、重新生成，覆盖旧草稿。运营「重新打开」的条目除外：不再自动判断、不自动起草（见 AB-146）
 - 条目已处理（含自动标已读）后真人再回复，按现有规则新开一条，重新从入队起算 1 天
 - **和手动「生成草稿」的关系：** 满 24 小时时条目仍待处理，自动流程照常执行——已有草稿（不管自动还是手动生成）、之后没有新回复的，保留原草稿不重新生成；手动生成时判过「无需回复」、到 24 小时仍没处理的，按自动规则标已读
 - **输入：** 帖子首图和文字、宠物物种和名字、虚拟号那条评论、真人的全部待回回复（按时间顺序）、虚拟号的昵称和物种
@@ -255,12 +259,13 @@ App 接口 `CommentLikeService.like`；**没有以虚拟号身份点赞评论的
 ### AB-146：跟进工作台 · AI 草稿和一键发送
 
 - 右侧回复区默认填好 AI 草稿，可以直接改
-- 入队未满 1 天的条目，回复区有一个**「生成草稿」**按钮，运营点了才调 AI 生成（同样先判断值不值得回；判为无需回复时只提示「AI 判断无需回复」，不自动标已读，由运营决定）；不点就手写
-- 按钮：**「发送」**（以虚拟号身份发出，等同现在的「回复」，权限 `comment.virtual_post`）、**「换一条」**（重新生成，最多连续 5 次）、「标记已读」不变。「生成草稿」「换一条」会调 AI，也要 `comment.virtual_post`，只有查看权限的看不到这两个按钮
-- 已处理列表里，「系统标已读」的条目有**「重新打开」**按钮（权限 `comment.virtual_post`），点了变回待处理，可以生成草稿或手写回复
-- 状态显示：未满 1 天 / 生成中 / 已生成 / 需人工回复 / 草稿生成失败；判为无需回复的已自动进已处理，标签「无需回复」
+- 入队未满 1 天的条目，回复区有一个**「生成草稿」**按钮，运营点了才调 AI 生成（同样先判断值不值得回；判为无需回复时只提示「AI 判断无需回复」，不自动标已读，由运营决定；这时不再提供生成按钮，运营手写或标已读）；不点就手写
+- 按钮：**「发布回复」**（就是现在的按钮，以虚拟号身份发出，权限 `comment.virtual_post`；下文的「发送」都指它）、**「换一条」**（重新生成，最多连续 5 次；真人又回复、草稿按新内容重新生成后，重新计 5 次）、「标记已读」不变。「生成草稿」「换一条」会调 AI，也要 `comment.virtual_post`，只有查看权限的看不到这两个按钮
+- 已处理列表里，「系统标已读」的条目有**「重新打开」**按钮（权限 `comment.virtual_post`），点了变回待处理，提示「已重新打开，回到待跟进」。重新打开的条目**不再自动判断、不自动起草**（避免刚打开又被判无需回复关掉），回复区标「已重新打开」，运营点「生成草稿」或手写；之后真人又回复，也不恢复自动流程，只把「换一条」的次数清零。点「重新打开」后页面自动切到「待跟进」页签并打开这一条。上线当天清积压标的「已读」不算「系统标已读」，没有「重新打开」
+- 状态显示：未满 1 天 / 生成中 / 已生成 / 需人工回复 / 草稿生成失败 / 已重新打开；判为无需回复的已自动进已处理，标签「无需回复」
 - 左栏列表加一列「草稿」：✓ 已生成 / 「需人工」/ 「失败」/ 空（未满 1 天或生成中），可按状态筛选
 - 发出时记录这条是「原样发出」「改后发出」还是「手写」（没有草稿时），以及换了几次，给 AB-147 统计用
+- **发完打开哪一条：** 发布回复或标记已读后，右栏自动打开**当前列表（带着筛选条件）里的下一行**；当前行是最后一行时打开第一行；列表空了照旧显示清空态。现在线上是跳回列表最上面那条，本版改
 - 权限不新增
 - **上线时的积压：** 上线当天，入队已超过 3 天还没处理的条目自动标为已读（`READ`，处理人记「系统」）；3 天内的按 FR-508 处理（满 1 天且值得回的补生成草稿）
 
@@ -271,6 +276,10 @@ App 接口 `CommentLikeService.like`；**没有以虚拟号身份点赞评论的
 - **AC34**：「系统标已读」的条目点「重新打开」后回到待处理，能正常发出回复
 - **AC35**：入队 3 小时的条目点「生成草稿」，几秒内出现草稿；不点则一直没有草稿，直到满 24 小时自动生成
 - **AC36**：上线当天，4 天前入队的待处理条目变为已读，处理人显示「系统」；2 天前入队、值得回的出现草稿
+- **AC41**：按「需人工」筛选时发完一条，右栏打开的是筛选结果里的下一条
+- **AC42**：「系统标已读」的条目重新打开后，过了 24 小时也不会被自动判断或自动标已读
+- **AC43**：同一条换满 5 次后，真人又回复一次，「换一条」恢复可点
+- **AC44**：上线当天清掉的积压条目在已跟进里没有「重新打开」
 
 ### AB-147：后台日报加三项
 
@@ -321,4 +330,27 @@ App 接口 `CommentLikeService.like`；**没有以虚拟号身份点赞评论的
 | 小字链接 | `Isi catatan lengkap` | `Fill in full record` | 填写详细记录 |
 | 大概时间标记 | `Perkiraan waktu` | `Approximate date` | 大概时间 |
 | 提交失败 | `Gagal menyimpan, coba lagi` | `Couldn't save, try again` | 没记上，再试一次 |
-| 结果 | `Tercatat ✓ Pengingat berikutnya: {date}` / `Profil diperbarui: sudah steril` | `Saved ✓ Next reminder: {date} / Profile updated: spayed / neutered` | 已记好 ✓ 下一次提醒：{date} / 已更新为已绝育 |
+| 弹层说明 · 首驱虫 | `Dicatat sebagai obat cacing internal.` | `Logged as internal deworming.` | 记成体内驱虫 |
+| 弹层说明 · 首疫苗 | `Pengingat vaksin berikutnya kami atur otomatis.` | `We'll set the next vaccine reminder for you.` | 下一次疫苗提醒自动排好 |
+| 弹层说明 · 绝育 | `Status steril di profil akan ikut diperbarui.` | `The spay / neuter status on the profile will be updated too.` | 档案里的绝育状态会一起更新 |
+| 结果 · 记好 | `Catatan tersimpan`（现有）+ `Pengingat berikutnya: {date}` | `Record saved`（现有）+ `Next reminder: {date}` | 记录已保存 + 下一次提醒：{date} |
+| 结果 · 绝育 | `Profil diperbarui` + `Status {0} sekarang: sudah steril` | `Profile updated` + `{0} is now: spayed / neutered` | 档案已更新 + {0} 现在是已绝育 |
+| 稍后提醒提示条 | `Oke, kami ingatkan lagi 7 hari lagi` | `OK, we'll remind you again in 7 days` | 好的，7 天后再提醒你 |
+
+### 运营后台新增文案（中文 / 英语 / 印尼语）
+
+| 位置 | 中文 | 英语 | 印尼语 |
+|---|---|---|---|
+| 筛选标题 / 选项 | 草稿：全部 / 已生成 / 需人工 / 失败 | Draft: All / Ready / Manual / Failed | Draf: Semua / Siap / Manual / Gagal |
+| 左栏草稿列 | 草稿 ✓ / 需人工 / 失败 | Draft ✓ / Manual / Failed | Draf ✓ / Manual / Gagal |
+| 草稿徽标 + 时间 | AI 草稿 · {时间} 生成，可直接修改 | AI draft · written {time}, edit freely | Draf AI · dibuat {waktu}, boleh diedit |
+| 按钮 | 生成草稿 / 换一条 / 重新打开 | Generate draft / Another one / Reopen | Buat draf / Ganti draf / Buka lagi |
+| 状态 | 未满 1 天 / 生成中 / 正在起草… | Under 1 day / Generating / Writing a draft… | Belum 1 hari / Sedang dibuat / Sedang menulis draf… |
+| 未满 1 天说明 | 入队满 1 天会自动起草，也可以现在生成 | A draft is written after 1 day in the queue, or generate one now | Draf dibuat otomatis setelah 1 hari di antrean, atau buat sekarang |
+| 换一条用满 | 已换 5 次，可以直接修改或自己写 | Swapped 5 times. Edit it or write your own | Sudah diganti 5 kali. Edit atau tulis sendiri |
+| 无需回复提示 | AI 判断无需回复：对方只是收尾（道谢、表情、「ok」）。可以标记已读，也可以自己写一句。 | AI thinks no reply is needed: it's a closing message (thanks, emoji, "ok"). Mark it read, or write your own. | AI menilai tidak perlu dibalas: ini balasan penutup (terima kasih, emoji, "ok"). Tandai dibaca, atau tulis sendiri. |
+| 需人工 | 需人工回复 / 涉及生病、求医、走失或离世，AI 不起草，请自己写。 | Manual reply / Mentions illness, vet care, a lost pet or a death. No AI draft; please write it yourself. | Balas manual / Menyebut sakit, berobat, hilang, atau meninggal. AI tidak membuat draf; tulis sendiri. |
+| 失败 | 草稿生成失败 / AI 服务暂时不可用，点「换一条」再试，或自己写。 | Draft failed / The AI service isn't available right now. Click "Another one" to retry, or write your own. | Draf gagal dibuat / Layanan AI sedang tidak tersedia. Klik "Ganti draf" untuk coba lagi, atau tulis sendiri. |
+| 已跟进徽标 / 处理人 | 无需回复 / 系统 | No reply needed / System | Tidak perlu dibalas / Sistem |
+| 重新打开后状态 / 说明 | 已重新打开 / 重新打开的条目不再自动判断和起草。需要草稿就点「生成草稿」，或者自己写。 | Reopened / Reopened items aren't checked or drafted automatically. Click "Generate draft" if you want one, or write your own. | Dibuka lagi / Item yang dibuka lagi tidak dicek atau dibuatkan draf otomatis. Klik "Buat draf" kalau perlu, atau tulis sendiri. |
+| 重新打开成功提示 | 已重新打开，回到待跟进 | Reopened and moved back to Pending | Dibuka lagi, kembali ke Perlu ditindaklanjuti |
