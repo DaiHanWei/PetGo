@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Topics (Admin) V1.6.4 · Visual draft</title>
+<style></style>
+<style></style>
+<style>
+:root{--page-bg:#FAF9FC;--page-bg-2:#F1EEF7;--page-ink:#211F2E;--page-ink-2:#57536B;--page-muted:#8E89A3;--page-rule:#E4E0EE;--page-accent:#7D45F6;--page-accent-soft:#EFE6FF;}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--page-bg)}
+body{color:var(--page-ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.deck h1,.deck h2,.deck h3{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-weight:600;margin:0}
+.deck .phone-shell :is(h1,h2,h3),.deck .desk-shell :is(h1,h2,h3){font-family:Poppins,sans-serif}
+.deck{max-width:1460px;margin:0 auto;padding:0 28px 140px}
+.doc-header{padding:48px 0 28px;border-bottom:1px solid var(--page-rule);margin-bottom:20px}
+.doc-header h1{font-size:30px;margin:0 0 10px}.doc-header h3{font-size:15px;margin:24px 0 8px}
+.doc-header .sub{color:var(--page-ink-2);font-size:13px;margin:0 0 4px}
+.doc-header .ask{background:#fff;border:1px solid var(--page-accent);border-radius:10px;padding:12px 16px;font-size:13px;color:var(--page-ink-2);line-height:1.8;margin-top:14px}
+.doc-header .ask b{color:var(--page-ink)}
+.doc-header ul,.doc-header ol{margin:0;padding-left:20px;font-size:13px;color:var(--page-ink-2);line-height:1.8}
+.doc-header li b{color:var(--page-ink)}
+.deck code{background:var(--page-bg-2);padding:1px 5px;border-radius:4px;font-size:12px}
+.doc-header .tbl{border-collapse:collapse;font-size:12.5px;background:#fff;margin-top:6px}
+.doc-header .tbl th,.doc-header .tbl td{border:1px solid var(--page-rule);padding:6px 10px;text-align:left;vertical-align:top;color:var(--page-ink-2)}
+.doc-header .tbl th{color:var(--page-ink);background:var(--page-bg-2)}
+.doc-header .tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
+.lane{margin:48px 0 8px}
+.lane-title{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.lane-title h2{font-size:19px}
+.lane-fr{font-size:11.5px;font-weight:700;color:#fff;background:var(--page-muted);padding:2px 9px;border-radius:999px}
+.lane-n{font-size:12px;color:var(--page-muted)}
+.lane > .desc{color:var(--page-ink-2);font-size:13px;margin:4px 0 16px;max-width:110ch}
+.deck .flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:12.5px;color:var(--page-ink-2);line-height:1.9;margin:0 0 22px;padding:12px 16px;background:#fff;border:1px solid var(--page-rule);border-radius:10px}
+.deck .flow s{text-decoration:none;font-weight:600;color:var(--page-accent);background:var(--page-accent-soft);border-radius:6px;padding:2px 8px}
+.deck .flow i{font-style:normal;color:var(--page-muted)}.deck .flow em{font-style:normal;color:var(--page-ink);font-weight:600}.deck .flow .nl{flex-basis:100%;height:0}
+.deck .frames{display:grid;grid-template-columns:repeat(3,384px);gap:40px 34px;justify-content:start;padding:8px 4px 26px}
+.deck .frames.adm{grid-template-columns:repeat(2,683px)}
+.deck .frame-card{display:flex;flex-direction:column;align-items:center;gap:10px;width:384px}
+.deck .frame-card.wide{grid-column:span 2;width:802px}
+.deck .frame-card.webdesk{grid-column:1/-1;width:1152px;align-items:flex-start}
+.deck .frames.adm .frame-card{width:683px}
+.deck .tagrow{min-height:50px;display:flex;align-items:flex-end;justify-content:center;align-self:stretch}
+html[data-lang="both"] .deck .tagrow{min-height:74px}
+.deck .frame-tag{display:inline-block;font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:12.5px;font-weight:600;color:var(--page-accent);border:1px solid var(--page-accent);border-radius:999px;padding:3px 12px;text-align:center;max-width:100%}
+.deck .frame-cap{font-size:12px;color:var(--page-ink-2);align-self:stretch;line-height:1.75;margin:0}
+.deck .frame-cap .ref{color:var(--page-muted)}
+.deck .frame-cap b{color:var(--page-ink)}
+.kd{display:inline-block;font-size:11px;font-weight:600;border-radius:5px;padding:0 6px;margin-right:6px;line-height:18px}
+.kd.new{color:#1B7F8C;background:#E6F5F7}.kd.mod{color:#9A6A00;background:#FFF4D6}.kd.reuse{color:#57536B;background:#EEECF3}.kd.q{color:#B42318;background:#FDECEA}
+.deck .phone-shell{width:384px;height:812px;border-radius:42px;background:#FEFEFE;border:1px solid var(--page-rule);box-shadow:0 8px 28px rgba(40,30,70,.08);position:relative;overflow:hidden}
+.deck .desk-shell{width:100%;height:470px;border-radius:12px;background:#fff;border:1px solid var(--page-rule);box-shadow:0 2px 10px rgba(42,39,51,.05);position:relative;overflow:hidden}
+.deck .frames.adm .desk-shell{height:auto;min-height:417px}
+.deck .ph-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--page-muted);text-align:center;padding:0 40px}
+.deck .ph-in b{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:40px;color:var(--page-rule);line-height:1}
+.deck .ph-in span{font-size:13px;line-height:1.5}
+.lang-switch{position:fixed;top:14px;right:18px;z-index:50;display:flex;gap:2px;background:#fff;border:1px solid var(--page-rule);border-radius:10px;padding:3px;box-shadow:0 4px 14px rgba(31,26,43,.08);font:600 12.5px/1 -apple-system,"PingFang SC",Arial,sans-serif}
+.lang-switch button{border:0;background:transparent;color:var(--page-ink-2);padding:7px 11px;border-radius:7px;cursor:pointer;font:inherit}
+.lang-switch button[aria-pressed="true"]{background:var(--page-accent);color:#fff}
+html[data-lang="zh"] .deck .en{display:none!important}
+html[data-lang="en"] .deck .zh{display:none!important}
+html[data-lang="both"] .deck p.en,html[data-lang="both"] .deck div.en,html[data-lang="both"] .deck li.en,html[data-lang="both"] .deck ul.en,html[data-lang="both"] .deck ol.en{color:#5B6B86}
+html[data-lang="both"] .deck span.zh + span.en::before{content:" · ";color:var(--page-muted)}
+html[data-lang="both"] .deck .frame-cap.en,html[data-lang="both"] .deck .desc.en{margin-top:4px;border-left:2px solid var(--page-rule);padding-left:8px}
+html[data-lang="both"] .deck .flow.en{margin-top:-14px}
+html[data-lang="both"] .deck .frame-tag > span.en{display:block;font-weight:500;color:#5B6B86;font-size:12.5px;margin:2px 0 0}
+html[data-lang="both"] .deck .frame-tag > span.zh + span.en::before{content:none}
+.deck .copytbl td:nth-child(n+3){font-family:Poppins,sans-serif}
+</style>
+<style>.ae{--page-bg:#f4f2ee; --page-ink:#2a2733; --page-ink-2:#55505f; --page-muted:#8c8798;--page-rule:#e3dfd7; --page-accent:#845EC9; --page-accent-soft:#efe9f9;--brand:#845EC9; --brand-strong:#6C48AE; --brand-tint:#F8F2FF; --brand-line:#DCD2F7;--bg:#F5F6F8; --surface:#fff; --sidebar:#FAF9F7; --sidebar-ink:#4A4658;--sidebar-ink-soft:#6B6579; --sidebar-ink-strong:#1F2330; --sidebar-line:#EAE7E1;--ink:#1F2330; --ink-2:#444A57; --muted:#6C717D; --line:#E6E8EC;--ok:#1E7E45; --ok-bg:#E7F6EC; --warn:#936600; --warn-bg:#FBF1D9;--danger:#C0392B; --danger-bg:#FDE8E8; --info:#2B68D7; --info-bg:#E8F0FE;}
+.ae *{box-sizing:border-box}
+.ae{margin:0;background:var(--page-bg);color:var(--page-ink);font:14px/1.7 -apple-system,"PingFang SC","Noto Sans SC",sans-serif;padding:34px 40px 80px;}
+.ae .mk{width:1440px;height:880px;transform:scale(0.4743);transform-origin:top left;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55;display:flex;}
+.ae .nav{width:220px;min-width:220px;background:var(--sidebar);border-right:1px solid var(--sidebar-line);padding:14px 10px;display:flex;flex-direction:column;gap:2px;font-size:13.5px;color:var(--sidebar-ink);}
+.ae .nav .logo{font-weight:800;color:var(--brand);font-size:16px;padding:2px 10px 12px;letter-spacing:.3px;}
+.ae .nav .grp{padding:7px 10px;border-radius:8px;font-weight:600;color:var(--sidebar-ink-strong);display:flex;align-items:center;gap:8px;cursor:default;}
+.ae .nav .grp .n{margin-left:auto;background:var(--danger);color:#fff;border-radius:99px;font-size:11px;padding:0 7px;line-height:17px;font-weight:700;}
+.ae .nav .grp .ar{margin-left:auto;color:var(--sidebar-ink-soft);font-size:11px;}
+.ae .nav .it{padding:6px 10px 6px 30px;border-radius:8px;color:var(--sidebar-ink-soft);display:flex;align-items:center;}
+.ae .nav .it .n{margin-left:auto;background:var(--danger);color:#fff;border-radius:99px;font-size:11px;padding:0 6px;line-height:16px;}
+.ae .nav .it.on{background:var(--brand-tint);color:var(--brand-strong);font-weight:700;}
+.ae .nav .sp{flex:1}
+.ae .mainc{flex:1;display:flex;flex-direction:column;min-width:0;}
+.ae .top{height:52px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 22px;gap:18px;}
+.ae .top .ttl{font-weight:700;font-size:15px;color:var(--ink);}
+.ae .top .sp{flex:1}
+.ae .top .lang{color:var(--muted);font-size:13px;}
+.ae .top .lang b{color:var(--brand);font-weight:700;}
+.ae .top .acct{display:flex;align-items:center;gap:8px;background:var(--brand-tint);border:1px solid var(--brand-line);border-radius:99px;padding:4px 12px 4px 5px;font-size:13px;color:var(--ink);}
+.ae .top .acct .av{width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;}
+.ae .top .acct .role{background:var(--brand);color:#fff;border-radius:6px;font-size:11px;padding:0 6px;line-height:18px;}
+.ae .cont{flex:1;padding:20px 22px;overflow:hidden;}
+.ae .h1{font-size:18px;font-weight:800;margin:0 0 4px;color:var(--ink);}
+.ae .hint{color:var(--muted);font-size:13px;margin:0 0 14px;}
+.ae .fbar{display:flex;gap:10px;margin-bottom:14px;align-items:center;flex-wrap:wrap;}
+.ae .sel,.ae .inp{display:inline-block;box-sizing:border-box;vertical-align:middle;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--ink-2);}
+.ae .sel{position:relative;padding-right:26px;}
+.ae .sel::after{content:"▾";color:var(--muted);position:absolute;right:10px;top:50%;transform:translateY(-50%);}
+.ae table.mk-t{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13px;}
+.ae table.mk-t th{background:#FAFBFC;text-align:left;padding:9px 12px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap;}
+.ae table.mk-t td{padding:9px 12px;border-bottom:1px solid var(--line);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px;}
+.ae table.mk-t tr.sel td{background:var(--brand-tint);}
+.ae .tag{display:inline-block;border-radius:6px;font-size:12px;padding:1px 8px;font-weight:600;}
+.ae .tag.ok{background:var(--ok-bg);color:var(--ok);}
+.ae .tag.warn{background:var(--warn-bg);color:var(--warn);}
+.ae .tag.dg{background:var(--danger-bg);color:var(--danger);}
+.ae .btn{display:inline-block;background:var(--brand);color:#fff;border-radius:8px;padding:7px 16px;font-size:13px;font-weight:700;text-align:center;}
+.ae .btn.gh{background:var(--surface);color:var(--ink-2);border:1px solid var(--line);font-weight:600;}
+.ae .btn.dg{background:var(--danger);}
+.ae .btn.dis{background:#E9EAEE;color:#A6AAB4;}
+.ae .btn.sm{padding:4px 12px;font-size:12.5px;}
+.ae .ph{background:linear-gradient(135deg,#E8E3F5,#D5CCEB);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#9C8FC0;font-size:11px;}
+.ae .mkwrap{position:relative;width:1440px;height:880px;}
+.ae .mask{position:absolute;inset:0;background:rgba(31,35,48,.35);}
+.ae .drawer{position:absolute;top:0;right:0;bottom:0;width:480px;background:var(--surface);box-shadow:-6px 0 24px rgba(0,0,0,.14);padding:18px 20px;display:flex;flex-direction:column;gap:12px;}
+.ae .drawer .dh{display:flex;align-items:center;font-weight:800;font-size:15px;}
+.ae .drawer .dh .x{margin-left:auto;color:var(--muted);font-size:16px;}
+.ae .num{font-variant-numeric:tabular-nums;}
+.ae table.mk-t td,.ae table.mk-t th{font-variant-numeric:tabular-nums;}
+.ae table.mk-t td.amt,.ae table.mk-t th.amt{text-align:right;}
+.ae .mk{-webkit-font-smoothing:antialiased;}
+.ae .vin,.ae .tbl td{font-variant-numeric:tabular-nums}
+.ae .vin{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--ink);width:160px;font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospace}
+.ae .vin.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-tint)}
+.ae .vin.ph{color:#A6AAB4}
+.ae .tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:13px}
+.ae .tbl th{background:#F0F1F5;font-weight:600;color:var(--ink-2);text-align:left;padding:9px 12px}
+.ae .tbl td{padding:9px 12px;border-top:1px solid var(--line);height:48px;color:var(--ink)}
+.ae .tbl .mut{color:var(--muted)}
+.ae .tbl a{color:var(--brand-strong);margin-right:10px;font-weight:600}
+.ae .tbl a.dg{color:var(--danger)}
+.ae .badge{display:inline-block;padding:2px 9px;border-radius:10px;font-size:12px;font-weight:600}
+.ae .badge.ok{background:var(--ok-bg);color:var(--ok)}
+.ae .badge.warn{background:var(--warn-bg);color:var(--warn)}
+.ae .badge.dg{background:var(--danger-bg);color:var(--danger)}
+.ae .badge.mut{background:#F1F2F5;color:var(--muted)}
+.ae .trow{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.ae .dw-b{flex:1;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.ae .fld{display:flex;flex-direction:column;gap:5px;font-size:12.5px}
+.ae .fld>span{color:var(--ink-2);font-weight:600}
+.ae .fld>span i{color:var(--danger);font-style:normal}
+.ae .fld .h{font-size:12px;color:var(--muted)}
+.ae .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ae .box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-bottom:12px}
+.ae .box h3{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.ae .tbl code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#F0F1F5;border-radius:4px;padding:1px 5px;color:var(--ink-2)}
+.ae .lFGI .h1{font-size:19px;font-weight:700;margin:0}
+.ae .lFGI .btn{border-radius:6px;padding:7px 14px;font-weight:400;line-height:1.3;min-width:88px}
+.ae .lFGI .btn.sm{padding:4px 10px;font-size:12px;min-width:0}
+.ae .lFGI .btn.gh{background:#E4E6EB;color:var(--ink);border:0}
+.ae .lFGI .btn.dis{background:var(--brand);color:#fff;opacity:.5}
+.ae .lFGI .tbl td{vertical-align:middle}
+.ae .lFGI tr.lF-muted td,.ae .lFGI tr.lF-muted td .mut{color:var(--muted)}
+.ae .lFGI .drawer{padding:0;gap:0;border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(0,0,0,.08)}
+.ae .lFGI .drawer .dh{padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px;font-weight:700}
+.ae .lFGI .drawer .dh .x{font-size:16px;padding:4px 6px;margin-right:-6px;font-weight:400}
+.ae .lFGI .dw-b{padding:16px 18px;gap:12px}
+.ae .lFGI .dw-b .fld{gap:4px;font-size:13px}
+.ae .lFGI .dw-b .fld>span{font-weight:400;color:var(--ink-2)}
+.ae .lFGI .dw-b .fld>span i{font-weight:700}
+.ae .lFGI .dw-b .fld .h{font-size:12px;line-height:1.55}
+.ae .lF-hint{font-size:13px;color:var(--muted);margin:12px 0 14px}
+.ae .lF-fb{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:0 0 16px;background:#fff;padding:14px 16px;border:1px solid var(--line);border-radius:6px}
+.ae .lF-fb label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink-2)}
+.ae .lF-fb .sel{border-radius:6px;padding:7px 28px 7px 9px;color:var(--ink);min-width:120px}
+.ae .lF-fb .vin{border-radius:6px;padding:7px 9px}
+.ae .lF-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 16px}
+.ae .lF-sum .s{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.ae .lF-sum .k{font-size:12px;color:var(--muted)}
+.ae .lF-sum .v{font-size:20px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.ae .lF-tbl td{height:48px}
+.ae .lFGI .tbl th.amt,.ae .lFGI .tbl td.amt{text-align:right;font-variant-numeric:tabular-nums}
+.ae .lF-nm{color:var(--ink)}
+.ae .lF-sort{font-style:normal;color:var(--brand-strong);font-size:10px;margin-left:4px;vertical-align:1px}
+.ae .lF-type{display:inline-block;padding:1px 6px;border-radius:4px;font-size:11px;line-height:1.5;border:1px solid}
+.ae .lF-type.off{background:var(--brand-tint);color:var(--brand-strong);border-color:var(--brand-line)}
+.ae .lF-type.usr{background:#F1F2F5;color:var(--ink-2);border-color:var(--line)}
+.ae .lF-st{white-space:nowrap}
+.ae .lF-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.ae .lF-dot.ok{background:var(--ok)}
+.ae .lF-dot.wait{background:var(--warn)}
+.ae .lF-dot.hot{background:var(--danger)}
+.ae .lF-dot.done{background:#B8BCC6}
+.ae .lF-rc{display:inline-flex;align-items:center;gap:8px;padding:5px 0}
+.ae .lF-sw{display:inline-block;width:32px;height:18px;border-radius:99px;background:#D3D6DC;position:relative;flex:none}
+.ae .lF-sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.ae .lF-sw.on{background:var(--brand)}
+.ae .lF-sw.on::after{left:16px}
+.ae .lF-sw.dis{opacity:.5}
+.ae .lF-ord{display:inline-block;width:40px;height:26px;line-height:24px;border:1px solid var(--line);border-radius:6px;font-size:13px;text-align:center;color:var(--ink);background:#fff;font-variant-numeric:tabular-nums}
+.ae .lF-ord.lF-ordph{color:#A6AAB4;background:#F7F8FA}
+.ae .lF-lnk{color:var(--brand-strong);font-weight:600;display:inline-block;padding:4px 0}
+.ae .lF-pager{display:flex;gap:12px;align-items:center;font-size:13px;margin-top:14px}
+.ae .lF-pager span{color:var(--muted)}
+.ae .lF-pager a{color:var(--brand-strong)}
+.ae .lFGI .box{padding:18px;margin-bottom:12px}
+.ae .k{font-size:11px;font-weight:600;border-radius:5px;padding:0 6px;margin-left:6px}
+.ae .a6-drag{color:#B8BCC6;cursor:grab;letter-spacing:-2px}
+.ae .a6-ic{display:inline-flex;width:36px;height:36px;border-radius:10px;align-items:center;justify-content:center;font-size:18px}
+.ae .a6-sub{display:block;font-size:12px;color:var(--muted,#8E89A3)}
+.ae .a6-up{display:flex;align-items:center;gap:14px;border:1.5px dashed #C9C3D9;border-radius:10px;padding:14px;font-size:13px}
+.ae .a6-up small{color:#8E89A3;font-size:12px}
+.ae .a6-up.warn{border-color:#E8A317}
+.ae .a6-up.ok{border-style:solid;border-color:#E4E0EE}
+.ae .a6-cnt{float:right;color:#8E89A3}
+.ae .a6-swrow{display:inline-flex;align-items:center;gap:10px}
+.ae .a6-foot{display:flex;gap:10px;margin-top:18px}
+.ae .a6-rel{position:relative}
+.ae .a6-dd{position:absolute;left:0;right:0;margin-top:4px;background:#fff;border:1px solid #E4E0EE;border-radius:8px;box-shadow:0 8px 24px rgba(31,26,43,.14);z-index:5;padding:4px 0}
+.ae .a6-di{padding:8px 12px;font-size:13px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ae .a6-di.on{background:#F4F1FA;color:#6C48AE;font-weight:600}
+.ae .a6-di .a6-sub{flex-basis:100%;margin:0}
+.ae .a6-hint{background:#FFF4D6;color:#9A6A00;border-radius:6px;padding:8px 12px;font-size:12.5px;margin:8px 0 0}
+.ae .a6-steps{display:flex;gap:28px;font-size:13px;color:#8E89A3;margin:0 0 14px}
+.ae .a6-steps b{color:#845EC9}
+.ae .amt,.ae .lF-sum .v,.ae .a6-cnt{font-variant-numeric:tabular-nums}
+.ae .lF-tbl td:last-child,.ae .lF-tbl td.amt,.ae .lF-tbl .badge{white-space:nowrap}
+.at{--page-bg:#f4f2ee; --page-ink:#2a2733; --page-ink-2:#55505f; --page-muted:#8c8798;--page-rule:#e3dfd7; --page-accent:#845EC9; --page-accent-soft:#efe9f9;--brand:#845EC9; --brand-strong:#6C48AE; --brand-tint:#F8F2FF; --brand-line:#DCD2F7;--bg:#F5F6F8; --surface:#fff; --sidebar:#FAF9F7; --sidebar-ink:#4A4658;--sidebar-ink-soft:#6B6579; --sidebar-ink-strong:#1F2330; --sidebar-line:#EAE7E1;--ink:#1F2330; --ink-2:#444A57; --muted:#6C717D; --line:#E6E8EC;--ok:#1E7E45; --ok-bg:#E7F6EC; --warn:#936600; --warn-bg:#FBF1D9;--danger:#C0392B; --danger-bg:#FDE8E8; --info:#2B68D7; --info-bg:#E8F0FE;}
+.at *{box-sizing:border-box}
+.at{margin:0;background:var(--page-bg);color:var(--page-ink);font:14px/1.7 -apple-system,"PingFang SC","Noto Sans SC",sans-serif;padding:34px 40px 80px;}
+.at .mk{width:1440px;height:880px;transform:scale(0.4743);transform-origin:top left;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55;display:flex;}
+.at .nav{width:220px;min-width:220px;background:var(--sidebar);border-right:1px solid var(--sidebar-line);padding:14px 10px;display:flex;flex-direction:column;gap:2px;font-size:13.5px;color:var(--sidebar-ink);}
+.at .nav .logo{font-weight:800;color:var(--brand);font-size:16px;padding:2px 10px 12px;letter-spacing:.3px;}
+.at .nav .grp{padding:7px 10px;border-radius:8px;font-weight:600;color:var(--sidebar-ink-strong);display:flex;align-items:center;gap:8px;cursor:default;}
+.at .nav .grp .n{margin-left:auto;background:var(--danger);color:#fff;border-radius:99px;font-size:11px;padding:0 7px;line-height:17px;font-weight:700;}
+.at .nav .grp .ar{margin-left:auto;color:var(--sidebar-ink-soft);font-size:11px;}
+.at .nav .it{padding:6px 10px 6px 30px;border-radius:8px;color:var(--sidebar-ink-soft);display:flex;align-items:center;}
+.at .nav .it .n{margin-left:auto;background:var(--danger);color:#fff;border-radius:99px;font-size:11px;padding:0 6px;line-height:16px;}
+.at .nav .it.on{background:var(--brand-tint);color:var(--brand-strong);font-weight:700;}
+.at .nav .sp{flex:1}
+.at .mainc{flex:1;display:flex;flex-direction:column;min-width:0;}
+.at .top{height:52px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 22px;gap:18px;}
+.at .top .ttl{font-weight:700;font-size:15px;color:var(--ink);}
+.at .top .sp{flex:1}
+.at .top .lang{color:var(--muted);font-size:13px;}
+.at .top .lang b{color:var(--brand);font-weight:700;}
+.at .top .acct{display:flex;align-items:center;gap:8px;background:var(--brand-tint);border:1px solid var(--brand-line);border-radius:99px;padding:4px 12px 4px 5px;font-size:13px;color:var(--ink);}
+.at .top .acct .av{width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;}
+.at .top .acct .role{background:var(--brand);color:#fff;border-radius:6px;font-size:11px;padding:0 6px;line-height:18px;}
+.at .cont{flex:1;padding:20px 22px;overflow:hidden;}
+.at .h1{font-size:18px;font-weight:800;margin:0 0 4px;color:var(--ink);}
+.at .hint{color:var(--muted);font-size:13px;margin:0 0 14px;}
+.at .fbar{display:flex;gap:10px;margin-bottom:14px;align-items:center;flex-wrap:wrap;}
+.at .sel,.at .inp{display:inline-block;box-sizing:border-box;vertical-align:middle;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--ink-2);}
+.at .sel{position:relative;padding-right:26px;}
+.at .sel::after{content:"▾";color:var(--muted);position:absolute;right:10px;top:50%;transform:translateY(-50%);}
+.at table.mk-t{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13px;}
+.at table.mk-t th{background:#FAFBFC;text-align:left;padding:9px 12px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap;}
+.at table.mk-t td{padding:9px 12px;border-bottom:1px solid var(--line);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px;}
+.at table.mk-t tr.sel td{background:var(--brand-tint);}
+.at .tag{display:inline-block;border-radius:6px;font-size:12px;padding:1px 8px;font-weight:600;}
+.at .tag.ok{background:var(--ok-bg);color:var(--ok);}
+.at .tag.warn{background:var(--warn-bg);color:var(--warn);}
+.at .tag.dg{background:var(--danger-bg);color:var(--danger);}
+.at .btn{display:inline-block;background:var(--brand);color:#fff;border-radius:8px;padding:7px 16px;font-size:13px;font-weight:700;text-align:center;}
+.at .btn.gh{background:var(--surface);color:var(--ink-2);border:1px solid var(--line);font-weight:600;}
+.at .btn.dg{background:var(--danger);}
+.at .btn.dis{background:#E9EAEE;color:#A6AAB4;}
+.at .btn.sm{padding:4px 12px;font-size:12.5px;}
+.at .ph{background:linear-gradient(135deg,#E8E3F5,#D5CCEB);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#9C8FC0;font-size:11px;}
+.at .mkwrap{position:relative;width:1440px;height:880px;}
+.at .mask{position:absolute;inset:0;background:rgba(31,35,48,.35);}
+.at .drawer{position:absolute;top:0;right:0;bottom:0;width:480px;background:var(--surface);box-shadow:-6px 0 24px rgba(0,0,0,.14);padding:18px 20px;display:flex;flex-direction:column;gap:12px;}
+.at .drawer .dh{display:flex;align-items:center;font-weight:800;font-size:15px;}
+.at .drawer .dh .x{margin-left:auto;color:var(--muted);font-size:16px;}
+.at .num{font-variant-numeric:tabular-nums;}
+.at table.mk-t td,.at table.mk-t th{font-variant-numeric:tabular-nums;}
+.at table.mk-t td.amt,.at table.mk-t th.amt{text-align:right;}
+.at .mk{-webkit-font-smoothing:antialiased;}
+.at .vin,.at .tbl td{font-variant-numeric:tabular-nums}
+.at .vin{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--ink);width:160px;font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospace}
+.at .vin.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-tint)}
+.at .vin.ph{color:#A6AAB4}
+.at .tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:13px}
+.at .tbl th{background:#F0F1F5;font-weight:600;color:var(--ink-2);text-align:left;padding:9px 12px}
+.at .tbl td{padding:9px 12px;border-top:1px solid var(--line);height:48px;color:var(--ink)}
+.at .tbl .mut{color:var(--muted)}
+.at .tbl a{color:var(--brand-strong);margin-right:10px;font-weight:600}
+.at .tbl a.dg{color:var(--danger)}
+.at .badge{display:inline-block;padding:2px 9px;border-radius:10px;font-size:12px;font-weight:600}
+.at .badge.ok{background:var(--ok-bg);color:var(--ok)}
+.at .badge.warn{background:var(--warn-bg);color:var(--warn)}
+.at .badge.dg{background:var(--danger-bg);color:var(--danger)}
+.at .badge.mut{background:#F1F2F5;color:var(--muted)}
+.at .trow{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.at .dw-b{flex:1;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.at .fld{display:flex;flex-direction:column;gap:5px;font-size:12.5px}
+.at .fld>span{color:var(--ink-2);font-weight:600}
+.at .fld>span i{color:var(--danger);font-style:normal}
+.at .fld .h{font-size:12px;color:var(--muted)}
+.at .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.at .box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-bottom:12px}
+.at .box h3{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.at .tbl code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#F0F1F5;border-radius:4px;padding:1px 5px;color:var(--ink-2)}
+.at .lFGI .h1{font-size:19px;font-weight:700;margin:0}
+.at .lFGI .btn{border-radius:6px;padding:7px 14px;font-weight:400;line-height:1.3;min-width:88px}
+.at .lFGI .btn.sm{padding:4px 10px;font-size:12px;min-width:0}
+.at .lFGI .btn.gh{background:#E4E6EB;color:var(--ink);border:0}
+.at .lFGI .btn.dis{background:var(--brand);color:#fff;opacity:.5}
+.at .lFGI .tbl td{vertical-align:middle}
+.at .lFGI tr.lF-muted td,.at .lFGI tr.lF-muted td .mut{color:var(--muted)}
+.at .lFGI .drawer{padding:0;gap:0;border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(0,0,0,.08)}
+.at .lFGI .drawer .dh{padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px;font-weight:700}
+.at .lFGI .drawer .dh .x{font-size:16px;padding:4px 6px;margin-right:-6px;font-weight:400}
+.at .lFGI .dw-b{padding:16px 18px;gap:12px}
+.at .lFGI .dw-b .fld{gap:4px;font-size:13px}
+.at .lFGI .dw-b .fld>span{font-weight:400;color:var(--ink-2)}
+.at .lFGI .dw-b .fld>span i{font-weight:700}
+.at .lFGI .dw-b .fld .h{font-size:12px;line-height:1.55}
+.at .lF-hint{font-size:13px;color:var(--muted);margin:12px 0 14px}
+.at .lF-fb{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:0 0 16px;background:#fff;padding:14px 16px;border:1px solid var(--line);border-radius:6px}
+.at .lF-fb label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink-2)}
+.at .lF-fb .sel{border-radius:6px;padding:7px 28px 7px 9px;color:var(--ink);min-width:120px}
+.at .lF-fb .vin{border-radius:6px;padding:7px 9px}
+.at .lF-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 16px}
+.at .lF-sum .s{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.at .lF-sum .k{font-size:12px;color:var(--muted)}
+.at .lF-sum .v{font-size:20px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.at .lF-tbl td{height:48px}
+.at .lFGI .tbl th.amt,.at .lFGI .tbl td.amt{text-align:right;font-variant-numeric:tabular-nums}
+.at .lF-nm{color:var(--ink)}
+.at .lF-sort{font-style:normal;color:var(--brand-strong);font-size:10px;margin-left:4px;vertical-align:1px}
+.at .lF-type{display:inline-block;padding:1px 6px;border-radius:4px;font-size:11px;line-height:1.5;border:1px solid}
+.at .lF-type.off{background:var(--brand-tint);color:var(--brand-strong);border-color:var(--brand-line)}
+.at .lF-type.usr{background:#F1F2F5;color:var(--ink-2);border-color:var(--line)}
+.at .lF-st{white-space:nowrap}
+.at .lF-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.at .lF-dot.ok{background:var(--ok)}
+.at .lF-dot.wait{background:var(--warn)}
+.at .lF-dot.hot{background:var(--danger)}
+.at .lF-dot.done{background:#B8BCC6}
+.at .lF-rc{display:inline-flex;align-items:center;gap:8px;padding:5px 0}
+.at .lF-sw{display:inline-block;width:32px;height:18px;border-radius:99px;background:#D3D6DC;position:relative;flex:none}
+.at .lF-sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.at .lF-sw.on{background:var(--brand)}
+.at .lF-sw.on::after{left:16px}
+.at .lF-sw.dis{opacity:.5}
+.at .lF-ord{display:inline-block;width:40px;height:26px;line-height:24px;border:1px solid var(--line);border-radius:6px;font-size:13px;text-align:center;color:var(--ink);background:#fff;font-variant-numeric:tabular-nums}
+.at .lF-ord.lF-ordph{color:#A6AAB4;background:#F7F8FA}
+.at .lF-lnk{color:var(--brand-strong);font-weight:600;display:inline-block;padding:4px 0}
+.at .lF-pager{display:flex;gap:12px;align-items:center;font-size:13px;margin-top:14px}
+.at .lF-pager span{color:var(--muted)}
+.at .lF-pager a{color:var(--brand-strong)}
+.at .lFGI .box{padding:18px;margin-bottom:12px}
+.ad{--page-bg:#f4f2ee; --page-ink:#2a2733; --page-ink-2:#55505f; --page-muted:#8c8798;--page-rule:#e3dfd7; --page-accent:#845EC9; --page-accent-soft:#efe9f9;--brand:#845EC9; --brand-strong:#6C48AE; --brand-tint:#F8F2FF; --brand-line:#DCD2F7;--bg:#F5F6F8; --surface:#fff; --sidebar:#FAF9F7; --sidebar-ink:#4A4658;--sidebar-ink-soft:#6B6579; --sidebar-ink-strong:#1F2330; --sidebar-line:#EAE7E1;--ink:#1F2330; --ink-2:#444A57; --muted:#6C717D; --line:#E6E8EC;--ok:#1E7E45; --ok-bg:#E7F6EC; --warn:#936600; --warn-bg:#FBF1D9;--danger:#C0392B; --danger-bg:#FDE8E8; --info:#2B68D7; --info-bg:#E8F0FE;}
+.ad *{box-sizing:border-box}
+.ad .mk{width:1440px;height:880px;transform:scale(0.4743);transform-origin:top left;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55;display:flex;}
+.ad .nav{width:220px;min-width:220px;background:var(--sidebar);border-right:1px solid var(--sidebar-line);padding:14px 10px;display:flex;flex-direction:column;gap:2px;font-size:13.5px;color:var(--sidebar-ink);}
+.ad .nav .logo{font-weight:800;color:var(--brand);font-size:16px;padding:2px 10px 12px;letter-spacing:.3px;}
+.ad .nav .grp{padding:7px 10px;border-radius:8px;font-weight:600;color:var(--sidebar-ink-strong);display:flex;align-items:center;gap:8px;cursor:default;}
+.ad .nav .grp .n{margin-left:auto;background:var(--danger);color:#fff;border-radius:99px;font-size:11px;padding:0 7px;line-height:17px;font-weight:700;}
+.ad .nav .grp .ar{margin-left:auto;color:var(--sidebar-ink-soft);font-size:11px;}
+.ad .nav .it{padding:6px 10px 6px 30px;border-radius:8px;color:var(--sidebar-ink-soft);display:flex;align-items:center;}
+.ad .nav .it .n{margin-left:auto;background:var(--danger);color:#fff;border-radius:99px;font-size:11px;padding:0 6px;line-height:16px;}
+.ad .nav .it.on{background:var(--brand-tint);color:var(--brand-strong);font-weight:700;}
+.ad .nav .sp{flex:1}
+.ad .mainc{flex:1;display:flex;flex-direction:column;min-width:0;}
+.ad .top{height:52px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 22px;gap:18px;}
+.ad .top .ttl{font-weight:700;font-size:15px;color:var(--ink);}
+.ad .top .sp{flex:1}
+.ad .top .lang{color:var(--muted);font-size:13px;}
+.ad .top .lang b{color:var(--brand);font-weight:700;}
+.ad .top .acct{display:flex;align-items:center;gap:8px;background:var(--brand-tint);border:1px solid var(--brand-line);border-radius:99px;padding:4px 12px 4px 5px;font-size:13px;color:var(--ink);}
+.ad .top .acct .av{width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;}
+.ad .top .acct .role{background:var(--brand);color:#fff;border-radius:6px;font-size:11px;padding:0 6px;line-height:18px;}
+.ad .cont{flex:1;padding:20px 22px;overflow:hidden;}
+.ad .h1{font-size:18px;font-weight:800;margin:0 0 4px;color:var(--ink);}
+.ad .hint{color:var(--muted);font-size:13px;margin:0 0 14px;}
+.ad .fbar{display:flex;gap:10px;margin-bottom:14px;align-items:center;flex-wrap:wrap;}
+.ad .sel,.ad .inp{display:inline-block;box-sizing:border-box;vertical-align:middle;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--ink-2);}
+.ad .sel{position:relative;padding-right:26px;}
+.ad .sel::after{content:"▾";color:var(--muted);position:absolute;right:10px;top:50%;transform:translateY(-50%);}
+.ad table.mk-t{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13px;}
+.ad table.mk-t th{background:#FAFBFC;text-align:left;padding:9px 12px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap;}
+.ad table.mk-t td{padding:9px 12px;border-bottom:1px solid var(--line);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px;}
+.ad table.mk-t tr.sel td{background:var(--brand-tint);}
+.ad .tag{display:inline-block;border-radius:6px;font-size:12px;padding:1px 8px;font-weight:600;}
+.ad .tag.ok{background:var(--ok-bg);color:var(--ok);}
+.ad .tag.warn{background:var(--warn-bg);color:var(--warn);}
+.ad .tag.dg{background:var(--danger-bg);color:var(--danger);}
+.ad .btn{display:inline-block;background:var(--brand);color:#fff;border-radius:8px;padding:7px 16px;font-size:13px;font-weight:700;text-align:center;}
+.ad .btn.gh{background:var(--surface);color:var(--ink-2);border:1px solid var(--line);font-weight:600;}
+.ad .btn.dg{background:var(--danger);}
+.ad .btn.dis{background:#E9EAEE;color:#A6AAB4;}
+.ad .btn.sm{padding:4px 12px;font-size:12.5px;}
+.ad .ph{background:linear-gradient(135deg,#E8E3F5,#D5CCEB);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#9C8FC0;font-size:11px;}
+.ad .mkwrap{position:relative;width:1440px;height:880px;}
+.ad .mask{position:absolute;inset:0;background:rgba(31,35,48,.35);}
+.ad .drawer{position:absolute;top:0;right:0;bottom:0;width:480px;background:var(--surface);box-shadow:-6px 0 24px rgba(0,0,0,.14);padding:18px 20px;display:flex;flex-direction:column;gap:12px;}
+.ad .drawer .dh{display:flex;align-items:center;font-weight:800;font-size:15px;}
+.ad .drawer .dh .x{margin-left:auto;color:var(--muted);font-size:16px;}
+.ad .num{font-variant-numeric:tabular-nums;}
+.ad table.mk-t td,.ad table.mk-t th{font-variant-numeric:tabular-nums;}
+.ad table.mk-t td.amt,.ad table.mk-t th.amt{text-align:right;}
+.ad .mk{-webkit-font-smoothing:antialiased;}
+.ad .vin,.ad .tbl td{font-variant-numeric:tabular-nums}
+.ad .vin{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--ink);width:160px;font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,monospace}
+.ad .vin.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-tint)}
+.ad .vin.ph{color:#A6AAB4}
+.ad .tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:13px}
+.ad .tbl th{background:#F0F1F5;font-weight:600;color:var(--ink-2);text-align:left;padding:9px 12px}
+.ad .tbl td{padding:9px 12px;border-top:1px solid var(--line);height:48px;color:var(--ink)}
+.ad .tbl .mut{color:var(--muted)}
+.ad .tbl a{color:var(--brand-strong);margin-right:10px;font-weight:600}
+.ad .tbl a.dg{color:var(--danger)}
+.ad .badge{display:inline-block;padding:2px 9px;border-radius:10px;font-size:12px;font-weight:600}
+.ad .badge.ok{background:var(--ok-bg);color:var(--ok)}
+.ad .badge.warn{background:var(--warn-bg);color:var(--warn)}
+.ad .badge.dg{background:var(--danger-bg);color:var(--danger)}
+.ad .badge.mut{background:#F1F2F5;color:var(--muted)}
+.ad .trow{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.ad .dw-b{flex:1;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.ad .fld{display:flex;flex-direction:column;gap:5px;font-size:12.5px}
+.ad .fld>span{color:var(--ink-2);font-weight:600}
+.ad .fld>span i{color:var(--danger);font-style:normal}
+.ad .fld .h{font-size:12px;color:var(--muted)}
+.ad .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ad .box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-bottom:12px}
+.ad .box h3{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.ad .tbl code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#F0F1F5;border-radius:4px;padding:1px 5px;color:var(--ink-2)}
+.ad tr.off td{opacity:.5}
+.ad .tbl tr.off td{opacity:.5}
+.ad .lnk{color:var(--brand-strong);font-weight:600}
+.ad .vin{display:block;border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:13px;color:var(--ink);background:#fff}
+.ad .mk{transform:scale(0.4444)}
+.ad code{background:#efece6;padding:1px 5px;border-radius:4px;font-size:12px}
+.ad .ttlrow{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.ad .ttlrow .h1{margin:0}
+.ad .frow{display:flex;gap:16px;padding:9px 0;border-bottom:1px dashed #EEF0F3;align-items:flex-start}
+.ad .frow:last-child{border-bottom:0}
+.ad .frow .lb{width:120px;flex:none;font-size:13px;color:var(--ink-2);padding-top:6px}
+.ad .frow .ct{flex:1;min-width:0}
+.ad .frow .ct .inp,.ad .frow .ct .sel{min-width:320px;min-height:32px}
+.ad .fhint{color:var(--muted);font-size:12px;margin-top:6px}
+.ad .ttlrow .acts{margin-left:auto;display:flex;gap:8px}
+.ad .ttlrow .btn.gh.sm{font-weight:600}
+.ad .lnk{color:var(--brand);font-weight:600}
+.ad table.mk-t.sm td,.ad table.mk-t.sm th{font-size:12.5px;padding:6px 10px;white-space:normal;max-width:none}
+.ad .num,.ad .mk-t td{font-variant-numeric:tabular-nums}
+.ad .mask{z-index:40}
+.ad{--page-bg:#FAF9FC;--page-bg-2:#F1EEF7;--page-ink:#211F2E;--page-ink-2:#57536B;--page-muted:#8E89A3;--page-rule:#E4E0EE;--page-accent:#7D45F6;--page-accent-soft:#EFE6FF;}
+.ad *{box-sizing:border-box}
+.ad,.ad{margin:0;padding:0;background:var(--page-bg)}
+.ad{color:var(--page-ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.ad .kc-hid{background:#EEF0F3;color:#6C717D}
+.ad .mk-t .r{text-align:right}
+.ad .rq{color:var(--danger);font-style:normal;margin-right:3px}
+.ad .kc-drw{z-index:50;padding:0;gap:0}
+.ad .kc-drw .dh{padding:15px 20px;border-bottom:1px solid var(--line)}
+.ad .kc-db{flex:1;padding:9px 20px;overflow:hidden}
+.ad .kc-dfoot{border-top:1px solid var(--line);padding:11px 16px}
+.ad .kc-db .frow{border:0;padding:3px 0;gap:14px}
+.ad .kc-db .frow .lb{width:128px;text-align:right;padding-top:7px}
+.ad .kc-db .fhint{margin-top:4px;line-height:1.45}
+.ad .drawer .mk-t{font-size:13px}
+.ad .dz-dfoot{display:flex;justify-content:flex-end;gap:8px}
+.ad .dz-oldf{color:var(--warn);font-size:12.5px;font-weight:600;margin-top:6px}
+.ad .dz-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ad .dz-two .inp,.ad .dz-two .sel{min-width:0!important;width:100%}
+.ad .dz-w560{width:560px}
+.ad .dz-op .frow .lb{width:120px}
+.ad .dz-sec{font-size:12.5px;font-weight:700;color:var(--ink-2);margin:12px 0 2px;padding-top:10px;border-top:1px solid var(--line)}
+.ad .dz-sec:first-child{margin-top:4px;padding-top:0;border-top:0}
+.ad .dz-up{width:72px;height:90px;border-radius:6px;flex:none;position:relative;box-shadow:inset 0 0 0 1px rgba(31,35,48,.08)}
+.ad .dz-up b{position:absolute;left:4px;top:4px;font-size:10.5px;background:rgba(255,255,255,.85);border-radius:4px;padding:0 4px;color:var(--ink-2)}
+.ad .dz-th{display:block;width:36px;height:45px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+
+.deck .ae,.deck .at,.deck .ad{background:none;margin:0;padding:0;height:417px;overflow:hidden}
+.deck .desk-shell .mk{width:1440px;height:880px;transform:scale(.4743);transform-origin:top left}
+.deck .frames.adm .desk-shell{height:417px;min-height:0}
+.deck .ae .tp-dd{top:62px;left:calc(50% + 5px);z-index:9}.deck .tp-dd .a6-di{padding:6px 12px}
+.deck .at .tp-hint{margin:8px 0}</style>
+</head>
+<body>
+<div class="lang-switch" role="group" aria-label="Annotation language"><button type="button" data-l="zh" aria-pressed="false">中文</button><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="both" aria-pressed="false">双语 / Both</button></div>
+<div class="deck">
+<header class="doc-header">
+<h1><span class="zh">全部话题（后台）V1.6.4 · 视觉稿</span><span class="en">All Topics (Admin) V1.6.4 · Visual draft</span></h1>
+<p class="sub zh">第三步已由 Albar 确认（12-24）：后台只加一个下拉选项、提示文字和一段说明，全部沿用现有样式，所以没有另做突破版。第四步（和代码核对）由 Hex 接手。操作者 Albar · 2026-12-24 · 来源 <code>1-6-4 All Topics prd.md</code>（draft，Hex 还没确认）。App 页面在另一份：<code>ui-1-6-4-all-topics-integrated-v1.html</code>。</p>
+<p class="sub en">Step 3 confirmed by Albar (12-24): admin only gains a dropdown option, hint texts and a page description, all in the existing style, so there is no bold version here. Step 4, the check against the code, is Hex's. Operator Albar · 2026-12-24 · Source <code>1-6-4 All Topics prd.md</code> (draft, not confirmed by Hex yet). The App screens are in their own deck: <code>ui-1-6-4-all-topics-integrated-v1.html</code>.</p>
+<div class="ask zh"><b>请 Hex 看：</b>① 提示文字：Sosial banner 跟入口行一样，活动引擎沿用现在的提示，对不对（PRD 第 8 节 A3）；② A1 里优惠专区的英文名「Deal zone」是暂用的，以线上为准。</div>
+<div class="ask en"><b>For Hex:</b> ① the old-app hints: the Sosial banner follows the entry row and the campaign engine keeps today's hint. Right? (PRD §8, A3) ② "Deal zone" on A1 is a stand-in English name; the live name applies.</div>
+<h3><span class="zh">线上改动汇总</span><span class="en">Changes to live screens</span></h3><ul class="zh"><li>五个跳转目标选择器（入口行、Sosial Banner、推送、弹窗、活动）：「App page」最后多一项「All Topics」（A1）。</li><li>选了以后出现旧版提示：弹窗写「1.6.4 以下版本看不到」（A4）；推送、入口行、Banner、活动写「旧版 App（1.6.4 以下）点开不跳转」（A3）。</li><li>话题管理：标题下面的说明换成新的（B1）。</li></ul><ul class="en"><li>All five target pickers (entry row, Sosial banner, push, popup, campaign): "All Topics" added last under "App page" (A1).</li><li>Once chosen, an old-app hint appears. Popup: "Not visible on versions below 1.6.4" (A4). Push, entry row, banner and campaign: "Apps older than 1.6.4 open without a jump" (A3).</li><li>Topic management: new text under the title (B1).</li></ul>
+<h3><span class="zh">文字太长时</span><span class="en">When text is too long</span></h3><ul class="zh"><li>下拉选项一行放得下，最长的是「Pet recommendations」。</li><li>话题管理的说明自动换行，表格往下移，不截断。</li></ul><ul class="en"><li>Dropdown options fit on one line; the longest is "Pet recommendations".</li><li>The Topic management description wraps and pushes the table down. It is never cut.</li></ul>
+<h3><span class="zh">不画的</span><span class="en">Not drawn</span></h3><ul class="zh"><li>Sosial Banner、活动引擎：同一个选择器，和 A1、A3 一样。</li><li>超过 5 个话题的提示：不变。</li><li>Toko banner：另一套目标，不在范围内。</li></ul><ul class="en"><li>Sosial banner and campaign engine: the same picker as A1 and A3.</li><li>The "more than 5 topics" message: unchanged.</li><li>Toko banner: separate target list, out of scope.</li></ul>
+</header>
+<section class="lane" id="lane-A">
+  <div class="lane-title"><h2><span class="zh">A · 跳转目标「All Topics」</span><span class="en">A · Jump target "All Topics"</span></h2><span class="lane-fr">AB-144</span><span class="lane-n"><span class="zh">4 屏</span><span class="en">4 frames</span></span></div>
+  <p class="desc zh">现有的「App 页面」下拉里多一个选项，放在最后。</p>
+  <p class="desc en">One more option, last in the existing "App page" dropdown.</p>
+  <div class="flow zh"><em>主路径：</em><s>A1</s> <i>→ 保存 →</i> <s>A2</s> <i>→ App 稿 D3</i><span class="nl"></span><em>推送和弹窗：</em><s>A3</s> <i>／</i> <s>A4</s> <i>选了以后出现旧版提示</i></div>
+  <div class="flow en"><em>Main path:</em> <s>A1</s> <i>→ save →</i> <s>A2</s> <i>→ App deck D3</i><span class="nl"></span><em>Push and popup:</em> <s>A3</s> <i>／</i> <s>A4</s> <i>the old-app hint appears once it's chosen</i></div>
+  <div class="frames adm">
+<div class="frame-card" id="A1">
+  <div class="tagrow"><div class="frame-tag"><span class="zh">A1 Sosial 入口行·选 App 页面</span><span class="en">A1 Sosial entry row · pick the App page</span></div></div>
+  <div class="desk-shell"><div class="ae"><div class="mk"><div class="mkwrap" style="display:flex;width:1440px"><div class="nav"><div class="logo">🐾 TailTopia Ops</div><div class="grp">📊 Overview</div><div class="grp">📥 To-do <span class="n">12</span> <span class="ar">▸</span></div><div class="grp">✍️ Content <span class="ar">▾</span></div><div class="it">Content</div><div class="it">Comments</div><div class="it">Pinned slots</div><div class="it on">Sosial entry row</div><div class="it">Sosial banner</div><div class="it">Content tags</div><div class="it">Topics</div><div class="it">Bulk content</div><div class="it">Seed Content</div><div class="it">Places</div><div class="grp">👥 Users <span class="ar">▸</span></div><div class="grp">💰 Orders &amp; funds <span class="ar">▸</span></div><div class="grp">🛍 E-commerce <span class="ar">▸</span></div><div class="grp">🩺 Vets &amp; consults <span class="ar">▸</span></div><div class="grp">⚙️ Config &amp; security <span class="ar">▸</span></div><div class="sp"></div></div><div class="mainc"><div class="top"><span class="lang">Language: 中文 / <b>EN</b> / ID</span><span class="sp"></span><span class="acct"><span class="av">N</span>Nadia <span class="role">Ops specialist</span> ▾</span></div><div class="cont"><div class="trow"><div class="h1">Sosial entry row</div><span class="btn sm">＋ New icon</span></div><p class="lF-hint">Online icons show in order at the top of Sosial in the app (Jelajah and Mengikuti), up to 8; about 5 fit on screen, swipe for the rest. Icons with an invalid target are hidden in the app but still count. Changes reach the app within about 1 minute.</p><div class="lF-sum"><div class="s"><div class="k">Online</div><div class="v">5 / 8</div></div><div class="s"><div class="k">Offline</div><div class="v">1</div></div></div><table class="tbl lF-tbl"><tr><th style="width:4%"></th><th style="width:7%">Icon</th><th style="width:17%">Name (ID / EN)</th><th>Target</th><th class="amt" style="width:7%">Order</th><th style="width:8%">Online</th><th style="width:12%">Status</th><th style="width:10%">Actions</th></tr><tr><td><span class="a6-drag">⋮⋮</span></td><td><span class="a6-ic" style="background:#EFE6FF">😴</span></td><td><b>#TidurLucu</b><span class="a6-sub">#SleepyPets</span></td><td>Topic · #TidurLucu</td><td class="amt">1</td><td><span class="lF-sw on"></span></td><td><span class="lF-st"><i class="lF-dot ok"></i><span class="badge ok">Online</span></span></td><td><a class="lF-lnk">Edit</a></td></tr><tr><td><span class="a6-drag">⋮⋮</span></td><td><span class="a6-ic" style="background:#FEF3DE">🐾</span></td><td><b>Anabul Lain</b><span class="a6-sub">Other Pets</span></td><td>App page · Pet recommendations</td><td class="amt">2</td><td><span class="lF-sw on"></span></td><td><span class="lF-st"><i class="lF-dot ok"></i><span class="badge ok">Online</span></span></td><td><a class="lF-lnk">Edit</a></td></tr><tr><td><span class="a6-drag">⋮⋮</span></td><td><span class="a6-ic" style="background:#E7F8F0">🛍</span></td><td><b>Promo Akhir!</b><span class="a6-sub">Year-end Deal</span></td><td>Product · Royal Canin Kitten 2kg</td><td class="amt">3</td><td><span class="lF-sw on"></span></td><td><span class="lF-st"><i class="lF-dot ok"></i><span class="badge ok">Online</span></span></td><td><a class="lF-lnk">Edit</a></td></tr><tr><td><span class="a6-drag">⋮⋮</span></td><td><span class="a6-ic" style="background:#E6F1FB">🩺</span></td><td><b>Cek Kesehatan</b><span class="a6-sub">Health Check</span></td><td>App page · Health</td><td class="amt">4</td><td><span class="lF-sw on"></span></td><td><span class="lF-st"><i class="lF-dot ok"></i><span class="badge ok">Online</span></span></td><td><a class="lF-lnk">Edit</a></td></tr><tr><td><span class="a6-drag">⋮⋮</span></td><td><span class="a6-ic" style="background:#FDE2EC">🎁</span></td><td><b>#HadiahNatal</b><span class="a6-sub">#XmasGift</span></td><td>Topic · #HadiahNatal<span class="a6-sub">Topic disabled · hidden in the app, still counts</span></td><td class="amt">5</td><td><span class="lF-sw on"></span></td><td><span class="lF-st"><i class="lF-dot wait"></i><span class="badge dg">Target invalid</span></span></td><td><a class="lF-lnk">Edit</a></td></tr><tr class="lF-muted"><td><span class="a6-drag">⋮⋮</span></td><td><span class="a6-ic" style="background:#E7F8F0">🎄</span></td><td><b>Natal</b><span class="a6-sub">Christmas</span></td><td>External link · https://tailtopia.id/natal</td><td class="amt">—</td><td><span class="lF-sw"></span></td><td><span class="lF-st"><i class="lF-dot done"></i><span class="badge mut">Offline</span></span></td><td><a class="lF-lnk">Edit</a> · <a class="lF-lnk">Delete</a></td></tr></table></div></div><div class="mask"></div><div class="drawer"><div class="dh">New icon<span class="x">✕</span></div><div class="dw-b"><div class="fld"><span>Icon<i> *</i></span><div class="a6-up ok"><span class="a6-ic" style="background:#F8F2FF;color:#845EC9;font-weight:700;width:56px;height:56px;font-size:28px">#</span><span>semua-topik.png · 1:1 · 288 × 288 · 38 KB<br><a class="lF-lnk">Replace</a></span></div></div><div class="fld"><span>Name (ID)<i> *</i></span><span class="vin" style="display:block;width:100%;font-family:inherit">Semua Topik</span><div class="h"><span class="a6-cnt">11 / 14</span>Up to 14 characters. The app shows at most two lines of about 10 characters; a long first word may be cut.</div></div><div class="fld"><span>Name (EN)<i> *</i></span><span class="vin" style="display:block;width:100%;font-family:inherit">All Topics</span><div class="h"><span class="a6-cnt">10 / 14</span>Up to 14 characters. The app shows at most two lines of about 10 characters; a long first word may be cut.</div></div><div class="fld a6-rel"><span>Tap target<i> *</i></span><div class="two"><span class="sel" style="display:block">App page</span><span class="sel" style="display:block">Select page</span></div><div class="a6-dd tp-dd"><div class="a6-di">Home</div><div class="a6-di">Create post</div><div class="a6-di">Toko home</div><div class="a6-di">Know Your Pet</div><div class="a6-di">Health</div><div class="a6-di">Value Pack page</div><div class="a6-di">Pet type</div><div class="a6-di">Pet recommendations</div><div class="a6-di">Avatar frame page</div><div class="a6-di">Deal zone</div><div class="a6-di on">All Topics</div></div><div class="h">Options: product / category / app page / external link / topic. The entry row can't use "No jump".</div></div><div class="fld"><span>Online</span><span class="a6-swrow"><span class="lF-sw"></span><span class="mut">Offline</span></span><div class="h">New icons start offline; they show in the app once switched on in the list.</div></div><div class="a6-foot"><span class="btn">Save</span><span class="btn gh">Cancel</span></div></div></div></div></div></div></div>
+  <p class="frame-cap zh"><span class="kd mod"><span class="zh">改现有</span><span class="en">Changed</span></span><span class="ref">底稿：1.5.6 后台 A4 + 1.5.6 头像框页 F1（下拉）+ 1.6.2 AB-95</span> · 抽屉原有的都在：图标、两个名字、跳转目标、上下线。<b>新增：</b>「App page」下拉最后一项「All Topics」。选了以后，字段下面出现和 A3 一样的旧版提示。图标和名字是示例，正式图标由 Jason 画。1.6.2 加的「优惠专区」没有英文名的记录，这里写「Deal zone」，以线上为准。 <span class="ref">PRD AC42 · AC43</span></p>
+  <p class="frame-cap en"><span class="kd mod"><span class="zh">改现有</span><span class="en">Changed</span></span><span class="ref">Base: 1.5.6 admin A4 + 1.5.6 avatar frame admin F1 (dropdown) + 1.6.2 AB-95</span> · The drawer keeps everything: icon, two names, tap target, online switch. <b>New:</b> "All Topics" is the last option under "App page". Once it is chosen, "Apps older than 1.6.4 open without a jump" shows under the field, as in A3. The icon is a placeholder until Jason makes one. No English name is recorded for the page V1.6.2 adds, so "Deal zone" is a stand-in; the live name applies. <span class="ref">PRD AC42 · AC43</span></p>
+</div>
+<div class="frame-card" id="A2">
+  <div class="tagrow"><div class="frame-tag"><span class="zh">A2 Sosial 入口行·列表</span><span class="en">A2 Sosial entry row · list</span></div></div>
+  <div class="desk-shell"><div class="ae"><div class="mk"><div class="mkwrap" style="display:flex;width:1440px"><div class="nav"><div class="logo">🐾 TailTopia Ops</div><div class="grp">📊 Overview</div><div class="grp">📥 To-do <span class="n">12</span> <span class="ar">▸</span></div><div class="grp">✍️ Content <span class="ar">▾</span></div><div class="it">Content</div><div class="it">Comments</div><div class="it">Pinned slots</div><div class="it on">Sosial entry row</div><div class="it">Sosial banner</div><div class="it">Content tags</div><div class="it">Topics</div><div class="it">Bulk content</div><div class="it">Seed Content</div><div class="it">Places</div><div class="grp">👥 Users <span class="ar">▸</span></div><div class="grp">💰 Orders &amp; funds <span class="ar">▸</span></div><div class="grp">🛍 E-commerce <span class="ar">▸</span></div><div class="grp">🩺 Vets &amp; consults <span class="ar">▸</span></div><div class="grp">⚙️ Config &amp; security <span class="ar">▸</span></div><div class="sp"></div></div><div class="mainc"><div class="top"><span class="lang">Language: 中文 / <b>EN</b> / ID</span><span class="sp"></span><span class="acct"><span class="av">N</span>Nadia <span class="role">Ops specialist</span> ▾</span></div><div class="cont"><div class="trow"><div class="h1">Sosial entry row</div><span class="btn sm">＋ New icon</span></div><p class="lF-hint">Online icons show in order at the top of Sosial in the app (Jelajah and Mengikuti), up to 8; about 5 fit on screen, swipe for the rest. Icons with an invalid target are hidden in the app but still count. Changes reach the app within about 1 minute.</p><div class="lF-sum"><div class="s"><div class="k">Online</div><div class="v">6 / 8</div></div><div class="s"><div class="k">Offline</div><div class="v">1</div></div></div><table class="tbl lF-tbl"><tr><th style="width:4%"></th><th style="width:7%">Icon</th><th style="width:17%">Name (ID / EN)</th><th>Target</th><th class="amt" style="width:7%">Order</th><th style="width:8%">Online</th><th style="width:12%">Status</th><th style="width:10%">Actions</th></tr><tr><td><span class="a6-drag">⋮⋮</span></td><td><span class="a6-ic" style="background:#EFE6FF">😴</span></td><td><b>#TidurLucu</b><span class="a6-sub">#SleepyPets</span></td><td>Topic · #TidurLucu</td><td class="amt">1</td><td><span class="lF-sw on"></span></td><td><span class="lF-st"><i class="lF-dot ok"></i><span class="badge ok">Online</span></span></td><td><a class="lF-lnk">Edit</a></td></tr><tr><td><span class="a6-drag">⋮⋮</span></td><td><span class="a6-ic" style="background:#F8F2FF;color:#845EC9;font-weight:700">#</span></td><td><b>Semua Topik</b><span class="a6-sub">All Topics</span></td><td>App page · All Topics</td><td class="amt">2</td><td><span class="lF-sw on"></span></td><td><span class="lF-st"><i class="lF-dot ok"></i><span class="badge ok">Online</span></span></td><td><a class="lF-lnk">Edit</a></td></tr><tr><td><span class="a6-drag">⋮⋮</span></td><td><span class="a6-ic" style="background:#FEF3DE">🐾</span></td><td><b>Anabul Lain</b><span class="a6-sub">Other Pets</span></td><td>App page · Pet recommendations</td><td class="amt">3</td><td><span class="lF-sw on"></span></td><td><span class="lF-st"><i class="lF-dot ok"></i><span class="badge ok">Online</span></span></td><td><a class="lF-lnk">Edit</a></td></tr><tr><td><span class="a6-drag">⋮⋮</span></td><td><span class="a6-ic" style="background:#E7F8F0">🛍</span></td><td><b>Promo Akhir!</b><span class="a6-sub">Year-end Deal</span></td><td>Product · Royal Canin Kitten 2kg</td><td class="amt">4</td><td><span class="lF-sw on"></span></td><td><span class="lF-st"><i class="lF-dot ok"></i><span class="badge ok">Online</span></span></td><td><a class="lF-lnk">Edit</a></td></tr><tr><td><span class="a6-drag">⋮⋮</span></td><td><span class="a6-ic" style="background:#E6F1FB">🩺</span></td><td><b>Cek Kesehatan</b><span class="a6-sub">Health Check</span></td><td>App page · Health</td><td class="amt">5</td><td><span class="lF-sw on"></span></td><td><span class="lF-st"><i class="lF-dot ok"></i><span class="badge ok">Online</span></span></td><td><a class="lF-lnk">Edit</a></td></tr><tr><td><span class="a6-drag">⋮⋮</span></td><td><span class="a6-ic" style="background:#FDE2EC">🎁</span></td><td><b>#HadiahNatal</b><span class="a6-sub">#XmasGift</span></td><td>Topic · #HadiahNatal<span class="a6-sub">Topic disabled · hidden in the app, still counts</span></td><td class="amt">6</td><td><span class="lF-sw on"></span></td><td><span class="lF-st"><i class="lF-dot wait"></i><span class="badge dg">Target invalid</span></span></td><td><a class="lF-lnk">Edit</a></td></tr><tr class="lF-muted"><td><span class="a6-drag">⋮⋮</span></td><td><span class="a6-ic" style="background:#E7F8F0">🎄</span></td><td><b>Natal</b><span class="a6-sub">Christmas</span></td><td>External link · https://tailtopia.id/natal</td><td class="amt">—</td><td><span class="lF-sw"></span></td><td><span class="lF-st"><i class="lF-dot done"></i><span class="badge mut">Offline</span></span></td><td><a class="lF-lnk">Edit</a> · <a class="lF-lnk">Delete</a></td></tr></table></div></div></div></div></div></div>
+  <p class="frame-cap zh"><span class="kd mod"><span class="zh">改现有</span><span class="en">Changed</span></span><span class="ref">底稿：1.5.6 后台 A1</span> · 列表不变，只多一行，目标显示「App page · All Topics」。最多 8 个在线，现在线上已满，所以运营要先下线一个。 <span class="ref">PRD AC44</span></p>
+  <p class="frame-cap en"><span class="kd mod"><span class="zh">改现有</span><span class="en">Changed</span></span><span class="ref">Base: 1.5.6 admin A1</span> · The list is unchanged with one more row; its target reads "App page · All Topics". The limit is 8 online and it is full in production today, so ops take one offline first. <span class="ref">PRD AC44</span></p>
+</div>
+<div class="frame-card" id="A3">
+  <div class="tagrow"><div class="frame-tag"><span class="zh">A3 系统通知·已选 + 旧版提示</span><span class="en">A3 Ops push · chosen + old-app hint</span></div></div>
+  <div class="desk-shell"><div class="ae"><div class="mk"><div class="mkwrap" style="display:flex;width:1440px"><div class="nav"><div class="logo">🐾 TailTopia Ops</div><div class="grp">📊 Overview</div><div class="grp">📥 To-do <span class="n">12</span> <span class="ar">▸</span></div><div class="grp">✍️ Content <span class="ar">▸</span></div><div class="grp">👥 Users <span class="ar">▸</span></div><div class="grp">💰 Orders &amp; funds <span class="ar">▸</span></div><div class="grp">🛍 E-commerce <span class="ar">▸</span></div><div class="grp">🩺 Vets &amp; consults <span class="ar">▸</span></div><div class="grp">⚙️ Config &amp; security <span class="ar">▾</span></div><div class="it">Platform Config</div><div class="it">Ops pop-ups</div><div class="it on">System notifications</div><div class="it">Campaigns</div><div class="it">Algorithm parameters</div><div class="it">EXP System</div><div class="it">Gift catalog</div><div class="it">Audit Logs</div><div class="it">Admin Accounts</div><div class="it">Roles</div><div class="sp"></div></div><div class="mainc"><div class="top"><span class="lang">Language: 中文 / <b>EN</b> / ID</span><span class="sp"></span><span class="acct"><span class="av">N</span>Nadia <span class="role">Ops specialist</span> ▾</span></div><div class="cont"><div class="trow"><div class="h1">New system notification</div></div><div class="a6-steps"><b>① Content</b><span>② Audience</span><span>③ Send time</span><span>④ Confirm</span></div><div class="box"><div class="fld"><span>Title (ID)<i> *</i></span><span class="vin" style="display:block;width:100%;font-family:inherit">Cari topik favorit anabulmu 🐾</span><div class="h"><span class="a6-cnt">30 / 120</span></div></div><div class="fld"><span>Body (ID)<i> *</i></span><span class="vin" style="display:block;width:100%;font-family:inherit">Sekarang semua topik ada di satu halaman. Yuk, lihat-lihat!</span><div class="h"><span class="a6-cnt">59 / 255</span></div></div></div><div class="box"><div class="fld"><span>Tap target<i> *</i></span><div class="two"><span class="sel" style="display:block">App page</span><span class="sel" style="display:block">All Topics</span></div><div class="h">Options: product / category / app page / external link / topic / no jump. External links must start with https://.</div></div><p class="a6-hint">Apps older than 1.6.4 open without a jump</p></div></div></div></div></div></div></div>
+  <p class="frame-cap zh"><span class="kd mod"><span class="zh">改现有</span><span class="en">Changed</span></span><span class="ref">底稿：1.5.6 后台 C6</span> · 页面不变。选了 All Topics 后出现现有的旧版提示，版本号换成 1.6.4。活动引擎一样。 <span class="ref">PRD AC43</span></p>
+  <p class="frame-cap en"><span class="kd mod"><span class="zh">改现有</span><span class="en">Changed</span></span><span class="ref">Base: 1.5.6 admin C6</span> · The page is unchanged. Choosing All Topics shows the existing old-app hint with version 1.6.4. The campaign engine works the same way. <span class="ref">PRD AC43</span></p>
+</div>
+<div class="frame-card" id="A4">
+  <div class="tagrow"><div class="frame-tag"><span class="zh">A4 运营弹窗·已选 + 旧版提示</span><span class="en">A4 Ops popup · chosen + old-app hint</span></div></div>
+  <div class="desk-shell"><div class="ad"><div class="mk" style="height:880px"><div class="mkwrap" style="display:flex;width:1440px;height:880px;position:relative;overflow:hidden"><div class="nav"><div class="logo">🐾 TailTopia Ops</div><div class="grp">📊 Overview</div><div class="grp">🤖 AI data query</div><div class="grp">📥 To-do <span class="n">23</span></div><div class="grp">✍️ Content <span class="ar">▸</span></div><div class="grp">👥 Users <span class="ar">▸</span></div><div class="grp">💰 Orders &amp; funds <span class="ar">▸</span></div><div class="grp">🛍 E-commerce <span class="ar">▸</span></div><div class="grp">🐕‍🦺 Pet services <span class="ar">▸</span></div><div class="grp">🩺 Vets &amp; consults <span class="ar">▸</span></div><div class="grp">⚙️ Config &amp; security <span class="ar">▾</span></div><div class="it">Platform Config</div><div class="it on">Ops pop-ups</div><div class="it">System notifications</div><div class="it">Algorithm parameters</div><div class="it">EXP System</div><div class="it">Ranking payouts</div><div class="it">Gift catalog</div><div class="it">Audit Logs</div><div class="it">Admin Accounts</div><div class="it">Roles</div><div class="sp"></div></div><div class="mainc"><div class="top"><span class="ttl">Ops pop-ups</span><span class="sp"></span><span class="lang">Language: 中文 / <b>EN</b> / ID</span><span class="acct"><span class="av">N</span>Nadia <span class="role">Ops specialist</span> ▾</span></div><div class="cont"><div class="ttlrow"><span class="h1">Ops pop-ups</span><span class="acts"><span class="btn sm">＋ New pop-up</span></span></div><p class="hint">Shows when the app starts and opens the home screen, one at a time. Force update, push permission, feature guides and milestone pop-ups come first.</p><div class="fbar"><span class="sel">Status: All</span><span class="inp" style="min-width:220px;color:#A6AAB4">Search by name</span></div><table class="mk-t"><tr><th style="width:48px">Image</th><th>Name</th><th>Status</th><th>Active time (WIB)</th><th class="r">Priority</th><th>Audience</th><th>Frequency</th><th>Actions</th></tr><tr><td><span class="dz-th" style="background:linear-gradient(160deg,#FFE6C7,#E98E6B)"></span></td><td style="color:var(--ink);font-weight:600">All Topics launch</td><td><span class="tag warn">Scheduled</span></td><td class="num" style="color:var(--muted)">2026-12-31 00:00 – 2027-01-07 23:59</td><td class="num r">10</td><td>All users</td><td>Once per user</td><td><span class="lnk" style="margin-right:10px">Edit</span><span class="lnk">Disable</span></td></tr><tr><td><span class="dz-th" style="background:linear-gradient(160deg,#E6DDFB,#A98BE0)"></span></td><td style="color:var(--ink);font-weight:600">Value Pack December</td><td><span class="tag ok">Active</span></td><td class="num" style="color:var(--muted)">2026-12-01 00:00 – 2026-12-31 23:59</td><td class="num r">5</td><td>New users (7 days)</td><td>Up to once a day</td><td><span class="lnk" style="margin-right:10px">Edit</span><span class="lnk">Disable</span></td></tr><tr><td><span class="dz-th" style="background:linear-gradient(160deg,#D3EFDC,#7CC6A0)"></span></td><td style="color:var(--ink);font-weight:600">Health page guide</td><td><span class="tag kc-hid">Ended</span></td><td class="num" style="color:var(--muted)">2026-11-10 00:00 – 2026-11-30 23:59</td><td class="num r">3</td><td>All users</td><td>Once per user</td><td><span class="lnk" style="margin-right:10px">Edit</span><span class="lnk">Disable</span></td></tr></table></div></div><div class="mask"></div><div class="drawer kc-drw dz-w560"><div class="dh">Edit ops pop-up<span class="x">✕</span></div><div class="kc-db dz-op"><div class="dz-sec">① Content</div><div class="frow"><div class="lb"><i class="rq">*</i>Name (admin only)</div><div class="ct"><span class="inp" style="min-width:0;width:100%">All Topics launch</span></div></div><div class="frow"><div class="lb"><i class="rq">*</i>Image</div><div class="ct"><div style="display:flex;gap:10px;align-items:flex-start"><span class="dz-up" style="background:linear-gradient(160deg,#FFE6C7,#E98E6B)"><b>EN</b></span><span class="dz-up" style="background:linear-gradient(160deg,#FFE6C7,#E98E6B)"><b>ID</b></span><div class="fhint" style="margin:0;flex:1">Recommended 4:5 (1080 × 1350), up to 1 MB each. The close button covers the top right corner, so leave about 160 × 160 px empty. One image is used for both languages.</div></div></div></div><div class="frow"><div class="lb">Title (optional)</div><div class="ct dz-two"><span class="inp">Find any topic</span><span class="inp">Cari topik apa saja</span></div></div><div class="frow"><div class="lb"><i class="rq">*</i>Button text</div><div class="ct dz-two"><span class="inp">See all topics</span><span class="inp">Lihat semua topik</span></div></div><div class="dz-sec">② Tap target</div><div class="frow"><div class="lb"><i class="rq">*</i>Tap target</div><div class="ct"><div style="position:relative" class="dz-two"><span class="sel">App page</span><span class="sel">All Topics</span></div><div class="dz-oldf">Not visible on versions below 1.6.4</div><div class="fhint">Options: product / category / app page / external link / topic / no jump. With "No jump", the button closes the pop-up.</div></div></div><div class="dz-sec">③ Delivery</div><div class="frow"><div class="lb"><i class="rq">*</i>Active time (WIB)</div><div class="ct dz-two"><span class="inp">2026-12-31 00:00</span><span class="inp">2027-01-07 23:59</span></div></div></div><div class="kc-dfoot dz-dfoot"><span class="btn gh" style="margin-right:auto">Preview</span><span class="btn gh">Cancel</span><span class="btn">Save</span></div></div></div></div></div></div>
+  <p class="frame-cap zh"><span class="kd mod"><span class="zh">改现有</span><span class="en">Changed</span></span><span class="ref">底稿：1.6.2 后台 D2（中文稿译成英文）</span> · 抽屉原有的都在。旧版收不到弹窗，所以提示是「Not visible on versions below 1.6.4」，和 1.6.2 的写法一样。 <span class="ref">PRD AC43</span></p>
+  <p class="frame-cap en"><span class="kd mod"><span class="zh">改现有</span><span class="en">Changed</span></span><span class="ref">Base: 1.6.2 admin D2 (translated from the Chinese deck)</span> · The drawer keeps everything. Old apps don't receive popups, so the hint is "Not visible on versions below 1.6.4", worded as in V1.6.2. <span class="ref">PRD AC43</span></p>
+</div>
+  </div>
+</section>
+<section class="lane" id="lane-B">
+  <div class="lane-title"><h2><span class="zh">B · 话题管理的说明</span><span class="en">B · Topic management description</span></h2><span class="lane-fr">AB-145</span><span class="lane-n"><span class="zh">1 屏</span><span class="en">1 frames</span></span></div>
+  <p class="desc zh">只改标题下面那段说明，「Home topic row」这个名字不变。</p>
+  <p class="desc en">Only the text under the title changes. The label "Home topic row" stays.</p>
+  <div class="flow zh"><em>单独一屏：</em><s>B1</s></div>
+  <div class="flow en"><em>One screen:</em> <s>B1</s></div>
+  <div class="frames adm">
+<div class="frame-card" id="B1">
+  <div class="tagrow"><div class="frame-tag"><span class="zh">B1 话题列表·新说明</span><span class="en">B1 Topic list · new description</span></div></div>
+  <div class="desk-shell"><div class="at"><div class="mk lFGI"><div class="mkwrap" style="display:flex;width:1440px"><div class="nav"><div class="logo">🐾 TailTopia Ops</div><div class="grp">📊 Overview</div><div class="grp">📥 To-do <span class="n">12</span> <span class="ar">▸</span></div><div class="grp">✍️ Content <span class="ar">▾</span></div><div class="it">Content</div><div class="it">Comments</div><div class="it">Pinned slots</div><div class="it">Sosial entry row</div><div class="it">Sosial banner</div><div class="it">Content tags</div><div class="it on">Topics</div><div class="it">Bulk content</div><div class="it">Seed Content</div><div class="it">Places</div><div class="grp">👥 Users <span class="ar">▸</span></div><div class="grp">💰 Orders &amp; funds <span class="ar">▸</span></div><div class="grp">🛍 E-commerce <span class="ar">▸</span></div><div class="grp">🩺 Vets &amp; consults <span class="ar">▸</span></div><div class="grp">⚙️ Config &amp; security <span class="ar">▸</span></div><div class="sp"></div></div><div class="mainc"><div class="top"><span class="lang">Language: 中文 / <b>EN</b> / ID</span><span class="sp"></span><span class="acct"><span class="av">N</span>Nadia <span class="role">Ops specialist</span> ▾</span></div><div class="cont"><div class="trow"><div class="h1">Topics</div><span class="btn sm">+ New topic</span></div><p class="lF-hint tp-hint">Manage topics that users create with # in their posts, plus official topics. The home topic row holds up to 5: topics added here come first in Popular topics on the search page and on All Topics. The order number affects search only, where the remaining spots fill automatically by 7-day popularity; All Topics shuffles them each time it opens. Hidden and disabled topics can't be added.</p><div class="lF-fb"><label>Type<span class="sel">All types</span></label><label>Status<span class="sel">All statuses</span></label><label>Search<span class="vin ph" style="width:220px;font-family:inherit">Topic name</span></label></div><div class="lF-sum"><div class="s"><div class="k">Total topics</div><div class="v">312</div></div><div class="s"><div class="k">Official topics</div><div class="v">6</div></div><div class="s"><div class="k">Home topic row</div><div class="v">4 / 5</div></div><div class="s"><div class="k">Hidden</div><div class="v">3</div></div><div class="s"><div class="k">Disabled</div><div class="v">2</div></div></div><table class="tbl lF-tbl"><tr><th>Topic</th><th>Type</th><th>Status</th><th class="amt">Posts</th><th class="amt">7-day popularity<i class="lF-sort">▼</i></th><th>Home topic row (order)</th><th>Created (WIB)</th><th>Actions</th></tr><tr><td class="lF-nm">#KucingLucu</td><td><span class="lF-type off">Official</span></td><td><span class="lF-st"><i class="lF-dot ok"></i><span class="badge ok">Normal</span></span></td><td class="amt">128</td><td class="amt">342.6</td><td><span class="lF-rc"><span class="lF-sw on"></span><span class="lF-ord">2</span></span></td><td class="mut">2026-11-10 10:00</td><td><a class="lF-lnk">Edit</a></td></tr><tr><td class="lF-nm">#AnabulSehat</td><td><span class="lF-type off">Official</span></td><td><span class="lF-st"><i class="lF-dot ok"></i><span class="badge ok">Normal</span></span></td><td class="amt">64</td><td class="amt">198.4</td><td><span class="lF-rc"><span class="lF-sw on"></span><span class="lF-ord">3</span></span></td><td class="mut">2026-11-10 10:05</td><td><a class="lF-lnk">Edit</a></td></tr><tr><td class="lF-nm">#KucingOren</td><td><span class="lF-type usr">User</span></td><td><span class="lF-st"><i class="lF-dot ok"></i><span class="badge ok">Normal</span></span></td><td class="amt">87</td><td class="amt">176.0</td><td><span class="lF-rc"><span class="lF-sw on"></span><span class="lF-ord">4</span></span></td><td class="mut">2026-11-12 19:42</td><td><a class="lF-lnk">Edit</a></td></tr><tr><td class="lF-nm">#DiaryAnabul</td><td><span class="lF-type usr">User</span></td><td><span class="lF-st"><i class="lF-dot ok"></i><span class="badge ok">Normal</span></span></td><td class="amt">52</td><td class="amt">121.3</td><td><span class="lF-rc"><span class="lF-sw"></span><span class="lF-ord lF-ordph">—</span></span></td><td class="mut">2026-11-13 08:17</td><td><a class="lF-lnk">Edit</a></td></tr><tr><td class="lF-nm">#TipsGrooming</td><td><span class="lF-type off">Official</span></td><td><span class="lF-st"><i class="lF-dot ok"></i><span class="badge ok">Normal</span></span></td><td class="amt">31</td><td class="amt">88.9</td><td><span class="lF-rc"><span class="lF-sw on"></span><span class="lF-ord">1</span></span></td><td class="mut">2026-11-10 10:09</td><td><a class="lF-lnk">Edit</a></td></tr><tr><td class="lF-nm">#mypet</td><td><span class="lF-type usr">User</span></td><td><span class="lF-st"><i class="lF-dot ok"></i><span class="badge ok">Normal</span></span></td><td class="amt">40</td><td class="amt">64.2</td><td><span class="lF-rc"><span class="lF-sw"></span><span class="lF-ord lF-ordph">—</span></span></td><td class="mut">2026-11-12 21:03</td><td><a class="lF-lnk">Edit</a></td></tr><tr><td class="lF-nm">#Giveaway</td><td><span class="lF-type usr">User</span></td><td><span class="lF-st"><i class="lF-dot wait"></i><span class="badge warn">Hidden</span></span></td><td class="amt">23</td><td class="amt">40.5</td><td><span class="lF-rc"><span class="lF-sw dis"></span><span class="lF-ord lF-ordph">—</span></span></td><td class="mut">2026-11-14 12:30</td><td><a class="lF-lnk">Edit</a></td></tr><tr class="lF-muted"><td class="lF-nm">#JualKucing</td><td><span class="lF-type usr">User</span></td><td><span class="lF-st"><i class="lF-dot hot"></i><span class="badge dg">Disabled</span></span></td><td class="amt">9</td><td class="amt">—</td><td><span class="lF-rc"><span class="lF-sw dis"></span><span class="lF-ord lF-ordph">—</span></span></td><td class="mut">2026-11-13 22:51</td><td><a class="lF-lnk">Edit</a></td></tr></table><div class="lF-pager"><span>Page 1</span><a>Next →</a></div></div></div></div></div></div></div>
+  <p class="frame-cap zh"><span class="kd mod"><span class="zh">改现有</span><span class="en">Changed</span></span><span class="ref">底稿：1.4.2 后台 F1，菜单照 1.5.6，英文取自 1.4.2 文案表</span> · 只改标题下面这段说明，在这个宽度下还是两行，表格不动。筛选、数字、开关、序号都不变，「Home topic row」这个名字也不变。 <span class="ref">PRD AC45</span></p>
+  <p class="frame-cap en"><span class="kd mod"><span class="zh">改现有</span><span class="en">Changed</span></span><span class="ref">Base: 1.4.2 admin F1, menu from 1.5.6, English from the 1.4.2 copy table</span> · Only the text under the title changes. It still takes two lines at this width, so the table stays put. Filters, counts, switches and order numbers stay, and so does the name "Home topic row". <span class="ref">PRD AC45</span></p>
+</div>
+  </div>
+</section>
+</div>
+<script>
+(function(){var root=document.documentElement,btns=document.querySelectorAll('.lang-switch button');
+function set(l){root.setAttribute('data-lang',l);root.lang=l==='en'?'en':'zh-CN';btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false');});try{localStorage.setItem('deckLang',l);}catch(e){}}
+btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l);});});
+try{var s=localStorage.getItem('deckLang');if(s)set(s);}catch(e){}})();
+</script>
+</body>
+</html>
