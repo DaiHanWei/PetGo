@@ -20,7 +20,7 @@ updated: 2026-12-29
 - **Written by:** Albar (first draft, 2026-12-24); goal and page design revised with Hex on 2026-12-29.
 - **UI design:** the two HTML decks next to this file, one for the App and one for admin.
 - **Code baseline:** `petgo-platform` `origin/dev_1.6.2` `ab7c1a44f` (2026-12-29). Production and tracking data: 2026-12-29.
-- **Numbering:** FR-487 to FR-492, FR-514, FR-518, AB-144, AB-145, AC1 to AC59.
+- **Numbering:** FR-487 to FR-492, FR-514, FR-518, AB-144, AB-145, AC1 to AC62.
 - **Marker:** `[DEV]` = for developers to decide or confirm.
 
 ## 1. Why
@@ -52,13 +52,13 @@ Three things stand in the way:
 
 **UJ-1. Nadya joins a topic.**
 1. Nadya taps the All Topics icon in the Sosial entry row. On her first visit a small hint under the "＋" tells her what topics are and that she can start one.
-2. The #Kitten card shows three kittens and a short description. She taps it and looks at the posts.
+2. The #Kitten card shows four kittens and a short description. She taps it and looks at the posts.
 3. She taps **Ikutan posting** (Join with a post) at the bottom. The post editor opens with "#Kitten " already typed. She adds a photo and posts.
 4. She is back on the #Kitten page, and her post is at the top (below the pinned post, if there is one).
 
 **UJ-2. Raka, a guest, joins from a card.**
-1. Raka scrolls the cards and taps **Ikutan** on #kelinci.
-2. He is asked to log in. He has an account, so the post editor then opens with "#kelinci ". If he were new, he would go through onboarding first and then land on the #kelinci page, with Ikutan posting at the bottom.
+1. Raka scrolls the cards and taps **Ikutan** on #KucingOren.
+2. He is asked to log in. He has an account, so the post editor then opens with "#KucingOren ". If he were new, he would go through onboarding first and then land on the #KucingOren page, with Ikutan posting at the bottom.
 
 **UJ-3. Dewi starts her own topic.**
 1. Dewi searches "iguana" and finds nothing. Below the message she sees **Buat Topik** (Create topic).
@@ -117,12 +117,13 @@ Three things stand in the way:
 | Official badge | "Resmi" (Official), only on official topics. Never cut. |
 | Post count | "{n} postingan" ({n} posts), on every card. Never cut. From 1,000 it is shortened as elsewhere in the App (`formatCompactCount`: 1,234 → "1,2K"). |
 | Description | Official topics that have one: up to 2 lines, then "…". Otherwise the space closes up. |
-| Photos | Up to 4, from 4 different posts, using each post's first photo. The photo is cropped to fill its place, around the area the author chose for the post card (`imageCropOffsets`), or the center if none was chosen. With 4: three large ones, and the fourth in the upper half of a narrow column on the right. With 3, they fill the space left of Join. With 1 or 2, they fill the whole row and Join covers the bottom right corner. With none, the row isn't there. |
+| Photos | Up to 4, from 4 different posts, using each post's first photo. With 4: three large ones, and the fourth in the upper half of a narrow column on the right. With 3, they fill the space left of Join. With 1 or 2, they fill the whole row and Join covers the bottom right corner. With none, the row isn't there. |
+| How a photo fits | With 3 or 4 photos, a photo is cropped to fill its place, around the area the author chose for the post card (`imageCropOffsets`), or the center if none was chosen. With 1 or 2 photos, the places are much wider than a portrait photo, so the **whole photo** shows, centered, and a blurred copy of the same photo fills the rest of the place. No part of the pet is cut off by the crop. |
 | Join button | "＋ Ikutan" (FR-514), as a dashed empty place at the end of the photo row: the next photo is yours. With 4 photos it is the lower half of the right column, as high as the fourth photo above it. With 3 it takes the whole column. With 1 or 2 it has the same size and place as with 4, but lies on top of the photo. With no photos it sits to the right of the name. |
 
 **What a tile shows**
-- **Cover:** the first photo of one post in the topic, cropped like the card photos. If no post has a photo, the text of its most popular post on a purple background, cut with "…" when it doesn't fit.
-- **Name and count,** in a white corner at the bottom left of the cover, as wide as its text. If less than 24 dp of the cover would be left beside it, it takes the full width. It holds "#name", below it the badge if official and "{n} postingan". A long name first gets smaller, then is cut with "…"; the badge and count are not cut.
+- **Cover:** the first photo of one post in the topic, cropped to fill like the photos on a card with 3 or 4. If no post has a photo, the text of its most popular post on a purple background, as written, hashtags included, cut with "…" when it doesn't fit.
+- **Name and count,** in a white corner at the bottom left of the cover, as wide as its text. If less than 24 dp of the cover would be left beside it, it takes the full width. It holds "#name", below it the badge if official and "{n} postingan". A long name is handled in this order: size 15; the corner takes the full width; the name shrinks to size 13; it is cut with "…". The badge and count are not cut.
 - There is no Join on a tile. The topic page has it.
 
 **Post count** is the number the hourly job already stores, so it can be up to 1 hour old and includes posts by virtual accounts. A new topic that the job hasn't counted yet shows 1. The topic page itself still shows no count.
@@ -136,7 +137,7 @@ Three things stand in the way:
 
 With the data of 2026-12-29, 18 cards have 64 photo places, and 14 of the cards have all 4 photos. Places that repeat a photo drop from 29 to 10: #ular and #burung (the same single post), #gemoy and #sulcata, #kucingfypppp and #gemac, and two photos in #Kitten and #sijagoan. Of the 41 tiles, 14 share their cover with another tile and 15 with a card, because most of these topics have a single post that carries several topics. All 41 have a photo today.
 
-**Posts the viewer can't see:** posts the viewer reported, posts by people the viewer hid or blocked, and posts removed since the last job are left out. The topic's next most popular photo post takes the place; if there is none, the card shows one photo fewer. The same goes for a tile's cover. If the viewer can't see any post in a topic, that viewer doesn't get the topic.
+**Posts the viewer can't see:** posts the viewer reported, posts by people the viewer hid or blocked, and posts removed since the last job are left out. The topic's next most popular photo post takes the place; if there is none, the card shows one photo fewer. The same goes for a tile's cover; if the viewer can't see any photo post in the topic, the cover is the text of the most popular post they can see, on purple. If the viewer can't see any post in a topic, that viewer doesn't get the topic.
 
 **Tapping**
 - Anywhere on a card except Join, on a tile, or on a topic in the no-match list (FR-489): opens the topic page (FR-518).
@@ -149,7 +150,7 @@ With the data of 2026-12-29, 18 cards have 64 photo places, and 14 of the cards 
 | First load | Grey placeholder cards |
 | Load failed | "Gagal memuat, silakan coba lagi" + "Coba lagi" (both already in the app) |
 | Pull to refresh failed | The page stays as it was, with the same message as a toast |
-| A photo failed | A grey box in its place. The card still works |
+| A photo failed | A grey box in its place. The card or tile still works, and its name and post count still show |
 | No listed topics | "Belum ada topik" (No topics yet) and the create block |
 
 **Guests** can open the page, search and open topics. Only Join and Create ask them to log in.
@@ -162,6 +163,9 @@ With the data of 2026-12-29, 18 cards have 64 photo places, and 14 of the cards 
 - **AC5** A 30-character official topic on a 360 dp screen → the name is cut with "…"; badge and count are whole.
 - **AC6** Topic A has photo posts 1, 2, 3, 4; topic B has 1 to 8 → A shows 1, 2, 3, 4 and B shows 5, 6, 7, 8. Both have Join below the fourth photo. A card with 3 photos has Join in the whole right column; with 1 or 2, Join covers the bottom right corner of the photo.
 - **AC58** A tile topic has a photo post and a more popular text post → the cover is the photo. It has only text posts → the purple cover with the text of the most popular one.
+- **AC60** A tile topic has one photo post and one text post, and Rina blocked the author of the photo post → she sees the purple cover with the text post. Others see the photo.
+- **AC61** A 30-character official topic as a tile on a 360 dp screen → the corner takes the full width, the name is at size 13 and ends with "…" if it still doesn't fit; badge and count are whole.
+- **AC62** A featured topic has 17 posts, 2 of them with a photo → the card shows 2 photos. Each one is portrait → the whole photo shows, with its blurred copy on both sides. A card with 3 photos has no blurred sides.
 - **AC59** 5 tiles → three rows, the last with one tile on the left. No tiles → no "Topik lainnya" title.
 - **AC7** Two featured topics share one single post → both show it.
 - **AC8** All posts in a card topic are text only → the card has no photo row and still has name, count and Join.
@@ -307,7 +311,7 @@ Every post appears once.
 | "Topic not found" page | "Lihat semua topik" | Second button, below "Kembali ke Sosial" |
 
 - "Lihat semua" next to a title appears only when that list appears.
-- The topic page's text link isn't shown while loading, after a failed load, or when back leads to All Topics. That is the case when the page was opened from All Topics, also after publishing from a card, Buat Topik or "＋" there. After publishing from a topic page, the link shows only if it was there before.
+- The topic page's text link isn't shown while loading, after a failed load, or when back leads to All Topics. That is the case when the page was opened from All Topics, also after publishing from a card, Buat Topik or "＋" there. The only question is whether back leads to All Topics; how the user got to the post editor doesn't matter.
 - On a topic page with no posts, or "Topic not found", opened from All Topics, the link isn't shown either.
 - All links work for guests.
 
@@ -315,7 +319,7 @@ Every post appears once.
 - **AC32** Search page before typing, with popular topics → "Lihat semua" opens All Topics. With no popular topics → no title and no link.
 - **AC33** Search page with no results → "Lihat semua" next to "Topik populer" opens All Topics.
 - **AC34** Open a topic from a hashtag → "Lihat semua topik" opens All Topics. Open it from All Topics → no link.
-- **AC57** Publish from a card on All Topics → the topic page has no "Lihat semua topik". Open #Kitten from a hashtag and publish with Ikutan posting → the link is still there.
+- **AC57** Publish from a card on All Topics → the topic page has no "Lihat semua topik". Open #Kitten from a hashtag and publish with Ikutan posting → the link is still there. Open a topic page with no posts from a hashtag and publish with Buat Postingan → the topic page now shows the link.
 - **AC35** Topic page with no posts → "Lihat semua" next to "Topik populer lainnya", and no text link under the top bar.
 - **AC36** Open a disabled topic from an old link → both buttons show; "Lihat semua topik" opens All Topics.
 
@@ -393,7 +397,7 @@ Self-built tracking. New events and values go into the server's event list (`eve
 ## 6. Non-goals
 
 - Grouping by species or category: topics have no category field.
-- Following a topic, topic cover images, sharing a topic.
+- Following a topic, cover images uploaded by the team or by users, sharing a topic.
 - Creating a topic without a post.
 - Descriptions for user topics.
 - Changing the heat formula or the limit of 5 featured topics.
@@ -461,7 +465,7 @@ Real users only; internal and virtual accounts left out.
 ## Appendix A. Notes for developers
 
 - **New endpoint for the list** (path and shape are yours to decide). Guests can call it. It never returns `topics.id`; the standard name is the public ID.
-- **Suggested: one response with every listed topic, already in order.** There are 59 today, each with a few short texts and up to 4 photo addresses. Then one visit keeps one order, nothing repeats or goes missing, and search runs in the App. Photos load as they come into view.
+- **Suggested: one response with every listed topic, already in order.** There are 59 today, each with a few short texts and up to 4 photos. Each photo needs its address, its width and height, and its `imageCropOffsets` value: without the size, `feedImageAlignment` always centers. Then one visit keeps one order, nothing repeats or goes missing, and search runs in the App. Photos load as they come into view.
 - **Branch:** suggested `feat/1.6.4-all-topics` (App, backend and admin in one repository). Shared files to watch when merging with other 1.6.4 work: the search page, `OpsAppPage`, `ClientAppVersion`, `TopicHeatJob`.
 - **Address:** `/topics/all` would block a topic named "all". A name with a hyphen is safe, because topic names can't contain one.
 - **Weighted order (FR-488):** give each topic a random number u between 0 and 1 and sort by u^(1/heat), highest first. It gives exactly the chances described.
@@ -473,6 +477,7 @@ Real users only; internal and virtual accounts left out.
 - **Join and Create (FR-514):** reuse the way `topic_empty_view.dart` opens `PublishComposePage` with `initialText`, including its login step. That step loses the action for new users, so also set `PostAuthPendingLocation` to the topic's page or All Topics, which opens after onboarding. Clear it when the login closes and the user is still a guest, as `id_card_link_visitor_page.dart` does. New work for "Buat Topik": today the `#` suggestions open only while typing, and filled-in text sets no cursor. After opening, focus the text field, put the cursor after "#" and open the suggestions once.
 - **Jump target:** add the value at the end of `OpsAppPage`; version check in `OpsTargetPolicy` and `ClientAppVersion`; dropdown in `AdminOpsTargetOptions`; label key `admin.opsPopups.appPage.<VALUE>`. App: `ops_target.dart`, `ops_target_action.dart`. No database migration for the target itself.
 - **White corner on tiles, and under Join on cards with 1 or 2 photos (FR-487):** the page background is plain white, so a white box on top of the photo is enough; the photo itself doesn't need to be cut. The two inward curves beside the box can be drawn with one small `CustomPainter`, mirrored for Join. For the full-width case, measure the name first (`TextPainter`).
+- **Whole photo on cards with 1 or 2 photos (FR-487):** the same image twice in one place: below, `BoxFit.cover` with a blur; on top, `BoxFit.contain`. Decode the blurred one small, so that scrolling stays smooth.
 - **App files:** `topic_page.dart` (tabs removed), `topic_empty_view.dart`, `search_hot_topics.dart`; `TopicEntrySource` in `topic.dart`.
 - **Admin text:** `admin.topics.subtitle`, `admin.topics.descHint`, `admin.topics.nameHint`, `admin.topics.displayNameHint`, `admin.opsPopups.form.targetHint`.
 
@@ -482,4 +487,4 @@ Real users only; internal and virtual accounts left out.
 |---|---|---|
 | 2026-12-24 | Albar | First draft. |
 | 2026-12-29 | Hex | New goal: understand, look, join, create. Page changed to cards and tags; Join and Create added (FR-514); post count always shown; photos picked ahead to avoid repeats; success measured by people who post with a topic; behavior of old App versions corrected. Approved as final. |
-| 2026-12-29 | Hex | Changes from the UI review. Join on the card is a dashed empty place, and cards show up to 4 photos; the tags are now tiles with a cover, in two columns; the explanation line is replaced by a "＋" and a first-visit hint; topic page without tabs, with a new mixed order by recent popularity (FR-518), also used for the card photos; its button is now "Ikutan posting"; after publishing the user returns to the topic page; the searched text is filled in; a line says why the publish button is off. |
+| 2026-12-29 | Hex | Changes from the UI review. Join on the card is a dashed empty place, and cards show up to 4 photos; the tags are now tiles with a cover, in two columns; the explanation line is replaced by a "＋" and a first-visit hint; topic page without tabs, with a new mixed order by recent popularity (FR-518), also used for the card photos; cards with 1 or 2 photos show the whole photo with a blurred copy around it; its button is now "Ikutan posting"; after publishing the user returns to the topic page; the searched text is filled in; a line says why the publish button is off. |
