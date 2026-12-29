@@ -122,7 +122,7 @@ Three things stand in the way:
 
 **What a tile shows**
 - **Cover:** the first photo of one post in the topic, cropped like the card photos. If no post has a photo, the text of its most popular post on a purple background, cut with "…" when it doesn't fit.
-- **Name and count,** in a white corner at the bottom left of the cover: "#name", below it the badge if official and "{n} postingan". A long name first gets smaller, then is cut with "…"; the badge and count are not cut.
+- **Name and count,** in a white corner at the bottom left of the cover, as wide as its text. If less than 24 dp of the cover would be left beside it, it takes the full width. It holds "#name", below it the badge if official and "{n} postingan". A long name first gets smaller, then is cut with "…"; the badge and count are not cut.
 - There is no Join on a tile. The topic page has it.
 
 **Post count** is the number the hourly job already stores, so it can be up to 1 hour old and includes posts by virtual accounts. A new topic that the job hasn't counted yet shows 1. The topic page itself still shows no count.
@@ -472,6 +472,7 @@ Real users only; internal and virtual accounts left out.
 - **After publishing (FR-514):** `PublishComposePage` pushes `/publish/done` today. It needs a way to go to the topic page instead, as it already does for `fromOnboarding`. The server returns the post's topics (`lastPublishedTopics`); take the first one by its place in the text. `isPrivate` and the celebration queue come first.
 - **Join and Create (FR-514):** reuse the way `topic_empty_view.dart` opens `PublishComposePage` with `initialText`, including its login step. That step loses the action for new users, so also set `PostAuthPendingLocation` to the topic's page or All Topics, which opens after onboarding. Clear it when the login closes and the user is still a guest, as `id_card_link_visitor_page.dart` does. New work for "Buat Topik": today the `#` suggestions open only while typing, and filled-in text sets no cursor. After opening, focus the text field, put the cursor after "#" and open the suggestions once.
 - **Jump target:** add the value at the end of `OpsAppPage`; version check in `OpsTargetPolicy` and `ClientAppVersion`; dropdown in `AdminOpsTargetOptions`; label key `admin.opsPopups.appPage.<VALUE>`. App: `ops_target.dart`, `ops_target_action.dart`. No database migration for the target itself.
+- **White corner on tiles, and under Join on cards with 1 or 2 photos (FR-487):** the page background is plain white, so a white box on top of the photo is enough; the photo itself doesn't need to be cut. The two inward curves beside the box can be drawn with one small `CustomPainter`, mirrored for Join. For the full-width case, measure the name first (`TextPainter`).
 - **App files:** `topic_page.dart` (tabs removed), `topic_empty_view.dart`, `search_hot_topics.dart`; `TopicEntrySource` in `topic.dart`.
 - **Admin text:** `admin.topics.subtitle`, `admin.topics.descHint`, `admin.topics.nameHint`, `admin.topics.displayNameHint`, `admin.opsPopups.form.targetHint`.
 
