@@ -112,7 +112,7 @@ Three things stand in the way:
 |---|---|
 | Name | "#name" in the topic's display spelling. One line, then "…". |
 | Official badge | "Resmi" (Official), only on official topics. Never cut. |
-| Post count | "{n} postingan" ({n} posts), on every card. Never cut. |
+| Post count | "{n} postingan" ({n} posts), on every card. Never cut. From 1,000 it is shortened as elsewhere in the App (`formatCompactCount`: 1,234 → "1,2K"). |
 | Description | Official topics that have one: up to 2 lines, then "…". Otherwise the space closes up. |
 | Photos | Up to 3, from 3 different posts, using each post's first photo. With 1 or 2, they fill the same row. With none, the row isn't there. |
 | Join button | "Ikutan" (FR-514). |
@@ -309,6 +309,7 @@ Self-built tracking. New events and values go into the server's event list (`eve
 
 - Don't copy the split in `oldAppHintV162Code`: it puts the entry row and banner with push, but old Apps hide them.
 - **Deal zone target:** in the entry row and Sosial banner pickers, its hint changes from "旧版 App（1.6.2 以下）点开不跳转" to the existing "1.6.2 以下版本看不到", because old Apps hide those icons and banners too. Push and popup stay as they are.
+- **Ops popup form:** the text under the jump target lists every App page. Add the new page at the end of that list (§8).
 - Permissions don't change.
 
 **Acceptance**
@@ -320,7 +321,7 @@ Self-built tracking. New events and values go into the server's event list (`eve
 
 - **Page description:** it still describes the topic row on the Sosial home, which is no longer in the App. New text in §8: these topics come first in "Topik populer" on search and on All Topics, and the order number affects search only.
 - **Description field hint:** it says the description shows only on the official topic page. It now also shows on the All Topics card. New text in §8.
-- **Hints for the topic name and its spelling** (`admin.topics.nameHint`, `admin.topics.displayNameHint`): add All Topics to the places listed there.
+- **Hints for the topic name and its spelling** (`admin.topics.nameHint`, `admin.topics.displayNameHint`): add All Topics to the places listed there. New text in §8.
 - Nothing else changes: the label "首页话题行 / Home topic row / Baris topik Sosial", the limit of 5, the order numbers, and the automatic removal of hidden or disabled topics.
 
 **Acceptance**
@@ -378,6 +379,9 @@ Real users only; internal and virtual accounts left out.
 | Hint: push | 旧版 App（1.6.4 以下）点开不跳转 | Apps older than 1.6.4 open without a jump | Aplikasi versi di bawah 1.6.4 tidak membuka tujuan |
 | Topic management description | 管理用户在帖子里用 # 创建的话题和官方话题。首页话题行最多 5 个：放入的话题优先显示在搜索页「热门话题」和「全部话题」页。序号只影响搜索页，搜索页剩余位置按近 7 天热度自动填充；「全部话题」页每次打开随机排列。隐藏、禁用的话题不能放入。 | Manage topics that users create with # in their posts, plus official topics. The home topic row holds up to 5: topics added here come first in Popular topics on the search page and on All Topics. The order number affects search only, where the remaining spots fill automatically by 7-day popularity; All Topics shuffles them each time it opens. Hidden and disabled topics can't be added. | Kelola topik yang dibuat pengguna dengan # di postingan dan topik resmi. Baris topik Sosial maksimal 5: topik di sini tampil lebih dulu di Topik populer pada halaman pencarian dan di halaman Semua Topik. Nomor urut hanya berlaku di pencarian, dan sisa slotnya terisi otomatis menurut popularitas 7 hari; di Semua Topik urutannya diacak setiap kali dibuka. Topik yang disembunyikan atau dinonaktifkan tidak bisa ditambahkan. |
 | Description field hint | 说明显示在官方话题页和「全部话题」页的卡片上（卡片最多 2 行），选填；之后可随时修改。 | Shown on the official topic page and on its All Topics card (up to 2 lines there). Optional, and you can change it any time. | Tampil di halaman topik resmi dan di kartunya di Semua Topik (maksimal 2 baris di kartu). Opsional, dan bisa diubah kapan saja. |
+| New topic, name hint, last sentence | 话题页标题、首页话题行、「全部话题」页按这里的写法显示。 | The topic page title, the home topic row and All Topics use the spelling entered here. | Judul halaman topik, baris topik beranda, dan halaman Semua Topik memakai penulisan di sini. |
+| Edit topic, spelling hint, list of places | 改的是话题页标题、首页话题行、「全部话题」页和 # 联想里的写法 | this changes the spelling in the topic page title, the home topic row, All Topics and # suggestions | yang berubah adalah penulisan di judul halaman topik, baris topik beranda, halaman Semua Topik, dan saran # |
+| Ops popup, jump target hint (`admin.opsPopups.form.targetHint`), end of the page list | …、优惠专区、全部话题） | …, Deal zone, All Topics) | …, Promo Hemat, Semua Topik) |
 
 **Release note to ops**
 - All Topics can now be a jump target for push, popup, the entry row and the Sosial banner.
@@ -399,7 +403,7 @@ Real users only; internal and virtual accounts left out.
 - **Join and Create (FR-514):** reuse the way `topic_empty_view.dart` opens `PublishComposePage` with `initialText`, including its login step. That step loses the action for new users, so also set `PostAuthPendingLocation` to the topic's page or All Topics, which opens after onboarding. New work for "Buat Topik": today the `#` suggestions open only while typing, and filled-in text sets no cursor. After opening, focus the text field, put the cursor after "#" and open the suggestions once.
 - **Jump target:** add the value at the end of `OpsAppPage`; version check in `OpsTargetPolicy` and `ClientAppVersion`; dropdown in `AdminOpsTargetOptions`; label key `admin.opsPopups.appPage.<VALUE>`. App: `ops_target.dart`, `ops_target_action.dart`. No database migration for the target itself.
 - **App files:** `topic_page.dart` (opening on Populer needs a new parameter), `topic_empty_view.dart`, `search_hot_topics.dart`; `TopicEntrySource` in `topic.dart`.
-- **Admin text:** `admin.topics.subtitle`, `admin.topics.descHint`, `admin.topics.nameHint`, `admin.topics.displayNameHint`.
+- **Admin text:** `admin.topics.subtitle`, `admin.topics.descHint`, `admin.topics.nameHint`, `admin.topics.displayNameHint`, `admin.opsPopups.form.targetHint`.
 
 ## Change log
 
