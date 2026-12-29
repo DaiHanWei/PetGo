@@ -61,7 +61,7 @@ Three things stand in the way:
 
 **UJ-3. Dewi starts her own topic.**
 1. Dewi searches "iguana" and finds nothing. Below the message she sees **Buat Topik** (Create topic).
-2. The post editor opens with "#". She types "iguana", and the editor shows "Topik baru" (New topic), as it does today.
+2. She taps it. The post editor opens with "#iguana" already typed and shows "Topik baru" (New topic), as it does today for a new name.
 
 **UJ-4. Budi follows an old link.** The topic has been disabled. On "Topik tidak ditemukan" (Topic not found) he taps **Lihat semua topik** and picks another one.
 
@@ -114,8 +114,8 @@ Three things stand in the way:
 | Official badge | "Resmi" (Official), only on official topics. Never cut. |
 | Post count | "{n} postingan" ({n} posts), on every card. Never cut. From 1,000 it is shortened as elsewhere in the App (`formatCompactCount`: 1,234 → "1,2K"). |
 | Description | Official topics that have one: up to 2 lines, then "…". Otherwise the space closes up. |
-| Photos | Up to 3, from 3 different posts, using each post's first photo. With 1 or 2, they fill the same row. With none, the row isn't there. |
-| Join button | "Ikutan" (FR-514). |
+| Photos | Up to 3, from 3 different posts, using each post's first photo. With 1 or 2, they fill the space left of Join. With none, the row isn't there. |
+| Join button | "＋ Ikutan" (FR-514), as a dashed empty place at the end of the photo row: the next photo is yours. With no photos it sits to the right of the name. |
 
 **What a tag shows:** "#name", the badge if official, and the post count as a number only. A long name is cut with "…"; the badge and number are not.
 
@@ -219,10 +219,11 @@ With the data of 2026-12-29, 18 cards have 50 photo places. Places that repeat a
 | **Ikutan** (Join) | Every card on All Topics | "#name " |
 | **Ikutan** (Join) | Topic page with posts: a full-width button fixed at the bottom | "#name " |
 | **Buat Topik** (Create topic) | Create block on All Topics | "#", cursor after it |
+| **Buat Topik** (Create topic) | Create block under a search with no match | "#" and the searched text, cursor after it. `#` and spaces are taken out first. If the rest isn't a valid topic name (§4), only "#" |
 
 - All three open the post editor as "Buat Postingan" on an empty topic page does today: a Momen post with filled-in text that can be edited. Guests log in first.
 - **After a guest logs in:** someone with an account lands in the editor. A new user goes through onboarding first, then gets the topic's page (from Ikutan) or All Topics (from Buat Topik), and taps the button again.
-- **No empty posts:** in an editor opened by one of these three buttons, the publish button stays off while there is no photo and the text holds nothing but hashtags or "#". One photo or one other word turns it on.
+- **No empty posts:** in an editor opened by one of these three buttons, the publish button stays off while there is no photo and the text holds nothing but hashtags or "#". One photo or one other word turns it on. While it is off, a small line next to the character count says why: "Tambah foto atau tulis sesuatu" (Add a photo or write something).
 - With "#" filled in, the editor's existing topic suggestions show at once. A new valid name shows the existing "Topik baru" row. The topic is created when the post is published, as today.
 - Closing the editor returns to the page the user came from. Publishing goes on as today.
 - **Topic page button:** it shows on both tabs, together with the posts, and stays while scrolling. The list has enough space at the end for the last post to be fully visible above it. It stays while the other tab loads. It isn't there while the page first loads, when loading failed, on "Topic not found", or whenever "Buat Postingan" shows. That includes a topic whose only post is pinned, where today's page shows both the pinned post and "Buat Postingan". A hidden topic's page has it, because its page still works today.
@@ -233,7 +234,7 @@ With the data of 2026-12-29, 18 cards have 50 photo places. Places that repeat a
 - **AC27** Scroll to the end of a topic page → the last post is not covered by the button.
 - **AC28** A guest taps Ikutan on #Kitten. Logs in with an existing account → the editor opens with "#Kitten ". Signs up as a new user → after onboarding the #Kitten page opens. Cancels the login → back where they were. A new user who came from Buat Topik gets All Topics.
 - **AC29** Topic page with no posts → only "Buat Postingan", no Ikutan.
-- **AC30** Tap Buat Topik → the editor opens with "#" and the topic suggestions. Type a new name → "Topik baru" shows.
+- **AC30** Tap Buat Topik → the editor opens with "#" and the topic suggestions. Type a new name → "Topik baru" shows. Search "iguana hijau" with no match, tap Buat Topik → "#iguanahijau" and "Topik baru". Search "123" or "a!" with no match, tap Buat Topik → "#" only.
 - **AC31** Tap Ikutan twice quickly → one editor opens.
 
 ### FR-490: Links to the page
@@ -367,6 +368,7 @@ Real users only; internal and virtual accounts left out.
 | Link next to a list title | Lihat semua | See all | Existing |
 | Link on the topic page, button on "Topic not found" | Lihat semua topik | See all topics | New |
 | No match | Tidak ada hasil untuk “{keyword}” / Coba kata lain. | No results for “{keyword}” / Try a different word. | Existing |
+| Why the publish button is off | Tambah foto atau tulis sesuatu | Add a photo or write something | New |
 | No topics | Belum ada topik | No topics yet | New |
 | Load failed | Gagal memuat, silakan coba lagi / Coba lagi | The existing English text of `detailNetworkError` / Try again | Existing |
 
