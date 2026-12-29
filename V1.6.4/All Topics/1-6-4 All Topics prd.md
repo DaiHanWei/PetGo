@@ -1,6 +1,6 @@
 ---
 title: "All Topics"
-status: final
+status: in review
 created: 2026-12-24
 updated: 2026-12-29
 ---
@@ -20,7 +20,7 @@ updated: 2026-12-29
 - **Written by:** Albar (first draft, 2026-12-24); goal and page design revised with Hex on 2026-12-29.
 - **UI design:** the two HTML decks next to this file, one for the App and one for admin.
 - **Code baseline:** `petgo-platform` `origin/dev_1.6.2` `ab7c1a44f` (2026-12-29). Production and tracking data: 2026-12-29.
-- **Numbering:** FR-487 to FR-492, FR-514, FR-518, AB-144, AB-145, AC1 to AC55.
+- **Numbering:** FR-487 to FR-492, FR-514, FR-518, AB-144, AB-145, AC1 to AC57.
 - **Marker:** `[DEV]` = for developers to decide or confirm.
 
 ## 1. Why
@@ -54,7 +54,7 @@ Three things stand in the way:
 1. Nadya taps the All Topics icon in the Sosial entry row. On her first visit a small hint under the "＋" tells her what topics are and that she can start one.
 2. The #Kitten card shows three kittens and a short description. She taps it and looks at the posts.
 3. She taps **Ikutan posting** (Join with a post) at the bottom. The post editor opens with "#Kitten " already typed. She adds a photo and posts.
-4. She is back on the #Kitten page, and her post is at the top.
+4. She is back on the #Kitten page, and her post is at the top (below the pinned post, if there is one).
 
 **UJ-2. Raka, a guest, joins from a card.**
 1. Raka scrolls the cards and taps **Ikutan** on #kelinci.
@@ -107,7 +107,7 @@ Three things stand in the way:
 
 **First-visit hint:** the first time the page finishes loading on a device, a dark bubble under the "＋" says what topics are and that anyone can start one (§8). It uses the App's existing bubble (`showAnchoredTooltip`). A tap anywhere closes it, and it never shows again on that device. Guests see it too. It doesn't show when loading failed; it waits for the next successful load.
 
-**Card or tag:** a topic is a card if it is featured **or** has 3 or more visible posts. Every other listed topic is a tag. On 2026-12-29 that gives 18 cards and 41 tags.
+**Card or tag:** a topic is a card if it is featured **or** has 3 or more visible posts. Every other listed topic is a tag. This uses the stored post count (below), so a topic can take up to 1 hour to become a card. On 2026-12-29 that gives 18 cards and 41 tags.
 
 **What a card shows**
 
@@ -117,7 +117,7 @@ Three things stand in the way:
 | Official badge | "Resmi" (Official), only on official topics. Never cut. |
 | Post count | "{n} postingan" ({n} posts), on every card. Never cut. From 1,000 it is shortened as elsewhere in the App (`formatCompactCount`: 1,234 → "1,2K"). |
 | Description | Official topics that have one: up to 2 lines, then "…". Otherwise the space closes up. |
-| Photos | Up to 3, from 3 different posts, using each post's first photo. With 1 or 2, they fill the space left of Join. With none, the row isn't there. |
+| Photos | Up to 3, from 3 different posts, using each post's first photo. The photo is cropped to fill its place, around the area the author chose for the post card (`imageCropOffsets`), or the center if none was chosen. With 1 or 2, they fill the space left of Join. With none, the row isn't there. |
 | Join button | "＋ Ikutan" (FR-514), as a dashed empty place at the end of the photo row: the next photo is yours. With no photos it sits to the right of the name. |
 
 **What a tag shows:** "#name", the badge if official, and the post count as a number only. A long name is cut with "…"; the badge and number are not.
@@ -226,17 +226,17 @@ With the data of 2026-12-29, 18 cards have 50 photo places. Places that repeat a
 | **Buat Topik** (Create topic), or the "＋" in the top bar | All Topics | "#", cursor after it |
 | **Buat Topik** (Create topic) | Create block under a search with no match | "#" and the searched text, cursor after it. `#` and spaces are taken out first. If the rest isn't a valid topic name (§4), only "#" |
 
+- The rules below also apply to the existing "Buat Postingan" on a topic page with no posts, unless they say otherwise.
 - All of them open the post editor as "Buat Postingan" on an empty topic page does today: a Momen post with filled-in text that can be edited. Guests log in first.
-- **After a guest logs in:** someone with an account lands in the editor. A new user goes through onboarding first, then gets the topic's page (from Ikutan or Ikutan posting) or All Topics (from Buat Topik or "＋"), and taps the button again.
+- **After a guest logs in:** someone with an account lands in the editor. A new user goes through onboarding first, then gets the topic's page (from Ikutan, Ikutan posting or Buat Postingan) or All Topics (from Buat Topik or "＋"), and taps the button again. If the guest closes the login without logging in, nothing is remembered: signing up later for another reason doesn't lead to the topic.
 - **No empty posts:** in an editor opened by one of these buttons, the publish button stays off while there is no photo and the text holds nothing but hashtags or "#". One photo or one other word turns it on. While it is off, a small line next to the character count says why: "Tambah foto atau tulis sesuatu" (Add a photo or write something).
 - With "#" filled in, the editor's existing topic suggestions show at once. A new valid name shows the existing "Topik baru" row. The topic is created when the post is published, as today.
 - Closing the editor returns to the page the user came from.
-- **After publishing, the user goes to the topic page**, not to the "published" page. The existing text "Postingan berhasil dipublikasikan! 🎉" shows as a toast, and the new post is on top (FR-518).
-  - This also applies to "Buat Postingan" on a topic page with no posts, so every way of posting from a topic ends the same way.
-  - The page is the topic the button filled in. If the user removed that hashtag, or came from Buat Topik or "＋", it is the first topic in the published text.
+- **After publishing, the user goes to the topic page**, not to the "published" page. The existing text "Postingan berhasil dipublikasikan! 🎉" shows as a toast, and the new post is on top, below the pinned post if there is one (FR-518).
+  - The page is the topic the button filled in. If the user removed that hashtag, or came from Buat Topik or "＋", it is the first topic in the published text. Only topics that the server attached to the post count, so a topic that was disabled in the meantime is skipped.
   - Back goes to the page where the user tapped the button. If that was this same topic page, it is reloaded, not opened a second time.
   - The current steps stay as they are when the post has no topic, is private, was rejected or failed, or when a milestone celebration follows.
-- **Topic page button:** it shows together with the posts and stays while scrolling. The list has enough space at the end for the last post to be fully visible above it. It isn't there while the page first loads, when loading failed, on "Topic not found", or whenever "Buat Postingan" shows. That includes a topic whose only post is pinned, where today's page shows both the pinned post and "Buat Postingan". A hidden topic's page has it, because its page still works today.
+- **Topic page button:** it shows together with the posts and stays while scrolling. The list has enough space at the end for the last post to be fully visible above it. It isn't there while the page first loads, when loading failed, on "Topic not found", or whenever "Buat Postingan" shows. Whether a topic has posts is decided for each viewer: if the only post is the viewer's own and still in review, the viewer sees it with Ikutan posting, and everyone else sees the page with no posts. "Buat Postingan" also shows for a topic whose only post is pinned, where today's page shows both the pinned post and "Buat Postingan". A hidden topic's page has the Ikutan posting button too, because the page still works today.
 
 **Acceptance**
 - **AC25** Tap Ikutan on the #Kitten card → the editor opens as Momen with "#Kitten " and the publish button is off. Add a photo → it turns on. Publish → the post is in the topic.
@@ -246,7 +246,7 @@ With the data of 2026-12-29, 18 cards have 50 photo places. Places that repeat a
 - **AC29** Topic page with no posts → only "Buat Postingan", no Ikutan posting.
 - **AC30** Tap Buat Topik → the editor opens with "#" and the topic suggestions. Type a new name → "Topik baru" shows. Search "iguana hijau" with no match, tap Buat Topik → "#iguanahijau" and "Topik baru". Search "123" or "a!" with no match, tap Buat Topik → "#" only.
 - **AC31** Tap Ikutan twice quickly → one editor opens.
-- **AC49** Tap Ikutan on the #Kitten card and publish → the #Kitten page with the toast and the new post on top. Back → All Topics, same place and order. Do the same from the #Kitten page → that page, reloaded; one back leaves it.
+- **AC49** Tap Ikutan on the #Kitten card and publish → the #Kitten page with the toast and the new post on top (below the pinned post, if there is one). Back → All Topics, same place and order. Do the same from the #Kitten page → that page, reloaded; one back leaves it.
 - **AC50** Tap "＋", publish with "#iguana #reptil" → the #iguana page. Remove every hashtag, or make the post private → what happens today.
 
 ### FR-518: Topic page, one list
@@ -263,13 +263,14 @@ The Terbaru and Populer tabs go away. All posts are in one list that gives both 
 
 - In each of the two periods a person counts once for liking and once for commenting. A like or comment that was taken back or deleted doesn't count.
 - Not counted: the author's own activity, virtual accounts, automatic likes, and comments that are hidden, in review or not visible to others.
+- The 7, 14 days and 24 hours in this section count back from the current moment, not by calendar day.
 - Old activity stops counting, so a post can't stay on top because of what it earned long ago.
 
 **Popular order:** higher recent popularity first. Posts without any in the last 14 days come after all others, ordered by the same count over all time. Ties: newer post first.
 
 **The list, from the top**
 1. The pinned post or promotion, as today.
-2. The viewer's own posts from the last 24 hours, newest first. Only the viewer sees them here; everyone else sees them at their normal place. A post still in review shows too, for its author only, as in the home feed.
+2. The viewer's own posts from the last 24 hours, newest first. Only the viewer sees them here; everyone else sees them at their normal place. A post still in review shows too, for its author only, as in the home feed. After 24 hours it moves to its normal place and stays visible to its author until the review ends.
 3. All other posts in groups of three: two in popular order, then the newest post from the last 7 days that isn't in the list yet. If there is no such post, the place goes to the next one in popular order.
 
 Every post appears once.
@@ -288,6 +289,7 @@ Every post appears once.
 - **AC53** The author likes and comments on their own post, and a virtual account likes it → its recent popularity doesn't change.
 - **AC54** Rina publishes in #Kitten → her post is first for her, under the pinned one if there is one. Budi sees it at its normal place. After 24 hours it is at its normal place for Rina too.
 - **AC55** Scroll a topic with 50 posts to the end while someone else likes some of them → every post shows exactly once.
+- **AC56** Dewi's post in review is the only post in #iguana → she sees it with Ikutan posting; others see the page with no posts. After 24 hours she still sees it.
 
 ### FR-490: Links to the page
 
@@ -300,7 +302,7 @@ Every post appears once.
 | "Topic not found" page | "Lihat semua topik" | Second button, below "Kembali ke Sosial" |
 
 - "Lihat semua" next to a title appears only when that list appears.
-- The topic page's text link isn't shown while loading, after a failed load, or when the page was opened from All Topics, because back already leads there.
+- The topic page's text link isn't shown while loading, after a failed load, or when back leads to All Topics. That is the case when the page was opened from All Topics, also after publishing from a card, Buat Topik or "＋" there. After publishing from a topic page, the link shows only if it was there before.
 - On a topic page with no posts, or "Topic not found", opened from All Topics, the link isn't shown either.
 - All links work for guests.
 
@@ -308,6 +310,7 @@ Every post appears once.
 - **AC32** Search page before typing, with popular topics → "Lihat semua" opens All Topics. With no popular topics → no title and no link.
 - **AC33** Search page with no results → "Lihat semua" next to "Topik populer" opens All Topics.
 - **AC34** Open a topic from a hashtag → "Lihat semua topik" opens All Topics. Open it from All Topics → no link.
+- **AC57** Publish from a card on All Topics → the topic page has no "Lihat semua topik". Open #Kitten from a hashtag and publish with Ikutan posting → the link is still there.
 - **AC35** Topic page with no posts → "Lihat semua" next to "Topik populer lainnya", and no text link under the top bar.
 - **AC36** Open a disabled topic from an old link → both buttons show; "Lihat semua topik" opens All Topics.
 
@@ -338,16 +341,16 @@ Self-built tracking. New events and values go into the server's event list (`eve
 | `all_topics_searched` (new) | The user stops typing for 1 second, taps a result or leaves; once per text | `query`, `result_count`, `is_guest` |
 | `topic_join_tapped` (new) | Ikutan, Ikutan posting, Buat Topik, "＋", or the existing "Buat Postingan" on an empty topic page is tapped | `entry`, `topic_id` (not for Buat Topik and "＋"), `is_guest` |
 | `topic_inserted` (existing) | As today, once per topic after publishing | new `entry`, only when the editor was opened by one of these buttons |
-| `topic_page_viewed` (existing) | As today, and also when the page opens after publishing. Not when the same page is reloaded | new `source` values `all_topics`, `after_publish` |
+| `topic_page_viewed` (existing) | As today, and also when the page opens after publishing. Not when the same page is reloaded | new `source` values `all_topics`, `after_publish`, `after_onboarding` |
 | `topic_sort_switched` (existing) | Not sent from 1.6.4 on, because the tabs are gone. Older Apps still send it | – |
 
-- `source` of `all_topics_viewed`: `entry_row`, `banner`, `ops_push`, `ops_popup`, `notification_center`, `search_popular`, `search_no_result`, `topic_page`, `topic_empty`, `topic_not_found`.
+- `source` of `all_topics_viewed`: `entry_row`, `banner`, `ops_push`, `ops_popup`, `notification_center`, `search_popular`, `search_no_result`, `topic_page`, `topic_empty`, `topic_not_found`, and `after_onboarding` for a new user who came from Buat Topik or "＋".
 - `entry`: `all_topics_card`, `topic_page`, `all_topics_create` (Buat Topik), `all_topics_plus` ("＋"), and `topic_empty` for the existing "Buat Postingan".
 - `form` = `popular` is the "Topik populer" list on the no-match screen. It sends only `all_topics_topic_tapped`, not the search page's `search_hot_topic_tapped`.
 - `entry_source` of the login guide uses the same values as `entry`, so sign-ups from each button can be told apart.
 
 **Acceptance**
-- **AC39** Open the page from each of the 10 places → one `all_topics_viewed` with the right `source`.
+- **AC39** Open the page in each of the 11 ways → one `all_topics_viewed` with the right `source`.
 - **AC40** Tap Ikutan posting on a topic page and publish → one `topic_join_tapped` and one `topic_inserted`, both with `entry` = `topic_page`. Publish with a typed hashtag from the "+" in the bottom bar → `topic_inserted` without `entry`.
 - **AC41** Type "kura" without a pause longer than 1 second → one `all_topics_searched` with "kura".
 
@@ -460,9 +463,9 @@ Real users only; internal and virtual accounts left out.
 - **Don't reuse** `TopicQueryService.homeRow()`: it leaves out topics with heat 0 and has a fixed order.
 - **Listed or not (FR-488):** check for a visible post live, as `TopicRepository.findSuggestions` does, not by the stored post count.
 - **Photos (FR-487):** extend `TopicHeatJob`, which already updates the post count and heat every hour. The filters for what a viewer can see must match `ContentPostRepository.findTopicPopularIds`. The order is the popular order of FR-518, not the one in that query.
-- **Topic page order (FR-518):** add a new value for `sort` in `GET /api/v1/topics/{name}/posts` and keep `latest` and `popular` unchanged for older Apps. `findTopicPopularIds` has the visibility filters and the comment rules to reuse; it doesn't leave out virtual accounts or the author, so add that. For likes use the time of the first like (`content_post_likers.first_liked_at`), as `TopicHeatJob` does. `[DEV]` How to keep one order across pages, for example by keeping the list of IDs for the visit. The largest topic is small today, so making the whole order at once is fine.
+- **Topic page order (FR-518):** add a new value for `sort` in `GET /api/v1/topics/{name}/posts` and keep `latest` and `popular` unchanged for older Apps. `findTopicPopularIds` has the visibility filters and the comment rules to reuse; it doesn't leave out virtual accounts or the author, so add that. Both of today's queries return published posts only, so the author's own post in review needs an extra condition. Leave out the pinned post on every page, as `popular` does; `latest` does it on the first page only. For likes use the time of the first like (`content_post_likers.first_liked_at`), as `TopicHeatJob` does. `[DEV]` How to keep one order across pages, for example by keeping the list of IDs for the visit. The largest topic is small today, so making the whole order at once is fine.
 - **After publishing (FR-514):** `PublishComposePage` pushes `/publish/done` today. It needs a way to go to the topic page instead, as it already does for `fromOnboarding`. The server returns the post's topics (`lastPublishedTopics`); take the first one by its place in the text. `isPrivate` and the celebration queue come first.
-- **Join and Create (FR-514):** reuse the way `topic_empty_view.dart` opens `PublishComposePage` with `initialText`, including its login step. That step loses the action for new users, so also set `PostAuthPendingLocation` to the topic's page or All Topics, which opens after onboarding. New work for "Buat Topik": today the `#` suggestions open only while typing, and filled-in text sets no cursor. After opening, focus the text field, put the cursor after "#" and open the suggestions once.
+- **Join and Create (FR-514):** reuse the way `topic_empty_view.dart` opens `PublishComposePage` with `initialText`, including its login step. That step loses the action for new users, so also set `PostAuthPendingLocation` to the topic's page or All Topics, which opens after onboarding. Clear it when the login closes and the user is still a guest, as `id_card_link_visitor_page.dart` does. New work for "Buat Topik": today the `#` suggestions open only while typing, and filled-in text sets no cursor. After opening, focus the text field, put the cursor after "#" and open the suggestions once.
 - **Jump target:** add the value at the end of `OpsAppPage`; version check in `OpsTargetPolicy` and `ClientAppVersion`; dropdown in `AdminOpsTargetOptions`; label key `admin.opsPopups.appPage.<VALUE>`. App: `ops_target.dart`, `ops_target_action.dart`. No database migration for the target itself.
 - **App files:** `topic_page.dart` (tabs removed), `topic_empty_view.dart`, `search_hot_topics.dart`; `TopicEntrySource` in `topic.dart`.
 - **Admin text:** `admin.topics.subtitle`, `admin.topics.descHint`, `admin.topics.nameHint`, `admin.topics.displayNameHint`, `admin.opsPopups.form.targetHint`.
