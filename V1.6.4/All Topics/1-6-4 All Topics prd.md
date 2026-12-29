@@ -10,7 +10,7 @@ updated: 2026-12-29
 ## 0. About this document
 
 - **What this is:** a new App page, **Semua Topik / All Topics**, that helps users understand topics, see what others post, join in, and start their own:
-  1. Busy topics are cards with up to 4 post photos and a **Join** button. Smaller topics are tags.
+  1. Busy topics are cards with up to 4 post photos and a **Join** button. Smaller topics are tiles in two columns.
   2. A search field finds a topic by name.
   3. The topic page shows all posts in one list that mixes recently popular and new posts. A fixed button opens the post editor with the topic already filled in, and after publishing the user is back on the topic page.
   4. New ways in: "Lihat semua" (See all) links on search and topic pages, and a new jump target for ops.
@@ -20,7 +20,7 @@ updated: 2026-12-29
 - **Written by:** Albar (first draft, 2026-12-24); goal and page design revised with Hex on 2026-12-29.
 - **UI design:** the two HTML decks next to this file, one for the App and one for admin.
 - **Code baseline:** `petgo-platform` `origin/dev_1.6.2` `ab7c1a44f` (2026-12-29). Production and tracking data: 2026-12-29.
-- **Numbering:** FR-487 to FR-492, FR-514, FR-518, AB-144, AB-145, AC1 to AC57.
+- **Numbering:** FR-487 to FR-492, FR-514, FR-518, AB-144, AB-145, AC1 to AC59.
 - **Marker:** `[DEV]` = for developers to decide or confirm.
 
 ## 1. Why
@@ -75,7 +75,7 @@ Three things stand in the way:
 | **Heat** | The topic's 7-day activity score, updated every hour by the existing job. This version doesn't change it. |
 | **Featured topic** | A topic ops picked in Topic management. At most 5. The admin calls this the "Home topic row". |
 | **Card** | The large form of a topic: name, post count, photos, Join button. |
-| **Tag** | The small form of a topic: name and post count. |
+| **Tile** | The small form of a topic: cover, name and post count. |
 | **Recent popularity** | A post's score for the last 14 days, defined in FR-518. |
 | **Popular order** | Posts by recent popularity, as defined in FR-518. It replaces the all-time order of today's Populer (Popular) tab. |
 
@@ -102,12 +102,12 @@ Three things stand in the way:
 1. Top bar: back, the title **Semua Topik** (EN: All Topics) and a "＋" on the right, which does the same as **Buat Topik** (FR-514).
 2. Search field (FR-489). It stays at the top while the page scrolls.
 3. **Cards**, one per row.
-4. **Tags**, under the title "Topik lainnya" (More topics), several per line. Hidden when there are none.
+4. **Tiles**, under the title "Topik lainnya" (More topics), in two columns. With an odd number, the last row has one tile on the left. Title and tiles are hidden when there are none.
 5. **Create block:** a title, one line of text and the **Buat Topik** button (FR-514).
 
 **First-visit hint:** the first time the page finishes loading on a device, a dark bubble under the "＋" says what topics are and that anyone can start one (§8). It uses the App's existing bubble (`showAnchoredTooltip`). A tap anywhere closes it, and it never shows again on that device. Guests see it too. It doesn't show when loading failed; it waits for the next successful load.
 
-**Card or tag:** a topic is a card if it is featured **or** has 3 or more visible posts. Every other listed topic is a tag. This uses the stored post count (below), so a topic can take up to 1 hour to become a card. On 2026-12-29 that gives 18 cards and 41 tags.
+**Card or tile:** a topic is a card if it is featured **or** has 3 or more visible posts. Every other listed topic is a tile. This uses the stored post count (below), so a topic can take up to 1 hour to become a card. On 2026-12-29 that gives 18 cards and 41 tiles.
 
 **What a card shows**
 
@@ -117,10 +117,13 @@ Three things stand in the way:
 | Official badge | "Resmi" (Official), only on official topics. Never cut. |
 | Post count | "{n} postingan" ({n} posts), on every card. Never cut. From 1,000 it is shortened as elsewhere in the App (`formatCompactCount`: 1,234 → "1,2K"). |
 | Description | Official topics that have one: up to 2 lines, then "…". Otherwise the space closes up. |
-| Photos | Up to 4, from 4 different posts, using each post's first photo. The photo is cropped to fill its place, around the area the author chose for the post card (`imageCropOffsets`), or the center if none was chosen. With 4: three large ones, and the fourth in the upper half of a narrow column on the right. With 1 to 3, they fill the space left of Join. With none, the row isn't there. |
-| Join button | "＋ Ikutan" (FR-514), as a dashed empty place at the end of the photo row: the next photo is yours. With 4 photos it is the lower half of the right column, as high as the fourth photo above it. With 1 to 3 it takes the whole column. With no photos it sits to the right of the name. |
+| Photos | Up to 4, from 4 different posts, using each post's first photo. The photo is cropped to fill its place, around the area the author chose for the post card (`imageCropOffsets`), or the center if none was chosen. With 4: three large ones, and the fourth in the upper half of a narrow column on the right. With 3, they fill the space left of Join. With 1 or 2, they fill the whole row and Join covers the bottom right corner. With none, the row isn't there. |
+| Join button | "＋ Ikutan" (FR-514), as a dashed empty place at the end of the photo row: the next photo is yours. With 4 photos it is the lower half of the right column, as high as the fourth photo above it. With 3 it takes the whole column. With 1 or 2 it has the same size and place as with 4, but lies on top of the photo. With no photos it sits to the right of the name. |
 
-**What a tag shows:** "#name", the badge if official, and the post count as a number only. A long name is cut with "…"; the badge and number are not.
+**What a tile shows**
+- **Cover:** the first photo of one post in the topic, cropped like the card photos. If no post has a photo, the text of its most popular post on a purple background, cut with "…" when it doesn't fit.
+- **Name and count,** in a white corner at the bottom left of the cover: "#name", below it the badge if official and "{n} postingan". A long name first gets smaller, then is cut with "…"; the badge and count are not cut.
+- There is no Join on a tile. The topic page has it.
 
 **Post count** is the number the hourly job already stores, so it can be up to 1 hour old and includes posts by virtual accounts. A new topic that the job hasn't counted yet shows 1. The topic page itself still shows no count.
 
@@ -129,14 +132,14 @@ Three things stand in the way:
 2. Topics that are cards choose one after another, starting with the topic that has the fewest such posts. Ties go by name.
 3. Each topic takes its 4 most popular posts that no earlier topic has taken.
 4. If it still has fewer than 4, it fills up with its own most popular posts, even if already taken. These come last on the card.
-5. Topics that are tags get their own 4 most popular posts, for use in search results.
+5. Topics that are tiles choose their cover after the cards, again starting with the topic that has the fewest photo posts: the most popular photo post that no card or other tile shows; if there is none, one that no other tile shows; if there is none, their most popular. For search results, where they are cards, they get their own 4 most popular posts.
 
-With the data of 2026-12-29, 18 cards have 64 photo places, and 14 of the cards have all 4 photos. Places that repeat a photo drop from 29 to 10: #ular and #burung (the same single post), #gemoy and #sulcata, #kucingfypppp and #gemac, and two photos in #Kitten and #sijagoan.
+With the data of 2026-12-29, 18 cards have 64 photo places, and 14 of the cards have all 4 photos. Places that repeat a photo drop from 29 to 10: #ular and #burung (the same single post), #gemoy and #sulcata, #kucingfypppp and #gemac, and two photos in #Kitten and #sijagoan. Of the 41 tiles, 14 share their cover with another tile and 15 with a card, because most of these topics have a single post that carries several topics. All 41 have a photo today.
 
-**Posts the viewer can't see:** posts the viewer reported, posts by people the viewer hid or blocked, and posts removed since the last job are left out. The topic's next most popular photo post takes the place; if there is none, the card shows one photo fewer. If the viewer can't see any post in a topic, that viewer doesn't get the topic.
+**Posts the viewer can't see:** posts the viewer reported, posts by people the viewer hid or blocked, and posts removed since the last job are left out. The topic's next most popular photo post takes the place; if there is none, the card shows one photo fewer. The same goes for a tile's cover. If the viewer can't see any post in a topic, that viewer doesn't get the topic.
 
 **Tapping**
-- Anywhere on a card except Join, on a tag, or on a topic in the no-match list (FR-489): opens the topic page (FR-518).
+- Anywhere on a card except Join, on a tile, or on a topic in the no-match list (FR-489): opens the topic page (FR-518).
 - Coming back from a topic page or the post editor keeps the same order and scroll position.
 
 **States**
@@ -152,18 +155,20 @@ With the data of 2026-12-29, 18 cards have 64 photo places, and 14 of the cards 
 **Guests** can open the page, search and open topics. Only Join and Create ask them to log in.
 
 **Acceptance**
-- **AC1** A topic with 3 visible posts is a card; one with 2 is a tag. A featured topic with 1 visible post is a card with one photo.
-- **AC2** A card with 1 post shows "1 postingan"; with 40, "40 postingan". A tag with 2 posts shows "2".
+- **AC1** A topic with 3 visible posts is a card; one with 2 is a tile. A featured topic with 1 visible post is a card with one photo.
+- **AC2** A card with 1 post shows "1 postingan"; with 40, "40 postingan". A tile with 2 posts shows "2 postingan".
 - **AC3** An official topic with a description shows at most 2 lines of it. An official topic without one, and any user topic, has no empty gap.
 - **AC4** App in Indonesian → the Indonesian description. App in English, English description empty → the Indonesian one.
 - **AC5** A 30-character official topic on a 360 dp screen → the name is cut with "…"; badge and count are whole.
-- **AC6** Topic A has photo posts 1, 2, 3, 4; topic B has 1 to 8 → A shows 1, 2, 3, 4 and B shows 5, 6, 7, 8. Both have Join below the fourth photo. A card with 3 photos has Join in the whole right column.
+- **AC6** Topic A has photo posts 1, 2, 3, 4; topic B has 1 to 8 → A shows 1, 2, 3, 4 and B shows 5, 6, 7, 8. Both have Join below the fourth photo. A card with 3 photos has Join in the whole right column; with 1 or 2, Join covers the bottom right corner of the photo.
+- **AC58** A tile topic has a photo post and a more popular text post → the cover is the photo. It has only text posts → the purple cover with the text of the most popular one.
+- **AC59** 5 tiles → three rows, the last with one tile on the left. No tiles → no "Topik lainnya" title.
 - **AC7** Two featured topics share one single post → both show it.
 - **AC8** All posts in a card topic are text only → the card has no photo row and still has name, count and Join.
 - **AC9** Rina blocked the author of a photo on a card → she sees the topic's next photo post there. Others see no change.
 - **AC10** Rina blocked the author of a topic's only post → she doesn't see the topic. Others do.
-- **AC11** Tap a card or a tag, or open the same topic from a hashtag in a post → the same topic page with the same order.
-- **AC12** Scroll to the tags, open a topic, go back → same place, same order.
+- **AC11** Tap a card or a tile, or open the same topic from a hashtag in a post → the same topic page with the same order.
+- **AC12** Scroll to the tiles, open a topic, go back → same place, same order.
 - **AC13** No connection on opening → load-failed state; "Coba lagi" loads the page once the connection is back.
 - **AC47** First visit → the bubble shows once under the "＋"; tap anywhere → it closes. Open the page again, also after logging in → no bubble. First visit fails to load → no bubble; "Coba lagi" succeeds → the bubble shows.
 - **AC48** Tap "＋" → the editor opens as from Buat Topik. It works while the page is loading and after loading failed.
@@ -184,19 +189,19 @@ With the data of 2026-12-29, 18 cards have 64 photo places, and 14 of the cards 
 | 2 | Heat above 0 | Random, but hotter topics have a better chance of coming first |
 | 3 | Heat 0 | Random |
 
-**Order inside the tags:** groups 2 and 3, by the same rules. Featured topics are always cards.
+**Order inside the tiles** (left to right, then down)**:** groups 2 and 3, by the same rules. Featured topics are always cards.
 
 **How group 2 works:** places are filled one at a time. A topic's chance of getting the next place is its heat divided by the total heat of the topics still waiting. With heats 30, 10 and 10, the first topic has a 60% chance of being first and the others 20% each.
 
 **When the order changes:** each time the user opens the page or pulls to refresh. Searching, opening a topic or using the post editor doesn't change it. When a guest logs in from this page, the order stays; topics and photos that person can't see are taken out. If a topic is hidden or disabled during a visit, it can stay until the next order; tapping it does what a link to it does today.
 
 **Acceptance**
-- **AC14** A user topic whose only post is in review isn't listed. After approval it's listed the next time the page is opened, without waiting for the hourly job. A user who creates a topic and publishes at 10:25 sees it as a tag with "1" on opening the page at 10:26.
+- **AC14** A user topic whose only post is in review isn't listed. After approval it's listed the next time the page is opened, without waiting for the hourly job. A user who creates a topic and publishes at 10:25 sees it as a tile with "1 postingan" on opening the page at 10:26.
 - **AC15** Ops hide or disable a topic → it's gone the next time the page is opened.
 - **AC16** All featured topics come before every other card, including those with heat 0. Open the page 10 times → their order isn't always the same.
-- **AC17** Within the cards, and within the tags, every topic with heat above 0 comes before every topic with heat 0, except featured topics.
+- **AC17** Within the cards, and within the tiles, every topic with heat above 0 comes before every topic with heat 0, except featured topics.
 - **AC18** Three cards in group 2 with heats 30, 10 and 10; make 1,000 orders → the first leads in 55% to 65% of them.
-- **AC19** Every listed topic the viewer can see appears exactly once, as a card or as a tag.
+- **AC19** Every listed topic the viewer can see appears exactly once, as a card or as a tile.
 
 ### FR-489: Search on All Topics
 
@@ -205,14 +210,14 @@ With the data of 2026-12-29, 18 cards have 64 photo places, and 14 of the cards 
 - Only `#` or spaces in the field counts as empty.
 - While the page is loading or failed to load, the field can't be used.
 - **Order:** the exact name first, then names that start with the text, then the rest. Inside each part, higher heat first; equal heat goes by name.
-- **Every result is a card**, also topics that are tags on the page, so the user can see what is inside.
-- While there is text in the field, the tags and create block are hidden.
+- **Every result is a card**, also topics that are tiles on the page, so the user can see what is inside.
+- While there is text in the field, the tiles and create block are hidden.
 - **No match:** the search page's existing title and text (Tidak ada hasil untuk “{keyword}” / Coba kata lain.), including how it cuts a long keyword, then the create block, then "Topik populer" with up to 5 topics in the search page's style, without a "Lihat semua" link. Tapping one works like tapping a card and counts as coming from All Topics.
 - **Clearing the field** brings back the page at the place where the user left it.
 
 **Acceptance**
 - **AC20** With #kucing, #KucingLucu and #anakkucing listed, "kucing", "#KUCING" and " kucing" all show the three in that order.
-- **AC21** Search a topic that is a tag → it shows as a card with its photos and Join.
+- **AC21** Search a topic that is a tile → it shows as a card with its photos and Join.
 - **AC22** Search a hidden topic, or one with no visible post → it doesn't show.
 - **AC23** "xyzxyz" → the no-match text, the create block and "Topik populer". Tap a topic there → the topic page opens without the "Lihat semua topik" link.
 - **AC24** Scroll down, search, clear the field → same place, same order.
@@ -337,7 +342,7 @@ Self-built tracking. New events and values go into the server's event list (`eve
 | Event | When | Fields |
 |---|---|---|
 | `all_topics_viewed` (new) | The page opens. Not when coming back, not on refresh | `source`, `is_guest` |
-| `all_topics_topic_tapped` (new) | A card or tag is tapped, not Join | `topic_id`, `form` (`card` / `tag` / `popular`), `position` (from 1, within its form), `is_featured`, `from_search`, `is_guest` |
+| `all_topics_topic_tapped` (new) | A card or tile is tapped, not Join | `topic_id`, `form` (`card` / `tile` / `popular`), `position` (from 1, within its form), `is_featured`, `from_search`, `is_guest` |
 | `all_topics_searched` (new) | The user stops typing for 1 second, taps a result or leaves; once per text | `query`, `result_count`, `is_guest` |
 | `topic_join_tapped` (new) | Ikutan, Ikutan posting, Buat Topik, "＋", or the existing "Buat Postingan" on an empty topic page is tapped | `entry`, `topic_id` (not for Buat Topik and "＋"), `is_guest` |
 | `topic_inserted` (existing) | As today, once per topic after publishing | new `entry`, only when the editor was opened by one of these buttons |
@@ -420,7 +425,7 @@ Real users only; internal and virtual accounts left out.
 | Post count | {n} postingan | {n} posts (1 post) | New |
 | Join, on a card | Ikutan | Join | New |
 | Join, on the topic page | Ikutan posting | Join with a post | New |
-| Title above the tags | Topik lainnya | More topics | New |
+| Title above the tiles | Topik lainnya | More topics | New |
 | Create block, title | Belum nemu topik yang pas? | Can't find the right topic? | New |
 | Create block, text | Tulis # dan nama topikmu di postingan. | Write # and your topic's name in a post. | New |
 | Create block, button | Buat Topik | Create Topic | New |
@@ -476,4 +481,4 @@ Real users only; internal and virtual accounts left out.
 |---|---|---|
 | 2026-12-24 | Albar | First draft. |
 | 2026-12-29 | Hex | New goal: understand, look, join, create. Page changed to cards and tags; Join and Create added (FR-514); post count always shown; photos picked ahead to avoid repeats; success measured by people who post with a topic; behavior of old App versions corrected. Approved as final. |
-| 2026-12-29 | Hex | Changes from the UI review. Join on the card is a dashed empty place, and cards show up to 4 photos; the explanation line is replaced by a "＋" and a first-visit hint; topic page without tabs, with a new mixed order by recent popularity (FR-518), also used for the card photos; its button is now "Ikutan posting"; after publishing the user returns to the topic page; the searched text is filled in; a line says why the publish button is off. |
+| 2026-12-29 | Hex | Changes from the UI review. Join on the card is a dashed empty place, and cards show up to 4 photos; the tags are now tiles with a cover, in two columns; the explanation line is replaced by a "＋" and a first-visit hint; topic page without tabs, with a new mixed order by recent popularity (FR-518), also used for the card photos; its button is now "Ikutan posting"; after publishing the user returns to the topic page; the searched text is filled in; a line says why the publish button is off. |
