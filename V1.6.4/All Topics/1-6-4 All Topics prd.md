@@ -10,7 +10,7 @@ updated: 2026-12-29
 ## 0. About this document
 
 - **What this is:** a new App page, **Semua Topik / All Topics**, that helps users understand topics, see what others post, join in, and start their own:
-  1. Busy topics are cards with up to 3 post photos and a **Join** button. Smaller topics are tags.
+  1. Busy topics are cards with up to 4 post photos and a **Join** button. Smaller topics are tags.
   2. A search field finds a topic by name.
   3. The topic page shows all posts in one list that mixes recently popular and new posts. A fixed button opens the post editor with the topic already filled in, and after publishing the user is back on the topic page.
   4. New ways in: "Lihat semua" (See all) links on search and topic pages, and a new jump target for ops.
@@ -117,8 +117,8 @@ Three things stand in the way:
 | Official badge | "Resmi" (Official), only on official topics. Never cut. |
 | Post count | "{n} postingan" ({n} posts), on every card. Never cut. From 1,000 it is shortened as elsewhere in the App (`formatCompactCount`: 1,234 → "1,2K"). |
 | Description | Official topics that have one: up to 2 lines, then "…". Otherwise the space closes up. |
-| Photos | Up to 3, from 3 different posts, using each post's first photo. The photo is cropped to fill its place, around the area the author chose for the post card (`imageCropOffsets`), or the center if none was chosen. With 1 or 2, they fill the space left of Join. With none, the row isn't there. |
-| Join button | "＋ Ikutan" (FR-514), as a dashed empty place at the end of the photo row: the next photo is yours. With no photos it sits to the right of the name. |
+| Photos | Up to 4, from 4 different posts, using each post's first photo. The photo is cropped to fill its place, around the area the author chose for the post card (`imageCropOffsets`), or the center if none was chosen. With 4: three large ones, and the fourth in the upper half of a narrow column on the right. With 1 to 3, they fill the space left of Join. With none, the row isn't there. |
+| Join button | "＋ Ikutan" (FR-514), as a dashed empty place at the end of the photo row: the next photo is yours. With 4 photos it is the lower half of the right column, as high as the fourth photo above it. With 1 to 3 it takes the whole column. With no photos it sits to the right of the name. |
 
 **What a tag shows:** "#name", the badge if official, and the post count as a number only. A long name is cut with "…"; the badge and number are not.
 
@@ -127,11 +127,11 @@ Three things stand in the way:
 **Choosing the photos.** One post often carries several topics, so taking each topic's most popular posts would repeat the same pictures. The hourly job therefore picks them ahead of time:
 1. Use only posts that have a photo, in Popular order.
 2. Topics that are cards choose one after another, starting with the topic that has the fewest such posts. Ties go by name.
-3. Each topic takes its 3 most popular posts that no earlier topic has taken.
-4. If it still has fewer than 3, it fills up with its own most popular posts, even if already taken. These come last on the card.
-5. Topics that are tags get their own 3 most popular posts, for use in search results.
+3. Each topic takes its 4 most popular posts that no earlier topic has taken.
+4. If it still has fewer than 4, it fills up with its own most popular posts, even if already taken. These come last on the card.
+5. Topics that are tags get their own 4 most popular posts, for use in search results.
 
-With the data of 2026-12-29, 18 cards have 50 photo places. Places that repeat a photo drop from 24 to 6: #ular and #burung (the same single post), #gemoy and #sulcata, #Kitten and #sijagoan.
+With the data of 2026-12-29, 18 cards have 64 photo places, and 14 of the cards have all 4 photos. Places that repeat a photo drop from 29 to 10: #ular and #burung (the same single post), #gemoy and #sulcata, #kucingfypppp and #gemac, and two photos in #Kitten and #sijagoan.
 
 **Posts the viewer can't see:** posts the viewer reported, posts by people the viewer hid or blocked, and posts removed since the last job are left out. The topic's next most popular photo post takes the place; if there is none, the card shows one photo fewer. If the viewer can't see any post in a topic, that viewer doesn't get the topic.
 
@@ -157,7 +157,7 @@ With the data of 2026-12-29, 18 cards have 50 photo places. Places that repeat a
 - **AC3** An official topic with a description shows at most 2 lines of it. An official topic without one, and any user topic, has no empty gap.
 - **AC4** App in Indonesian → the Indonesian description. App in English, English description empty → the Indonesian one.
 - **AC5** A 30-character official topic on a 360 dp screen → the name is cut with "…"; badge and count are whole.
-- **AC6** Topic A has photo posts 1, 2, 3; topic B has 1, 2, 3, 4, 5, 6 → A shows 1, 2, 3 and B shows 4, 5, 6.
+- **AC6** Topic A has photo posts 1, 2, 3, 4; topic B has 1 to 8 → A shows 1, 2, 3, 4 and B shows 5, 6, 7, 8. Both have Join below the fourth photo. A card with 3 photos has Join in the whole right column.
 - **AC7** Two featured topics share one single post → both show it.
 - **AC8** All posts in a card topic are text only → the card has no photo row and still has name, count and Join.
 - **AC9** Rina blocked the author of a photo on a card → she sees the topic's next photo post there. Others see no change.
@@ -456,7 +456,7 @@ Real users only; internal and virtual accounts left out.
 ## Appendix A. Notes for developers
 
 - **New endpoint for the list** (path and shape are yours to decide). Guests can call it. It never returns `topics.id`; the standard name is the public ID.
-- **Suggested: one response with every listed topic, already in order.** There are 59 today, each with a few short texts and up to 3 photo addresses. Then one visit keeps one order, nothing repeats or goes missing, and search runs in the App. Photos load as they come into view.
+- **Suggested: one response with every listed topic, already in order.** There are 59 today, each with a few short texts and up to 4 photo addresses. Then one visit keeps one order, nothing repeats or goes missing, and search runs in the App. Photos load as they come into view.
 - **Branch:** suggested `feat/1.6.4-all-topics` (App, backend and admin in one repository). Shared files to watch when merging with other 1.6.4 work: the search page, `OpsAppPage`, `ClientAppVersion`, `TopicHeatJob`.
 - **Address:** `/topics/all` would block a topic named "all". A name with a hyphen is safe, because topic names can't contain one.
 - **Weighted order (FR-488):** give each topic a random number u between 0 and 1 and sort by u^(1/heat), highest first. It gives exactly the chances described.
@@ -476,4 +476,4 @@ Real users only; internal and virtual accounts left out.
 |---|---|---|
 | 2026-12-24 | Albar | First draft. |
 | 2026-12-29 | Hex | New goal: understand, look, join, create. Page changed to cards and tags; Join and Create added (FR-514); post count always shown; photos picked ahead to avoid repeats; success measured by people who post with a topic; behavior of old App versions corrected. Approved as final. |
-| 2026-12-29 | Hex | Changes from the UI review. Join on the card is a dashed empty place; the explanation line is replaced by a "＋" and a first-visit hint; topic page without tabs, with a new mixed order by recent popularity (FR-518), also used for the card photos; its button is now "Ikutan posting"; after publishing the user returns to the topic page; the searched text is filled in; a line says why the publish button is off. |
+| 2026-12-29 | Hex | Changes from the UI review. Join on the card is a dashed empty place, and cards show up to 4 photos; the explanation line is replaced by a "＋" and a first-visit hint; topic page without tabs, with a new mixed order by recent popularity (FR-518), also used for the card photos; its button is now "Ikutan posting"; after publishing the user returns to the topic page; the searched text is filled in; a line says why the publish button is off. |
