@@ -1,6 +1,6 @@
 ---
 title: "All Topics"
-status: draft
+status: final
 created: 2026-12-24
 updated: 2026-12-29
 ---
@@ -333,7 +333,6 @@ Self-built tracking. New events and values go into the server's event list (`eve
 - Following a topic, topic cover images, sharing a topic.
 - Creating a topic without a post.
 - Descriptions for user topics.
-- Showing a topic as a result in Sosial search.
 - Changing the heat formula or the limit of 5 featured topics.
 - A post count on the topic page.
 - The website: it has no topic pages.
@@ -407,4 +406,4 @@ Real users only; internal and virtual accounts left out.
 | Date | Who | Change |
 |---|---|---|
 | 2026-12-24 | Albar | First draft. |
-| 2026-12-29 | Hex | New goal: understand, look, join, create. Page changed to cards and tags; Join and Create added (FR-514); post count always shown; photos picked ahead to avoid repeats; success measured by people who post with a topic; behavior of old App versions corrected. |
+| 2026-12-29 | Hex | New goal: understand, look, join, create. Page changed to cards and tags; Join and Create added (FR-514); post count always shown; photos picked ahead to avoid repeats; success measured by people who post with a topic; behavior of old App versions corrected. Approved as final. |
