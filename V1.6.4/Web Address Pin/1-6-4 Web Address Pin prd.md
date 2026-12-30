@@ -105,7 +105,7 @@ The field **Lokasi di peta** (Location on map) is the last field of the address 
 | Chosen district | Field |
 |---|---|
 | Three cities | Required, marked `*`, with the helper text "Biar kurir bisa langsung nemuin alamatmu" (So the courier can find you easily) |
-| Other areas, or no district chosen yet | "(Opsional)" (Optional), no helper text. The address can be saved without a pin |
+| Other areas, or no district chosen yet | "(Opsional)" (Optional), with the same helper text: marking is recommended, not required. The address can be saved without a pin. App 1.6.2 shows the helper text only for the three cities |
 
 The field is always visible, so the form doesn't jump when a district is chosen.
 
@@ -142,7 +142,7 @@ In the full form (account pages and cart, and editing at checkout), the five fie
 - **AC1** Add a Jakarta address without a pin and save → not saved; the field is red with the error text, and the form scrolls to it. Same in the account, cart and checkout forms.
 - **AC2** Add a Bandung address without a pin → saved.
 - **AC3** Add a Bandung address with a pin → saved with the pin.
-- **AC4** Choose a Jakarta district, then a Bandung one → the field changes from required to "(Opsional)" and stays in the same place.
+- **AC4** Choose a Jakarta district, then a Bandung one → the field changes from required to "(Opsional)", keeps the helper text and stays in the same place.
 - **AC5** Edit only the street of an address pinned in the App → saved, and the pin is unchanged in the App and on the web.
 - **AC6** Edit a pinned address and change the district from Kelapa Gading to Tanjung Priok → the pin is removed and the "area changed" text shows. Saving without a new pin isn't possible.
 - **AC7** New address: choose Kelapa Gading, mark a pin, change to Tanjung Priok → the pin is removed and the "area changed" text shows. Change only the postcode → the pin stays.
@@ -570,3 +570,4 @@ The web store is in Indonesian and English. "App" = the same text as the V1.6.2 
 | 2026-12-30 | Hex | Final. The UI draft is updated next. |
 | 2026-12-30 | Claude | Details set while updating the UI draft: how long the search message stays (FR-500), and the look of the pin notice during a map failure (FR-501). No rule changed. |
 | 2026-12-30 | Hex | Required fields of the full address form get `*`, like the short checkout form (FR-499, AC73). |
+| 2026-12-30 | Hex | The helper text also shows outside the three cities; the pin stays optional there (FR-499, AC4). |
