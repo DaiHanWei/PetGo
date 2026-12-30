@@ -15,7 +15,7 @@ updated: 2026-12-30
 - **UI design:** `ui-merchant-ops-mobile-1-6-4-integrated-v1.html` in the same folder, drawn before the changes of 2026-12-30. It is updated after this PRD is final.
 - **Written by:** Albar (first draft, 2026-12-28); logic reviewed and changed with Hex on 2026-12-30.
 - **Baseline:** the final V1.6.0 merchant PRD and UI, the BD handbook (App 1.6.0 version), and the backend on `origin/dev_1.6.2` `b5b9e7108` (2026-12-30). **The merchant platform code** (`tailtopia-merchant`) **hasn't been checked by product.** Facts about it come from the V1.6.0 development notes, so developers re-check them on the 1.6.4 base branch.
-- **Numbering:** FR-493 to FR-498, FR-520, AC1 to AC75.
+- **Numbering:** FR-493 to FR-498, FR-520, AC1 to AC77.
 - **Markers:** `[DEV]` = developer to confirm. `[DESIGN]` = decided in the UI design.
 
 ## 1. Why
@@ -56,7 +56,7 @@ Written from the handbook, not from observed visits. Names and numbers are examp
 3. Rizky links the place. Search finds nothing, so they create it: the name is already filled in, they type the address, stand at the door and tap **Use my location**, then move the pin a little.
 4. Rizky fills in the pet-service details (Grooming, opening hours, store phone) and the payout account, then adds the KTP and the signed power of attorney to the merchant documents. The two shop photos from step 2 are already there.
 5. Rizky adds two services and sends them to the store. Budi opens the Store Portal on their own phone, confirms both services and turns on notifications.
-6. Before leaving, Rizky checks the list. The documents row says "Complete, waiting for TailTopia". Everything else is done.
+6. Before leaving, Rizky checks the list. The documents row says "Complete, waiting for TailTopia" and the services row says "Waiting to go live". Everything else is done. The services go live once TailTopia has verified the documents.
 
 **UJ-2. The signal drops.**
 1. Rizky has filled in a service with four variants and taps **Save and send to store**. The connection is gone.
@@ -209,7 +209,7 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 | Checklist row | Done when | Tapping it opens |
 |---|---|---|
 | Linked place | A place is linked | Link place, or the place info if already linked |
-| At least one service | As on the computer `[DEV]` | The Services tab |
+| At least one service | At least one service is live in the App, on the phone and on the computer. Before, any service counted. Until then the row shows the status of the service closest to going live, with the V1.6.0 status texts: "Waiting to go live", then "Awaiting store", then "Returned by store" | The Services tab |
 | Payout account | It is saved | The payout account form |
 | Merchant documents verified | Ops have verified them | The merchant documents |
 | Licences for signed categories | Every licence the categories need is in. NIB counts when its number is filled in. The three vet licences each need number and scan, and SIP-DRH also its expiry date. An expired SIP-DRH isn't done. None needed counts as done, as today. While no category is chosen, it isn't done and shows "Choose categories first" | The licences part of the merchant documents |
@@ -224,7 +224,8 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 | Everything is there, not verified yet | "Complete, waiting for TailTopia" |
 | Verified | "Verified" |
 
-- **What counts as missing:** entity type, KTP name, company name (companies only), NIK, KTP photo, power of attorney (ticked as signed, with the scan), at least 2 store photos, payout account, and the licences the categories need. "Complete" therefore means ops can verify now.
+- **What counts as missing:** entity type, KTP name, company name (companies only), NIK, KTP photo, power of attorney (ticked as signed, with the scan), at least 2 store photos and payout account. "Complete" therefore means ops can verify now.
+- **Missing licences don't stop verification.** They show in the licences row only and hold back only the services of that category. Example: a store with Grooming and Vaccination can be verified and sell grooming while the vet licences are still missing. In the window for **Mark documents verified**, the line "Licences are complete for every signed category" becomes "The licences handed in are correct" (§11).
 - The same list is used in three places: this row, the **Waiting for verification** filter (FR-520) and the check when ops tap **Mark documents verified**. That check grows from today's list to this one `[DEV]`. Stores already verified stay verified.
 - **Pet-service details** (categories, opening hours, store phone) gets its own row next to the checklist, because it isn't one of the six checks. It doesn't count in the number, and shows "Not filled in" until all three are filled in. Categories decide which licences are needed.
 - After saving a form, the BD returns to the store page and the row shows its new status.
@@ -248,6 +249,8 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 - **AC54** For the same store, the phone shows the same stock orders and linked users as the computer. An empty list shows its empty message.
 - **AC60** Pet-service details aren't saved yet. Rizky taps the payout account row: Pet-service details opens. After saving it, the payout account row opens its own form.
 - **AC61** Rizky links a place before saving pet-service details: back on the store page, Linked place is done. It stays done after the details are saved.
+- **AC76** A store signed Grooming and Vaccination and has no vet licences. Everything else is in: the documents row says "Complete, waiting for TailTopia", ops can verify, and the grooming services go live. The licences row isn't done, and the vaccination service waits.
+- **AC77** Rizky adds a service: the services row says "Awaiting store" and isn't done. After Budi confirms and ops verify, the service is live and the row is done, on the phone and on the computer.
 - **AC62** The documents are complete but there is no payout account: the documents row names the payout account and doesn't say "Complete".
 - **AC63** A store has 6 / 6 and the checklist is hidden. Rizky changes the account holder name: the checklist shows again with 5 / 6.
 
@@ -310,8 +313,8 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 - **Photos are saved together with the form**, also in merchant documents. Leaving without saving changes nothing, so a verified store stays verified. In the info of an existing place, photos are saved as on the computer `[DEV]`.
 
 **Private documents on the BD's phone**
-- After adding a new KTP photo, power of attorney or licence, the BD gets a reminder when they leave the form, saved or not: check that the photo is clear, then delete it from the phone. A website can't delete it.
-- It shows once per visit to the form, and not when only text changed.
+- After a form with a new KTP photo, power of attorney or licence is saved, the BD gets a reminder that the photos can now be deleted from the phone. A website can't delete them. Leaving without saving shows no reminder, because the photo may still be needed.
+- It shows once per save, and not when only text changed.
 - Legal is asked to confirm this way of working, because the BDs are outsourced.
 
 **Acceptance**
@@ -321,7 +324,7 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 - **AC35** A 12 MB photo and an iPhone HEIC photo both upload as a KTP photo without an error. In View, every digit of the NIK is readable. A 7 MB photo on New store also uploads.
 - **AC36** Rizky adds five photos and the signal drops during the third: the first two stay, the others show Try again, and nothing typed is lost. Save can't be tapped until they are uploaded or removed.
 - **AC37** A store is verified. Rizky uploads a new KTP photo and taps Leave: the old photo is still there and the store is still verified.
-- **AC38** Rizky adds a KTP photo and leaves the form: the reminder shows once. Changing only the owner's name doesn't show it.
+- **AC38** Rizky adds a KTP photo and saves: the reminder shows once. Leaving without saving, or changing only the owner's name, doesn't show it.
 - **AC39** Rizky changes the holder name or the KTP photo of a verified store: the documents go back to "Not verified", as on the computer, and the row says "Complete, waiting for TailTopia".
 - **AC65** The owner has no power of attorney with them. Rizky saves the KTP photo, NIK and store photos: they are saved, and the row names the power of attorney.
 - **AC66** Rizky created a store with a storefront and an inside photo. In the merchant documents, both are already there. Rizky replaces one and saves: the photo on the store page doesn't change.
@@ -348,7 +351,7 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 - Three buttons: **Call**, **WhatsApp** and **Log contact**.
 - Call and WhatsApp open the phone's own app with the number shown on the computer page: the owner's login phone. WhatsApp opens without a prepared message.
 - **Calling or messaging records nothing.** The BD logs the contact by hand, so only real contacts are recorded. Log contact is a bottom sheet with method and note; at least one is needed.
-- Logging a contact doesn't remove the booking. It leaves the list when the store answers. If the store has already answered when the BD saves the log, a message says so and nothing is recorded.
+- Logging a contact doesn't remove the booking. It leaves the list when the store answers. If the booking no longer needs a follow-up when the BD saves the log (the store answered, or the customer cancelled), a message says so and nothing is recorded.
 
 **Notices**
 - One card per notice, newest first: type, store, detail, who, time, and the same buttons as on the computer, except lifting a code-lookup pause (FR-493). Price rises over 20% stay red.
@@ -363,7 +366,7 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 - **AC45** A booking has waited 13 hours: it shows in Follow-ups, longest wait first. When the store answers, it's gone after a refresh and the tab number goes down.
 - **AC46** Call opens the phone app and WhatsApp opens a chat, both with the right number, the owner's login phone. "Last contact" doesn't change until Rizky logs it.
 - **AC47** Rizky logs "WhatsApp" without a note: it saves, the card shows the method and time, and the booking stays in the list. With both empty, Save can't be tapped.
-- **AC48** The store answers while Rizky is on the phone with them. Rizky saves the log: a message says the store has already answered.
+- **AC48** The store answers, or the customer cancels, while Rizky is on the phone. Rizky saves the log: a message says this booking no longer needs a follow-up, and nothing is recorded.
 - **AC49** Every notice type (list in the appendix) shows its text without being cut off, and its button opens the right service or store on the phone.
 - **AC50** After reading a notice, the number on the tab goes down.
 - **AC51** For the same period, every figure and store on the phone matches the computer.
@@ -432,6 +435,8 @@ Ops do both on the computer. Today, if a KTP photo is blurry, the BD isn't told.
 | 3 | Merchant documents can be saved incomplete | FR-496 |
 | 4 | Store photos from New store are filled in in the merchant documents | FR-496 |
 | 5 | Documents can be sent back with a reason | FR-520 |
+| 6 | "At least one service" is done only when a service is live | FR-494 |
+| 7 | Ops can verify while licences are missing, but not while store photos are missing | FR-494 |
 
 The filter **Waiting for verification** is on the computer only.
 
@@ -497,7 +502,7 @@ Only new texts are listed. Everything else reuses the V1.6.0 texts.
 | Photo uploading | Mengunggah… | Uploading… | 上传中… |
 | Photo failed | Gagal diunggah | Upload failed | 上传失败 |
 | Logged out with a form open | Sesi kamu berakhir. Perubahan yang belum disimpan hilang. | You were logged out. Unsaved changes were lost. | 登录已过期，未保存的修改已丢失。 |
-| Delete reminder | Pastikan foto dokumennya jelas, lalu hapus foto KTP dan dokumen lain dari HP kamu. | Make sure the document photos are clear, then delete the KTP and other document photos from your phone. | 请确认证件照片清晰，然后从手机中删除 KTP 和其他证件的照片。 |
+| Delete reminder, after saving | Berhasil disimpan. Foto di HP kamu sudah bisa dihapus. | Saved. You can now delete the photos from your phone. | 已保存成功，可删除手机上的照片。 |
 | Password warning | Catat kata sandi ini. Setelah kamu keluar dari halaman ini atau memuat ulang, kata sandi tidak ditampilkan lagi. | Write this password down. It won't be shown again after you leave or refresh this page. | 请记下密码。离开或刷新此页后不再显示。 |
 | Store created, details lost | Toko sudah dibuat. Pakai Reset kata sandi untuk membuat kata sandi baru. | The store was created. Use Reset password to set a new password. | 门店已创建。请用「重置密码」设置新密码。 |
 | Copy button / copied | Salin / Tersalin | Copy / Copied | 复制 / 已复制 |
@@ -506,7 +511,7 @@ Only new texts are listed. Everything else reuses the V1.6.0 texts.
 | Documents row, missing | Belum ada: {item} | Missing: {items} | 缺少：{items} |
 | Documents row, complete | Lengkap, menunggu TailTopia | Complete, waiting for TailTopia | 资料齐全，等待 TailTopia 核验 |
 | Follow-ups, call button | Telepon | Call | 打电话 |
-| Store already answered | Toko sudah membalas. Tidak perlu dicatat lagi. | The store has already answered. No need to log this. | 门店已回复，无需再记录。 |
+| Booking left the list | Reservasi ini tidak perlu ditindaklanjuti lagi. | This booking no longer needs a follow-up. | 这条预约已不需要跟进。 |
 | Already created | Sudah tersimpan sebelumnya. Cek lagi, lalu ubah di sini kalau perlu. | This was already saved. Check it and make changes here if needed. | 之前已经保存成功。请检查，需要修改就在这里改。 |
 | Store without a responsible BD | Toko ini belum punya BD. Tetapkan BD dulu di komputer. | This store has no responsible BD yet. Assign one on a computer first. | 这家门店还没有负责 BD，请先在电脑上分配。 |
 | Rows that need pet-service details first | Isi info layanan hewan dulu | Fill in pet-service details first | 请先填写宠物服务信息 |
@@ -516,7 +521,7 @@ Only new texts are listed. Everything else reuses the V1.6.0 texts.
 | Send back, under the reason | BD bisa melihat alasan ini · {n} / 200 | The BD sees this reason · {n} / 200 | BD 能看到这个原因 · {n} / 200 |
 | Notice type | Dokumen dikembalikan | Documents sent back | 资料被退回 |
 | Store list filter | Menunggu verifikasi | Waiting for verification | 待核验 |
-| Missing items | Bentuk usaha · nama di KTP · nama perusahaan · NIK · foto KTP · surat kuasa · foto toko · rekening pembayaran · izin | entity type · KTP name · company name · NIK · KTP photo · power of attorney · store photos · payout account · licences | 主体类型 · KTP 姓名 · 公司名 · NIK · KTP 照片 · 委托书 · 门店照片 · 收款账户 · 证照 |
+| Missing items | Bentuk usaha · nama di KTP · nama perusahaan · NIK · foto KTP · surat kuasa · foto toko · rekening pembayaran | entity type · KTP name · company name · NIK · KTP photo · power of attorney · store photos · payout account | 主体类型 · KTP 姓名 · 公司名 · NIK · KTP 照片 · 委托书 · 门店照片 · 收款账户 |
 | Store search, no match | Toko tidak ditemukan | No stores found | 没有找到门店 |
 | Store search, no match, text | Coba nama toko, kode undangan, atau 4 digit terakhir nomor HP. | Try the store name, invite code or last 4 digits of the phone number. | 试试店名、邀请码或手机号后四位。 |
 | No services yet | Belum ada layanan | No services yet | 还没有服务 |
@@ -528,8 +533,8 @@ Only new texts are listed. Everything else reuses the V1.6.0 texts.
 | Licences row, no category chosen yet | Pilih kategori dulu | Choose categories first | 请先选品类 |
 | Password reset, message | Kata sandi sudah direset. | Password reset. | 密码已重置。 |
 | Link place, map button | Peta | Map | 地图 |
-| Private document refused | File terlalu besar. Maks. 10 MB, format JPG, PNG, WebP, atau PDF. | File too large. Max 10 MB, JPG, PNG, WebP or PDF. | 文件过大。每个不超过 10 MB，格式为 JPG、PNG、WebP 或 PDF。 |
-| Delete reminder, title | Hapus foto dokumen dari HP | Delete document photos from your phone | 从手机删除证件照片 |
+| Private document refused | File tidak bisa diunggah. Maks. 10 MB, format JPG, PNG, WebP, atau PDF. | This file can't be uploaded. Max 10 MB, JPG, PNG, WebP or PDF. | 文件无法上传。每个不超过 10 MB，格式为 JPG、PNG、WebP 或 PDF。 |
+| Verification window, licences line | Izin yang diserahkan sudah benar | The licences handed in are correct | 已交的证照核对无误 |
 | Service form, no linked place, title | Hubungkan lokasi dulu | Link a place first | 请先关联场所 |
 | Performance by store, no activity | Tidak aktif | Not active | 不活跃 |
 
@@ -543,7 +548,7 @@ Only new texts are listed. Everything else reuses the V1.6.0 texts.
 - Step 7 and the notice table: ops can send documents back. The reason is in Notices and on the store page.
 - Step 7, for ops: check the filter **Waiting for verification** every day.
 - "The team lead's account": the team lead can also use a phone, except for the tasks that stay on the computer.
-- Add: check that KTP and document photos are clear, then delete them from the phone, also from the trash and any cloud backup.
+- Add: check that KTP and document photos are clear and saved, then delete them from the phone, also from the trash and any cloud backup.
 - Add: use Merchant Ops only on your own phone, and let the owner use the Store Portal on theirs.
 - Fix: step 9 says to check Follow-ups once a day, section 4 says at least twice.
 - Add: how to put a Merchant Ops shortcut on the phone's home screen.
@@ -565,7 +570,7 @@ Only new texts are listed. Everything else reuses the V1.6.0 texts.
 **Backend changes** (`petgo-backend`)
 - **Send back:** verification has only the action `VERIFY` and the states verified / not verified, with a database check. Add the action, the reason, who and when.
 - **New notice type:** the notice types also have a database check. Rebuild it with all existing types plus the new one, and put the type in the "Stores & licences" group.
-- **Missing items:** today the list comes back only when ops tap Mark documents verified, and a BD is refused. The row and the filter need it too, with store photos, the signed tick and licences added.
+- **Missing items:** today the list comes back only when ops tap Mark documents verified, and a BD is refused. The row and the filter need it too, with store photos and the signed tick added. Licences stay out, as today.
 - **What counts as a change after sending back:** the existing check for changed fields leaves out store photos. Here they count.
 - **"Signed" tick:** the backend stores only the scan of the power of attorney. Add the tick, or it is lost when an incomplete form is opened again.
 - **Two people editing:** store details and services have a version number, merchant documents and the payout account don't. Add one, and refuse a save based on an old version. Check place info too.
@@ -591,7 +596,6 @@ Only new texts are listed. Everything else reuses the V1.6.0 texts.
 7. When is a notice marked as read on the computer?
 8. On the computer, is there a button to put a delisted service back on sale?
 9. On the computer, when does the "link a place" message show, and can a place be created without setting the pin?
-10. Which service statuses count for "At least one service"?
 
 **Lists for testing**
 - **Ops-only pages:** store registrations, rebate rates, rebate ledger, payouts, platform settings, ops accounts and permissions, transferring stores, audit log. On a store page: verify documents, send documents back, commission and contract, pause orders, stop cooperation, lift a code-lookup pause.
@@ -613,5 +617,6 @@ Section numbers and question numbers in older rows are those of that day's versi
 | 2026-12-28 | Albar | From the UI checklist: Link place and Skip for now wait until the store photos are uploaded or removed (FR-494, AC18). A removed photo is added later in the merchant documents. |
 | 2026-12-28 | Albar | From the UI structure draft: 15 new texts added to §10 in three languages (empty states, page titles, messages). Three rules added: section order on the store page, licences row before categories are chosen, the pin must be moved before creating a place (FR-494, FR-495, AC16, AC28, Q7). |
 | 2026-12-29 | Albar | From the UI visual draft: how store cards and the checklist show status (FR-494), a Map button in the top bar and full names on the check page (FR-495), a rule for contrast and tap areas (§6). Checked against the test site with a BD account: the licences row is already done when no licence is needed. Two parts of the store page were missing here and are added: Edit store, and the lists of stock orders and linked users (FR-494, AC53, AC54). A store photo removed after creating is added later in Edit store, not in the merchant documents. |
-| 2026-12-30 | Hex / Claude | Logic review. New: the team lead can use a phone, documents can be sent back with a reason and ops get a filter for stores waiting for verification (FR-520). Merchant documents can be saved incomplete, and photos are saved with the form. Store photos are copied from New store. Pet-service details come before payout account, documents and services. The missing list now covers store photos, payout account and licences. Coordinates can be typed when the map can't load. Follow-ups uses the owner's login phone and shows no pet. The questions for Hex are closed. Checked against `dev_1.6.2`. Added AC55 to AC75; AC2, AC4, AC16, AC21, AC27, AC29, AC30, AC37 and AC46 changed. |
+| 2026-12-30 | Hex / Claude | Logic review. New: the team lead can use a phone, documents can be sent back with a reason and ops get a filter for stores waiting for verification (FR-520). Merchant documents can be saved incomplete, and photos are saved with the form. Store photos are copied from New store. Pet-service details come before payout account, documents and services. The missing list now covers store photos. Coordinates can be typed when the map can't load. Follow-ups uses the owner's login phone and shows no pet. The questions for Hex are closed. Checked against `dev_1.6.2`. Added AC55 to AC75; AC2, AC4, AC16, AC21, AC27, AC29, AC30, AC37 and AC46 changed. |
 | 2026-12-30 | Claude | Second independent review: trying again after a change, two people editing documents, what counts as a change after sending back, licence conditions, pin wording and missing backend changes. Added AC75. |
+| 2026-12-30 | Hex / Claude | Missing licences don't stop verification. "At least one service" needs a live service. The delete reminder shows only after saving. Three messages reworded. Added AC76 and AC77; AC38 and AC48 changed. |
