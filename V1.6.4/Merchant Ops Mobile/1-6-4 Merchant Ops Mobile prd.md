@@ -1,6 +1,6 @@
 ---
 title: "Merchant Ops on Mobile"
-status: draft
+status: final
 created: 2026-12-28
 updated: 2026-12-30
 ---
@@ -12,7 +12,7 @@ updated: 2026-12-30
 - **What this is:** Merchant Ops (`mops.tailtopia.id/ops`) gets a phone layout for BDs and the BD team lead, so a store visit can be finished without a laptop. All BD pages are included. A few things change on the computer too, above all: ops can send merchant documents back with a reason, and incomplete documents can be saved. §8 lists them all.
 - **Who it is for:** product (Albar, Hex), merchant platform and backend developers, design, QA, ops, the BD team lead.
 - **Release:** V1.6.4. Merchant platform and backend. No App change and no main admin change.
-- **UI design:** `ui-merchant-ops-mobile-1-6-4-integrated-v1.html` in the same folder, drawn before the changes of 2026-12-30. It is updated after this PRD is final.
+- **UI design:** `ui-merchant-ops-mobile-1-6-4-integrated-v1.html` in the same folder, drawn before the changes of 2026-12-30. It is being updated to match this PRD.
 - **Written by:** Albar (first draft, 2026-12-28); logic reviewed and changed with Hex on 2026-12-30.
 - **Baseline:** the final V1.6.0 merchant PRD and UI, the BD handbook (App 1.6.0 version), and the backend on `origin/dev_1.6.2` `b5b9e7108` (2026-12-30). **The merchant platform code** (`tailtopia-merchant`) **hasn't been checked by product.** Facts about it come from the V1.6.0 development notes, so developers re-check them on the 1.6.4 base branch.
 - **Numbering:** FR-493 to FR-498, FR-520, AC1 to AC77.
@@ -620,3 +620,4 @@ Section numbers and question numbers in older rows are those of that day's versi
 | 2026-12-30 | Hex / Claude | Logic review. New: the team lead can use a phone, documents can be sent back with a reason and ops get a filter for stores waiting for verification (FR-520). Merchant documents can be saved incomplete, and photos are saved with the form. Store photos are copied from New store. Pet-service details come before payout account, documents and services. The missing list now covers store photos. Coordinates can be typed when the map can't load. Follow-ups uses the owner's login phone and shows no pet. The questions for Hex are closed. Checked against `dev_1.6.2`. Added AC55 to AC75; AC2, AC4, AC16, AC21, AC27, AC29, AC30, AC37 and AC46 changed. |
 | 2026-12-30 | Claude | Second independent review: trying again after a change, two people editing documents, what counts as a change after sending back, licence conditions, pin wording and missing backend changes. Added AC75. |
 | 2026-12-30 | Hex / Claude | Missing licences don't stop verification. "At least one service" needs a live service. The delete reminder shows only after saving. Three messages reworded. Added AC76 and AC77; AC38 and AC48 changed. |
+| 2026-12-30 | Hex | Final. The UI draft is updated next. |
