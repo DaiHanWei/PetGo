@@ -14,13 +14,13 @@ updated: 2026-12-30
   2. A new map screen, with address search, lets the buyer mark their address.
   3. Web checkout stops an order to a three-city address without a pin, with a direct way to add one. If the map can't load, the buyer can still order with Reguler.
   4. Web checkout asks Lalamove for a live Sameday price when the address has a pin.
-- **Who it is for:** product (Albar, Hex), backend and web developers, design, QA, ops.
-- **Release:** V1.6.4 (date not set). Web store and backend. No App change and no admin change.
+- **Who it is for:** product (Albar, Hex), backend, web and App developers, design, QA, ops.
+- **Release:** V1.6.4 (date not set). Web store and backend, plus one line of text in the App address form (FR-499). No admin change.
 - **UI design:** visual draft, `ui-web-1-6-4-web-address-pin-integrated-v1.html` in the same folder. Updated on 2026-12-30 to match this PRD.
 - **Source:** Hex's handoff "Web store address map pin (V1.6.4)" (2026-12-23). Albar decided the open points on 2026-12-28; Hex reviewed the logic on 2026-12-30.
 - **Decisions:** Hex's answers of 2026-12-30 are in §9 and written into the rules.
 - **Code baseline:** `petgo-platform` `origin/dev_1.6.2` (`b5b9e7108`, 2026-12-30), with the pin and live-price work merged. Production numbers are from 2026-12-23. Developers re-check on the 1.6.4 base branch.
-- **Numbering:** FR-499 to FR-503, AC1 to AC73. AC56 to AC73 were added later, so they aren't in order inside the sections.
+- **Numbering:** FR-499 to FR-503, AC1 to AC74. AC56 to AC74 were added later, so they aren't in order inside the sections.
 - **Markers:** `[DEV]` = dev to confirm.
 
 ## 1. Why
@@ -105,11 +105,13 @@ The field **Lokasi di peta** (Location on map) is the last field of the address 
 | Chosen district | Field |
 |---|---|
 | Three cities | Required, marked `*`, with the helper text "Biar kurir bisa langsung nemuin alamatmu" (So the courier can find you easily) |
-| Other areas, or no district chosen yet | "(Opsional)" (Optional), with the same helper text: marking is recommended, not required. The address can be saved without a pin. App 1.6.2 shows the helper text only for the three cities |
+| Other areas, or no district chosen yet | "(Opsional)" (Optional), with the same helper text: marking is recommended, not required. The address can be saved without a pin. |
 
 The field is always visible, so the form doesn't jump when a district is chosen.
 
 In the full form (account pages and cart, and editing at checkout), the five fields that are already required also get `*`: recipient name, phone, area, postcode and full address. Today only the short checkout form shows it. What is required doesn't change.
+
+**In the App:** the address form also shows this helper text for other areas and before a district is chosen. App 1.6.2 shows it only for the three cities. The text, its style and its place under the field are the existing ones, and an error or "area changed" text still replaces it. Nothing else in the App changes, so there is no separate App design.
 
 **What the field shows**
 
@@ -150,6 +152,7 @@ In the full form (account pages and cart, and editing at checkout), the five fie
 - **AC9** Edit the phone number of an old Jakarta address without a pin → it can't be saved until a pin is added.
 - **AC10** Add an address with a pin on the web, then open it in App 1.6.2 → it shows as marked, and App checkout doesn't ask for a pin.
 - **AC73** Open the full address form → recipient name, phone, area, postcode and full address are marked `*`; saving with one of them empty is blocked as today.
+- **AC74** App 1.6.4: add a Bandung address → the field says "(Opsional)" with the helper text under it, and the address can be saved without a pin.
 
 ### FR-500: Web map screen
 
@@ -570,4 +573,4 @@ The web store is in Indonesian and English. "App" = the same text as the V1.6.2 
 | 2026-12-30 | Hex | Final. The UI draft is updated next. |
 | 2026-12-30 | Claude | Details set while updating the UI draft: how long the search message stays (FR-500), and the look of the pin notice during a map failure (FR-501). No rule changed. |
 | 2026-12-30 | Hex | Required fields of the full address form get `*`, like the short checkout form (FR-499, AC73). |
-| 2026-12-30 | Hex | The helper text also shows outside the three cities; the pin stays optional there (FR-499, AC4). |
+| 2026-12-30 | Hex | The helper text also shows outside the three cities; the pin stays optional there. The App gets the same text in this release (FR-499, AC4, AC74). |
