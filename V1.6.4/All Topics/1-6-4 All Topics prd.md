@@ -1,8 +1,8 @@
 ---
 title: "All Topics"
-status: in review
+status: final
 created: 2026-12-24
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # PRD: TailTopia Pet App — All Topics (V1.6.4)
@@ -488,3 +488,4 @@ Real users only; internal and virtual accounts left out.
 | 2026-12-24 | Albar | First draft. |
 | 2026-12-29 | Hex | New goal: understand, look, join, create. Page changed to cards and tags; Join and Create added (FR-514); post count always shown; photos picked ahead to avoid repeats; success measured by people who post with a topic; behavior of old App versions corrected. Approved as final. |
 | 2026-12-29 | Hex | Changes from the UI review. Join on the card is a dashed empty place, and cards show up to 4 photos; the tags are now tiles with a cover, in two columns; the explanation line is replaced by a "＋" and a first-visit hint; topic page without tabs, with a new mixed order by recent popularity (FR-518), also used for the card photos; cards with 1 or 2 photos show the whole photo with a blurred copy around it; its button is now "Ikutan posting"; after publishing the user returns to the topic page; the searched text is filled in; a line says why the publish button is off. |
+| 2026-12-30 | Hex | PRD, App mockup and admin mockup approved as final. |
