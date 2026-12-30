@@ -16,7 +16,7 @@ updated: 2026-12-30
   4. Web checkout asks Lalamove for a live Sameday price when the address has a pin.
 - **Who it is for:** product (Albar, Hex), backend and web developers, design, QA, ops.
 - **Release:** V1.6.4 (date not set). Web store and backend. No App change and no admin change.
-- **UI design:** visual draft, `ui-web-1-6-4-web-address-pin-integrated-v1.html` in the same folder. Drawn before the 2026-12-30 decisions, so it doesn't match this PRD yet. It is updated after this PRD is final.
+- **UI design:** visual draft, `ui-web-1-6-4-web-address-pin-integrated-v1.html` in the same folder. Updated on 2026-12-30 to match this PRD.
 - **Source:** Hex's handoff "Web store address map pin (V1.6.4)" (2026-12-23). Albar decided the open points on 2026-12-28; Hex reviewed the logic on 2026-12-30.
 - **Decisions:** Hex's answers of 2026-12-30 are in §9 and written into the rules.
 - **Code baseline:** `petgo-platform` `origin/dev_1.6.2` (`b5b9e7108`, 2026-12-30), with the pin and live-price work merged. Production numbers are from 2026-12-23. Developers re-check on the 1.6.4 base branch.
@@ -193,7 +193,7 @@ Search only moves the map. The buyer still marks the spot. The App has no search
 | Nothing found | "Alamat nggak ketemu. Coba nama jalan atau tempat di dekatnya, atau geser peta ya" (Address not found. Try a street or place nearby, or move the map) |
 | Search fails, is too slow, or the daily limit is reached | "Pencarian lagi bermasalah. Geser peta untuk cari lokasimu ya" (Search isn't working right now. Move the map to find your location) |
 
-In both cases the map still works and the buyer can mark the spot by hand. A search problem isn't a map failure.
+The message stays until the buyer changes or clears the text in the box. In both cases the map still works and the buyer can mark the spot by hand. A search problem isn't a map failure.
 
 **Setting the pin**
 - Click or tap anywhere on the map, or drag the pin.
@@ -261,7 +261,7 @@ In both cases the map still works and the buyer can mark the spot by hand. A sea
 | | What happens |
 |---|---|
 | Delivery option | Reguler is selected automatically, also on orders at or above the threshold, where Sameday was the default |
-| Pin notice | Stays, with the text "Peta belum bisa dimuat. Kamu tetap bisa pesan dengan Reguler" (The map can't load right now. You can still order with Reguler) and the same button, which tries the map again |
+| Pin notice | Stays, with the text "Peta belum bisa dimuat. Kamu tetap bisa pesan dengan Reguler" (The map can't load right now. You can still order with Reguler) and the same button, which tries the map again. A map icon replaces the drawing, and the button is outlined instead of filled, because marking is now optional |
 | "Buat Pesanan" | Active with Reguler, if nothing else blocks the order (such as the return-policy consent) |
 | Sameday, at or above the threshold | Still in the list. If the buyer selects it, the normal pin notice shows and "Buat Pesanan" is grey, until they mark the address or go back to Reguler |
 | Sameday, small order | Not shown, because there is no live price without a pin |
@@ -565,3 +565,4 @@ The web store is in Indonesian and English. "App" = the same text as the V1.6.2 
 | 2026-12-30 | Hex / Claude | Logic review: Reguler allowed when the map can't load (H2, H3), "use my location" removed (H4), address search added (H5), Q1 to Q5 closed. §4 checked against `dev_1.6.2`. Google cost and AC56 to AC65 added; AC16 to AC18, AC20, AC32, AC33 and AC54 rewritten. |
 | 2026-12-30 | Claude | Independent review: map-failure cases completed (pinned address, switching address, heavy items without a Reguler price), notice order now includes areas we don't deliver to, saving states added, code facts corrected. Added AC66 to AC72. |
 | 2026-12-30 | Hex | Final. The UI draft is updated next. |
+| 2026-12-30 | Claude | Details set while updating the UI draft: how long the search message stays (FR-500), and the look of the pin notice during a map failure (FR-501). No rule changed. |
