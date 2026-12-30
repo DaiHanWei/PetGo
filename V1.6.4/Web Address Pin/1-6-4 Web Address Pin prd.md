@@ -506,7 +506,7 @@ The web store is in Indonesian and English. "App" = the same text as the V1.6.2 
 | Map can't load, help (already pinned) | Coba lagi atau matikan pemblokir iklan. Lokasi yang sudah kamu tandai tetap tersimpan | Try again or turn off your ad blocker. The location you marked is kept | New |
 | Map can't load, first button | Coba lagi | Try again | Existing |
 | Map can't load, second button | Lanjut tanpa lokasi | Continue without location | New |
-| Map can't load, second button (already pinned) | Kembali | Back | Existing |
+| Map can't load, second button (already pinned) | Kembali | Back | New |
 | Field during a map failure | Peta belum bisa dimuat. Alamat tetap bisa disimpan | The map can't load right now. You can still save the address | New |
 | Pin notice during a map failure | Peta belum bisa dimuat. Kamu tetap bisa pesan dengan Reguler | The map can't load right now. You can still order with Reguler | New |
 | Pin notice | Tandai lokasi alamat ini dulu ya, biar kurir bisa nemuin kamu | Mark this address on the map first so the courier can find you | App |
