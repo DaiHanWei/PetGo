@@ -9,13 +9,13 @@ updated: 2026-12-30
 
 ## 0. About this document
 
-- **What this is:** Merchant Ops (`mops.tailtopia.id/ops`) gets a phone layout for BDs and the BD team lead, so a store visit can be finished without a laptop. All BD pages are included. On the computer, three things change too: ops can send merchant documents back with a reason, a store list filter shows what is waiting for verification, and incomplete documents can be saved.
+- **What this is:** Merchant Ops (`mops.tailtopia.id/ops`) gets a phone layout for BDs and the BD team lead, so a store visit can be finished without a laptop. All BD pages are included. A few things change on the computer too, above all: ops can send merchant documents back with a reason, and incomplete documents can be saved. §8 lists them all.
 - **Who it is for:** product (Albar, Hex), merchant platform and backend developers, design, QA, ops, the BD team lead.
 - **Release:** V1.6.4. Merchant platform and backend. No App change and no main admin change.
 - **UI design:** `ui-merchant-ops-mobile-1-6-4-integrated-v1.html` in the same folder, drawn before the changes of 2026-12-30. It is updated after this PRD is final.
 - **Written by:** Albar (first draft, 2026-12-28); logic reviewed and changed with Hex on 2026-12-30.
 - **Baseline:** the final V1.6.0 merchant PRD and UI, the BD handbook (App 1.6.0 version), and the backend on `origin/dev_1.6.2` `b5b9e7108` (2026-12-30). **The merchant platform code** (`tailtopia-merchant`) **hasn't been checked by product.** Facts about it come from the V1.6.0 development notes, so developers re-check them on the 1.6.4 base branch.
-- **Numbering:** FR-493 to FR-498, FR-520, AC1 to AC74.
+- **Numbering:** FR-493 to FR-498, FR-520, AC1 to AC75.
 - **Markers:** `[DEV]` = developer to confirm. `[DESIGN]` = decided in the UI design.
 
 ## 1. Why
@@ -100,7 +100,7 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 | New store | One page: name, contact (optional), shipping address, login phone, first password, storefront and inside photos (optional, up to 5 MB each) |
 | After creating | The store page shows the login phone, first password and invite code. After leaving or refreshing, **the password can't be seen again**. The link place window opens on top of this page |
 | Store page | Two tabs: Store info and Services. Each section has its own edit form and saves on its own. **Basic info** opens **Edit store**: name, contact, shipping address and store photos. At the bottom are two lists: stock orders and linked users |
-| Order of filling in | The store's pet-service record is created when **Pet-service details** (categories, opening hours, store phone) is saved for the first time. Before that, the payout account, merchant documents and services can't be saved. Linking a place is possible `[DEV]` |
+| Order of filling in | The store's pet-service record is created when **Pet-service details** (categories, opening hours, store phone) is saved for the first time. Before that, the payout account, merchant documents and services can't be saved. Linking a place is possible |
 | Setup checklist | Linked place · at least one service · payout account · documents verified · licences for the signed categories · owner's phone has notifications on. Shown until setup is complete |
 | Merchant documents | Owner and company details, KTP, at least 2 shop photos (storefront and inside), power of attorney, licences. When ops verify, the system refuses if one of these is missing: entity type, KTP name, company name (companies), NIK, KTP photo, power of attorney, account holder name. It doesn't check store photos or licences. The BD only sees "Not verified", and ops can't send documents back. The form is saved as a whole and refuses to save while something required is missing `[DEV]` |
 | Photos | JPG, PNG or WebP, up to 10 MB each. Private documents can also be PDF. Anything else is refused with a message |
@@ -152,7 +152,7 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 - If two people edit the same store and the other one saved first, saving shows the existing message that the information was changed by someone else. What the BD typed stays readable until they tap **Refresh** `[DEV]`.
 - If a check fails, the page moves to the first field with a problem.
 - **Photos come first in every form that has them.** Opening the camera can make a phone with little memory reload the page. Taking photos before typing means little is lost.
-- **Saving fails** (no signal, server error): everything typed and every uploaded photo stays on the page, with a message and **Try again**. Trying again never creates a second store, place or service, also when the BD changed something before trying again `[DEV]`.
+- **Saving fails** (no signal, server error): everything typed and every uploaded photo stays on the page, with a message and **Try again**. Trying again never creates a second store, place or service, also when the BD changed something before trying again. In that case, if the first try had reached the server, the page opens the item that was already created, with a message, and the BD makes the change there `[DEV]`.
 - **Leaving with unsaved changes** (back arrow or browser Back): a warning, with **Stay** and **Leave**. If the BD closes the browser itself, a warning can't be guaranteed.
 - **No draft is kept.** Nothing the BD types is stored on the phone, because forms contain NIK and account numbers. If the page reloads or is closed, unsaved text is lost.
 
@@ -179,7 +179,8 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 - **AC56** The team lead creates a store without choosing a responsible BD: it can't be saved. After choosing Rizky, the store is created and Rizky sees it in their list.
 - **AC57** The team lead opens Performance on a phone: one card per BD, no export. Tapping Rizky opens the same figures Rizky sees.
 - **AC58** On a phone, the team lead sees no button to verify, send back, transfer, pause orders, stop cooperation, change commission or contract, or lift a pause.
-- **AC59** Rizky and the team lead edit the same store, and the team lead saves first: Rizky's save shows the message, and nothing the team lead saved is overwritten.
+- **AC59** Rizky and the team lead edit the same store, and the team lead saves first: Rizky's save shows the message, and nothing the team lead saved is overwritten. The same is true for merchant documents and the payout account.
+- **AC75** Rizky saves a new service, the answer is lost, Rizky changes a price and taps Try again: there is one service. It opens with the first price, and Rizky can change it.
 
 ### FR-494: Store list, new store and store page
 
@@ -202,7 +203,7 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 
 **Store page**
 - The setup checklist is at the top until setup is complete, with the number done (for example 3 / 6). If a finished row becomes undone later, for example after documents are sent back, the checklist shows again.
-- **Pet-service details come first.** Until they are saved, the payout account, documents, licences and services rows can't be started: tapping them opens Pet-service details, and the row says "Fill in pet-service details first" (the licences row says "Choose categories first"). Linking a place works before that. After that, any order works, but services also need a linked place.
+- **Pet-service details come first.** Until they are saved, the payout account, documents, licences and services rows can't be started: tapping them opens Pet-service details, and the row says "Fill in pet-service details first" (the licences row says "Choose categories first"). Linking a place works before that, and the Linked place row is done straight away `[DEV]`. After that, any order works, but services also need a linked place.
 - A bar above the rows has six parts, one per row, in the same order. A row is done (tick), still to do (empty ring, with what is missing in bold) or waiting for TailTopia (clock). The bar and the icons show the state by shape, not only by colour `[DESIGN]`.
 
 | Checklist row | Done when | Tapping it opens |
@@ -211,7 +212,7 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 | At least one service | As on the computer `[DEV]` | The Services tab |
 | Payout account | It is saved | The payout account form |
 | Merchant documents verified | Ops have verified them | The merchant documents |
-| Licences for signed categories | Every licence the categories need is in. NIB counts when its number is filled in, the vet licences when the scan is uploaded. None needed counts as done, as today. While no category is chosen, it isn't done and shows "Choose categories first" | The licences part of the merchant documents |
+| Licences for signed categories | Every licence the categories need is in. NIB counts when its number is filled in. The three vet licences each need number and scan, and SIP-DRH also its expiry date. An expired SIP-DRH isn't done. None needed counts as done, as today. While no category is chosen, it isn't done and shows "Choose categories first" | The licences part of the merchant documents |
 | Owner's phone has notifications on | The owner turned them on | Nothing. It is done on the owner's phone |
 
 - **The documents row says what is still to do**, on the phone and on the computer. Before, it only said "Not verified".
@@ -246,7 +247,7 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 - **AC53** Rizky changes a store's contact and adds a storefront photo in Edit store: both show on the store page. The login phone can't be changed there.
 - **AC54** For the same store, the phone shows the same stock orders and linked users as the computer. An empty list shows its empty message.
 - **AC60** Pet-service details aren't saved yet. Rizky taps the payout account row: Pet-service details opens. After saving it, the payout account row opens its own form.
-- **AC61** Rizky links a place before saving pet-service details, then saves them: Linked place is done.
+- **AC61** Rizky links a place before saving pet-service details: back on the store page, Linked place is done. It stays done after the details are saved.
 - **AC62** The documents are complete but there is no payout account: the documents row names the payout account and doesn't say "Complete".
 - **AC63** A store has 6 / 6 and the checklist is hidden. Rizky changes the account holder name: the checklist shows again with 5 / 6.
 
@@ -262,7 +263,7 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 - **The store's name and the place's name are right above each other, the same size and always in full**, so a different name stands out. This page is the one exception to stopping long names after two lines. A place without a photo shows a shop icon `[DESIGN]`.
 
 **New place**
-- Name and photos are filled in from the store. The address is empty and the pin isn't set. At least one photo is needed, as on the computer.
+- Name and photos are filled in from the store. The address is empty. The pin waits at the map's starting point and counts as not set until the BD taps Use my location, drags it, or taps a spot on the map. At least one photo is needed, as on the computer.
 - The pin is set in two ways that work together: **Use my location** puts it where the phone is, and the BD drags it to the shop door. A note under the button says to use it only at the shop.
 - The browser asks for location permission. The page saves only the pin, not where the BD is.
 - **"Map can't load"** means the map provider isn't set up, or the map pictures don't arrive. The map is then replaced by a message with **Try again**, and by two fields for latitude and longitude, as on the computer `[DEV]`.
@@ -296,7 +297,8 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 - Pet-service details, payout account and merchant documents each open as their own page, with the same fields and checks as on the computer.
 - Payout account shows the KTP name next to the account holder name, and the notice that the store will see the change.
 - **Merchant documents can be saved incomplete**, on the phone and on the computer. What is filled in is saved, and the checklist names what is missing. A field that is filled in wrong, such as a NIK with 15 digits, still can't be saved.
-- **Store photos in the merchant documents start with the photos from New store**, on the phone and on the computer. The BD can remove or replace them, and they are saved with the form. It is a one-time copy: later changes in one place don't change the other. A photo that can't be copied is left out, and the BD adds it by hand.
+- **SIP-DRH** (the vet practice licence) is saved only with its expiry date, as today. Without the date, the form asks for it.
+- **Store photos in the merchant documents start with the photos from New store**, on the phone and on the computer. They are filled in when the form opens and no merchant documents were ever saved for the store, using the store's photos at that moment. The BD can remove or replace them, and they are saved with the form. It is a one-time copy: later changes in one place don't change the other. A photo that can't be copied is left out, and the BD adds it by hand.
 - Merchant documents shows only the licences needed for the store's categories. NIK shows the last four digits after saving. The KTP thumbnail is blurred, and **View** opens it full screen.
 
 **Adding photos**
@@ -349,7 +351,7 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 - Logging a contact doesn't remove the booking. It leaves the list when the store answers. If the store has already answered when the BD saves the log, a message says so and nothing is recorded.
 
 **Notices**
-- One card per notice, newest first: type, store, detail, who, time, and the same buttons as on the computer. Price rises over 20% stay red.
+- One card per notice, newest first: type, store, detail, who, time, and the same buttons as on the computer, except lifting a code-lookup pause (FR-493). Price rises over 20% stay red.
 - The five filters are in one row that scrolls sideways.
 - A notice is marked as read in the same way as on the computer `[DEV]`.
 
@@ -375,13 +377,14 @@ Ops do both on the computer. Today, if a KTP photo is blurry, the BD isn't told.
 - In the merchant documents, next to **Mark documents verified**, ops have **Send back**. It needs the same permission, "Verify merchant documents". A BD never sees it.
 - A window asks for the reason: required, up to 200 characters. The window says that the BD will see it.
 - It works for a store that isn't verified and for one that is. A verified store goes back to "Not verified": live services stay live, new services wait, as after any change to verified documents.
+- When ops send back a verified store, the existing message "Back to not verified. … changed the …" doesn't show, because no BD changed anything.
 - Sending back again replaces the reason. The store owner sees neither the reason nor the notice.
 - The system records who sent it back, when, and the reason.
 
 **What the BD sees**
 - A new notice, **Documents sent back**, with the store, the reason, who and when. It is under the filter "Stores & licences", and its button opens the store. As with the other notices, the responsible BD gets it, and accounts that see all notices see it too.
 - The documents row on the store page and the top of the merchant documents form show the reason, on the phone and on the computer.
-- The reason disappears when the BD saves a change to the merchant documents or the payout account. The row then shows what is missing, or "Complete, waiting for TailTopia". Saving without a change doesn't remove it.
+- The reason disappears when the BD saves a change to the merchant documents or the payout account. The row then shows what is missing, or "Complete, waiting for TailTopia". New store photos count as a change. Saving without a change doesn't remove it. The full reason stays readable in Notices. If ops verify the store without a change, the reason disappears too.
 
 **Waiting for verification**
 - On the computer, the store list gets a filter **Waiting for verification**, for accounts that can verify documents.
@@ -450,9 +453,9 @@ The filter **Waiting for verification** is on the computer only.
 
 - **Pet-service switch:** Merchant Ops has a switch for the pet-service pages (`MERCHANT_PETSERVICE_ENABLED`), off by default. While it is off, BDs can't log in, and Notices, Follow-ups and Performance don't exist.
 - **Map provider:** set it up for production. Without it, positions are typed or come from Use my location.
-- **Accounts:** a BD account for each BD. The team lead's ops account needs "Manage pet-service stores", "Manage stores" (to create stores), "View pet-service stores (all)", "View price-change notices (all)" and "View BD performance (all)".
+- **Accounts:** a BD account for each BD. The team lead's ops account needs "Manage pet-service stores", "Manage stores" (to create stores), "View stores" (for stock orders and linked users) `[DEV]`, "View pet-service stores (all)", "View price-change notices (all)" and "View BD performance (all)".
 - **Verification:** "Verify merchant documents" belongs to no role by default. Give it to the people who verify; they also get Send back and the filter.
-- **Stores without a responsible BD** (for example from the online registration) don't show for any BD. Someone with "Manage BDs and store assignment" assigns them on the computer.
+- **Stores without a responsible BD** (for example from the online registration) don't show for any BD. Someone with "Manage BDs and store assignment" assigns them on the computer. Until then, pet-service details can't be saved for them; on a phone, the team lead sees a message that the store needs a responsible BD first `[DEV]`.
 - **If something goes wrong:** developers can turn the phone layout off, so phones show "please use a computer" again. Computers aren't affected `[DEV]`.
 
 ## 10. Success
@@ -495,7 +498,7 @@ Only new texts are listed. Everything else reuses the V1.6.0 texts.
 | Photo failed | Gagal diunggah | Upload failed | 上传失败 |
 | Logged out with a form open | Sesi kamu berakhir. Perubahan yang belum disimpan hilang. | You were logged out. Unsaved changes were lost. | 登录已过期，未保存的修改已丢失。 |
 | Delete reminder | Pastikan foto dokumennya jelas, lalu hapus foto KTP dan dokumen lain dari HP kamu. | Make sure the document photos are clear, then delete the KTP and other document photos from your phone. | 请确认证件照片清晰，然后从手机中删除 KTP 和其他证件的照片。 |
-| Password warning | Catat kata sandi ini. Setelah kamu keluar dari halaman ini, kata sandi tidak ditampilkan lagi. | Write this password down. It won't be shown again after you leave this page. | 请记下密码。离开此页后不再显示。 |
+| Password warning | Catat kata sandi ini. Setelah kamu keluar dari halaman ini atau memuat ulang, kata sandi tidak ditampilkan lagi. | Write this password down. It won't be shown again after you leave or refresh this page. | 请记下密码。离开或刷新此页后不再显示。 |
 | Store created, details lost | Toko sudah dibuat. Pakai Reset kata sandi untuk membuat kata sandi baru. | The store was created. Use Reset password to set a new password. | 门店已创建。请用「重置密码」设置新密码。 |
 | Copy button / copied | Salin / Tersalin | Copy / Copied | 复制 / 已复制 |
 | Row: pet-service details | Info layanan hewan | Pet-service details | 宠物服务信息 |
@@ -504,6 +507,8 @@ Only new texts are listed. Everything else reuses the V1.6.0 texts.
 | Documents row, complete | Lengkap, menunggu TailTopia | Complete, waiting for TailTopia | 资料齐全，等待 TailTopia 核验 |
 | Follow-ups, call button | Telepon | Call | 打电话 |
 | Store already answered | Toko sudah membalas. Tidak perlu dicatat lagi. | The store has already answered. No need to log this. | 门店已回复，无需再记录。 |
+| Already created | Sudah tersimpan sebelumnya. Cek lagi, lalu ubah di sini kalau perlu. | This was already saved. Check it and make changes here if needed. | 之前已经保存成功。请检查，需要修改就在这里改。 |
+| Store without a responsible BD | Toko ini belum punya BD. Tetapkan BD dulu di komputer. | This store has no responsible BD yet. Assign one on a computer first. | 这家门店还没有负责 BD，请先在电脑上分配。 |
 | Rows that need pet-service details first | Isi info layanan hewan dulu | Fill in pet-service details first | 请先填写宠物服务信息 |
 | Documents row, sent back | Dikembalikan: {alasan} | Sent back: {reason} | 已退回：{原因} |
 | Send back, button | Kembalikan | Send back | 退回 |
@@ -561,11 +566,16 @@ Only new texts are listed. Everything else reuses the V1.6.0 texts.
 - **Send back:** verification has only the action `VERIFY` and the states verified / not verified, with a database check. Add the action, the reason, who and when.
 - **New notice type:** the notice types also have a database check. Rebuild it with all existing types plus the new one, and put the type in the "Stores & licences" group.
 - **Missing items:** today the list comes back only when ops tap Mark documents verified, and a BD is refused. The row and the filter need it too, with store photos, the signed tick and licences added.
+- **What counts as a change after sending back:** the existing check for changed fields leaves out store photos. Here they count.
+- **"Signed" tick:** the backend stores only the scan of the power of attorney. Add the tick, or it is lost when an incomplete form is opened again.
+- **Two people editing:** store details and services have a version number, merchant documents and the payout account don't. Add one, and refuse a save based on an old version. Check place info too.
+- **Linked place before pet-service details:** the place is linked correctly, but there is no call that returns it until the details are saved. Add one.
+- **Filter:** documents are stored encrypted and the store list doesn't read them. Store a separate "complete" mark for the filter.
 - **Follow-ups number:** the list comes in pages of 20 without a total. The tab needs a total.
 - The backend goes live before the merchant platform. The old merchant platform must keep working with it.
 
 **What the backend already does**
-- Creating a place, linking a place, creating a service and saving pet-service details ignore a repeated request for 7 days. The same request key with changed content is refused, so a changed form needs a new key.
+- Creating a place, linking a place, creating a service and saving pet-service details ignore a repeated request for 7 days. The same request key with changed content is refused. Try again must therefore keep the first key: a refusal means the first try worked. A new key would create a second item.
 - Uploads accept JPG, PNG and WebP, plus PDF for private documents, up to 10 MB per file. HEIC is refused and nothing is converted. An upload needs an existing store.
 - Photos from New store, store photos in the merchant documents and place photos are stored separately.
 - Changing the entity type, company name, KTP name, NIK, NPWP, KTP photo, power of attorney, a licence or the account holder name sets a verified store back to "Not verified". Changing store photos doesn't.
@@ -593,6 +603,8 @@ Only new texts are listed. Everything else reuses the V1.6.0 texts.
 
 ## Change log
 
+Section numbers and question numbers in older rows are those of that day's version.
+
 | Date | Who | Change |
 |---|---|---|
 | 2026-12-28 | Albar | First draft, from the coaching session on the handoff's open points. Not yet reviewed by Hex. |
@@ -601,4 +613,5 @@ Only new texts are listed. Everything else reuses the V1.6.0 texts.
 | 2026-12-28 | Albar | From the UI checklist: Link place and Skip for now wait until the store photos are uploaded or removed (FR-494, AC18). A removed photo is added later in the merchant documents. |
 | 2026-12-28 | Albar | From the UI structure draft: 15 new texts added to §10 in three languages (empty states, page titles, messages). Three rules added: section order on the store page, licences row before categories are chosen, the pin must be moved before creating a place (FR-494, FR-495, AC16, AC28, Q7). |
 | 2026-12-29 | Albar | From the UI visual draft: how store cards and the checklist show status (FR-494), a Map button in the top bar and full names on the check page (FR-495), a rule for contrast and tap areas (§6). Checked against the test site with a BD account: the licences row is already done when no licence is needed. Two parts of the store page were missing here and are added: Edit store, and the lists of stock orders and linked users (FR-494, AC53, AC54). A store photo removed after creating is added later in Edit store, not in the merchant documents. |
-| 2026-12-30 | Hex / Claude | Logic review. New: the team lead can use a phone, documents can be sent back with a reason and ops get a filter for stores waiting for verification (FR-520). Merchant documents can be saved incomplete, and photos are saved with the form. Store photos are copied from New store. Pet-service details come before payout account, documents and services. The missing list now covers store photos, payout account and licences. Coordinates can be typed when the map can't load. Follow-ups uses the owner's login phone and shows no pet. The questions for Hex are closed. Checked against `dev_1.6.2`. Added AC55 to AC74; AC2, AC4, AC16, AC21, AC27, AC29, AC30, AC37 and AC46 changed. |
+| 2026-12-30 | Hex / Claude | Logic review. New: the team lead can use a phone, documents can be sent back with a reason and ops get a filter for stores waiting for verification (FR-520). Merchant documents can be saved incomplete, and photos are saved with the form. Store photos are copied from New store. Pet-service details come before payout account, documents and services. The missing list now covers store photos, payout account and licences. Coordinates can be typed when the map can't load. Follow-ups uses the owner's login phone and shows no pet. The questions for Hex are closed. Checked against `dev_1.6.2`. Added AC55 to AC75; AC2, AC4, AC16, AC21, AC27, AC29, AC30, AC37 and AC46 changed. |
+| 2026-12-30 | Claude | Second independent review: trying again after a change, two people editing documents, what counts as a change after sending back, licence conditions, pin wording and missing backend changes. Added AC75. |
