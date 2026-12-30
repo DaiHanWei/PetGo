@@ -15,7 +15,7 @@ updated: 2026-12-30
 - **UI design:** `ui-merchant-ops-mobile-1-6-4-integrated-v1.html` (phone) and `ui-merchant-ops-desktop-1-6-4-integrated-v1.html` (computer) in the same folder. Both are in review.
 - **Written by:** Albar (first draft, 2026-12-28); logic reviewed and changed with Hex on 2026-12-30.
 - **Baseline:** the final V1.6.0 merchant PRD and UI, the BD handbook (App 1.6.0 version), and the backend on `origin/dev_1.6.2` `b5b9e7108` (2026-12-30). **The merchant platform code** (`tailtopia-merchant`) **hasn't been checked by product.** Facts about it come from the V1.6.0 development notes, so developers re-check them on the 1.6.4 base branch.
-- **Numbering:** FR-493 to FR-498, FR-520, AC1 to AC87.
+- **Numbering:** FR-493 to FR-498, FR-520, AC1 to AC93.
 - **Markers:** `[DEV]` = developer to confirm. `[DESIGN]` = decided in the UI design.
 
 ## 1. Why
@@ -150,7 +150,7 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 - Windows and side panels from the computer become a full page (forms) or a bottom sheet (short choices and confirmations) `[DESIGN]`.
 - **Every form and bottom sheet about a store shows that store's name at the top**, so a BD can't enter one owner's KTP or bank account under another store. The Leave warning doesn't repeat it, because the form behind it already shows the name.
 - The main button stays visible at the bottom, also when the keyboard is open.
-- If two people edit the same store and the other one saved first, saving shows the existing message that the information was changed by someone else. What the BD typed stays readable until they tap **Refresh** `[DEV]`. The same check applies when ops send documents back or mark them verified: if the BD saved a change in between, ops refresh first.
+- If two people edit the same store and the other one saved first, saving shows the existing message that the information was changed by someone else. What the BD typed stays readable until they tap **Refresh** `[DEV]`. Refresh loads the latest content and clears what they typed, and the message says so before they tap. The same check applies when ops send documents back or mark them verified: if the BD saved a change in between, ops refresh first.
 - If a check fails, the page moves to the first field with a problem.
 - **Photos come first in every form that has them.** Opening the camera can make a phone with little memory reload the page. Taking photos before typing means little is lost.
 - **Saving fails** (no signal, server error): everything typed and every uploaded photo stays on the page, with a message and **Try again**. Trying again never creates a second store, place or service, also when the BD changed something before trying again. In that case, if the first try had reached the server, the page opens the item that was already created, with a message, and the BD makes the change there `[DEV]`.
@@ -180,7 +180,7 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 - **AC56** The team lead creates a store without choosing a responsible BD: it can't be saved. After choosing Rizky, the store is created and Rizky sees it in their list.
 - **AC57** The team lead opens Performance on a phone: one card per BD, no export. Tapping Rizky opens the same figures Rizky sees.
 - **AC58** On a phone, the team lead sees no button to verify, send back, transfer, pause orders, stop cooperation, change commission or contract, or lift a pause.
-- **AC59** Rizky and the team lead edit the same store, and the team lead saves first: Rizky's save shows the message, and nothing the team lead saved is overwritten. The same is true for merchant documents and the payout account.
+- **AC59** Rizky and the team lead edit the same store, and the team lead saves first: Rizky's save shows the message, and nothing the team lead saved is overwritten. The message says that refreshing clears what Rizky typed. The same is true for merchant documents and the payout account.
 - **AC75** Rizky saves a new service, the answer is lost, Rizky changes a price and taps Try again: there is one service. It opens with the first price, and Rizky can change it.
 
 ### FR-494: Store list, new store and store page
@@ -213,7 +213,7 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 | At least one service | At least one service is live in the App, on the phone and on the computer. Before, any service counted. Until then the row shows the status of the service closest to going live, with the V1.6.0 status texts: "Waiting to go live", then "Awaiting store", then "Returned by store". If every service was delisted, it shows the delisted status | The Services tab |
 | Payout account | It is saved | The payout account form |
 | Merchant documents verified | Ops have verified them | The merchant documents |
-| Licences for signed categories | Every licence the categories need is in. NIB counts when its number is filled in. The three vet licences each need number and scan, and SIP-DRH also its expiry date. An expired SIP-DRH isn't done. None needed counts as done, as today. While no category is chosen, it isn't done and shows "Choose categories first" | The licences part of the merchant documents |
+| Licences for signed categories | Every licence the categories need is in. NIB counts when its number is filled in. The three vet licences each need number and scan, and SIP-DRH also its expiry date. An expired SIP-DRH isn't done. Shortly before and after it expires, the row uses the text of the expiry notice, for example "SIP-DRH expires 8 Jan 2027". None needed counts as done, as today. While no category is chosen, it isn't done and shows "Choose categories first" | The licences part of the merchant documents |
 | Owner's phone has notifications on | The owner turned them on | Nothing. It is done on the owner's phone |
 
 - **The documents row says what is still to do**, on the phone and on the computer. Before, it only said "Not verified".
@@ -262,11 +262,11 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 - The search is already filled with the store name. Results are a list with name and address. The distance shows only when location is on; otherwise it would be measured from central Jakarta.
 - With the search empty and location on, the list shows places within 500 m, as on the computer. The map opens from a **Map** button in the top bar, so the search field is wide enough for the whole store name `[DESIGN]`.
 - A place used by another store can't be chosen and shows which store uses it.
-- Search works without the map and without location.
+- The browser asks for location as soon as the Link place page opens, as on the computer. Search works without the map and without location.
 - If another store links the place first, tapping Link place shows a message and a button back to the search. Nothing is linked.
 - Choosing a place opens a confirm page: name, address, small map, first photo, the sentence that it can't be changed later, and the tickbox "I've checked the name, address and photos. This is the store." **Link place** works only after ticking.
 - **On a small screen, the name, address, map, photo and tickbox are visible without opening anything else** `[DESIGN]`. A wrong link needs a developer to fix. If the map can't load, a short note takes its place.
-- **The store's name and the place's name are right above each other, the same size and always in full**, so a different name stands out. This page is the one exception to stopping long names after two lines. A place without a photo shows a shop icon `[DESIGN]`.
+- **The store's name and the place's name are right above each other, the same size and always in full**, so a different name stands out. A small label above each says which is which: Store, Place. This page is the one exception to stopping long names after two lines. A place without a photo shows a shop icon `[DESIGN]`.
 
 **New place**
 - Name and photos are filled in from the store. The address is empty. The pin waits at the map's starting point and counts as not set until the BD taps Use my location, drags it, or taps a spot on the map. Until then it is grey and no coordinates show, on the phone and on the computer `[DESIGN]`. At least one photo is needed, as on the computer.
@@ -284,7 +284,7 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 - **On the computer, too,** a place can't be created until the BD has set the pin or typed the numbers. V1.6.0 may already work like this; if so, nothing changes there `[DEV]`.
 - After creating the place, the BD goes to the same confirm page.
 - **Edit place info** for a linked place uses the same pin rules. The new position shows in the App after saving.
-- If a linked place was removed, the BD can unlink it and link another one, as on the computer.
+- If a linked place was removed, the BD can unlink it and link another one, as on the computer. After unlinking, live services change to "Waiting to go live". They go live again automatically once a new place is linked, unless something else is missing. The backend already does this; the confirmation text says so on the phone and on the computer (§11).
 
 **Acceptance**
 - **AC24** After creating "Pawsome Grooming Kemang", Rizky opens Link place: the search is already filled in. They clear it with location on, and see places within 500 m.
@@ -297,6 +297,8 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 - **AC64** On a computer with location refused, Create place can't be used until the pin was set.
 - **AC78** Another store links the place while Rizky is on the confirm page: Link place shows the message, and nothing is linked.
 - **AC31** Rizky moves the pin of a linked place: the App shows the new position, and the store's shipping address doesn't change. For a place that was removed, Rizky can unlink it and link another.
+- **AC88** Rizky opens Link place for the first time: the browser asks for location right away. After refusing, searching by name still works.
+- **AC89** Rizky unlinks a removed place: the store's live services say "Waiting to go live". After Rizky links a new place, they are live again without any other step, if nothing else is missing.
 
 ### FR-496: Store details, payout account, documents and photos
 
@@ -309,6 +311,7 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 - **SIP-DRH** (the vet practice licence) is saved only with its expiry date, as today. Without the date, the form asks for it.
 - **Store photos in the merchant documents start with the photos from New store**, on the phone and on the computer. They are filled in when the form opens and no merchant documents were ever saved for the store, using the store's photos at that moment. The BD can remove or replace them, and they are saved with the form. It is a one-time copy: later changes in one place don't change the other. A photo that can't be copied is left out, and the BD adds it by hand.
 - Merchant documents shows only the licences needed for the store's categories. **NIB shows once in the form**: under the licences if a category needs it, otherwise with the owner's details, optional. It is the 13-digit number only, without a scan. NIK shows the last four digits after saving. The KTP thumbnail is blurred, and **View** opens it full screen. A saved power of attorney or licence scan also shows View instead of a file name, on the phone and on the computer.
+- **Changing saved documents:** NIK, NPWP and NIB show only their last four digits. Left as they are, they stay the same; the BD types a number again only to change it, and a line at the top says so. Every other field works as it looks: an emptied field is saved empty, and tapping × removes a photo or file. This is the same on the computer.
 
 **Adding photos**
 - **Add** opens the phone's own choice: take a photo or pick from the gallery. Private documents can also be a PDF file.
@@ -336,12 +339,16 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 - **AC81** Rizky chooses Company: Company name shows. Left empty, the form can be saved, and the documents row names it.
 - **AC39** Rizky changes the holder name or the KTP photo of a verified store: the documents go back to "Not verified", as on the computer, and the row says "Complete, waiting for TailTopia".
 - **AC65** The owner has no power of attorney with them. Rizky saves the KTP photo, NIK and store photos: they are saved, and the row names the power of attorney.
+- **AC90** Merchant documents are saved. Rizky changes only the owner's name and saves: NIK, NPWP and NIB stay the same. Rizky then empties the owner's name and saves: it is empty, and the documents row names it.
+- **AC91** Rizky taps × on the saved KTP photo and saves: the photo is gone, and the documents row names it.
 - **AC66** Rizky created a store with a storefront and an inside photo. In the merchant documents, both are already there. Rizky replaces one and saves: the photo on the store page doesn't change.
 
 ### FR-497: Services
 
 - Services are cards: photo or category icon, name (up to two lines), category, number of variants, price range, who added it, and status. A live service with a waiting change shows both statuses.
 - The form is one page: photos, Service, Rules, Variants. Each variant (1 to 10) is its own block with name, pricing, app price and store price.
+- **Order of service photos:** the first photo has the label Cover. Holding a photo and dragging it changes the order, and whichever photo is first becomes the cover.
+- **Deleting a variant asks first**, with the name of the variant. A variant with nothing filled in is deleted without asking. With only one variant left, the bin doesn't show.
 - **No linked place:** the message "Link this store to a place before adding services" shows with **Link place** as soon as the Services tab or the form opens. The BD never fills in a long form for nothing. If the computer still shows it only after tapping save, that doesn't change `[DEV]`.
 - **Pet-service details missing:** the tab shows "Fill in pet-service details first" with a button to that form, instead of Add service, because no service can be saved yet. A store without a responsible BD shows the message to assign one, without a button.
 - A delisted service opens read-only: who delisted it, when and why, then its content. After delisting, a change that still waited for the store is dropped.
@@ -355,6 +362,8 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 - **AC43** Budi sends a service back with a reason: Rizky sees the full reason, changes the price and resubmits.
 - **AC82** Rizky opens a delisted service: it shows who, when and why, and nothing can be changed.
 - **AC83** The place is linked but pet-service details aren't saved: the Services tab shows the message and no Add service. For a store without a responsible BD, only the Linked place row can be tapped.
+- **AC92** Rizky holds the second service photo and drags it to the front: it gets the label Cover. After saving, the App shows it first.
+- **AC93** Rizky taps the bin on a filled-in variant: Cancel keeps everything, Delete removes it. An empty variant goes without a question. With one variant left, there is no bin.
 - **AC44** Rizky delists a service: the button works only with a reason, and the store sees that reason.
 
 ### FR-498: Follow-ups, Notices and Performance
@@ -363,7 +372,7 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 - One card per booking that has waited more than 12 hours, longest wait first: store, service, submitted time, waiting time in red, last contact.
 - Three buttons: **Call**, **WhatsApp** and **Log contact**.
 - Call and WhatsApp open the phone's own app with the number shown on the computer page: the owner's login phone. WhatsApp opens without a prepared message.
-- **Calling or messaging records nothing.** The BD logs the contact by hand, so only real contacts are recorded. Log contact is a bottom sheet with method and note; at least one is needed.
+- **Calling or messaging records nothing.** The BD logs the contact by hand, so only real contacts are recorded. Log contact is a bottom sheet with method and note; at least one is needed, and a line under the note says so.
 - 20 bookings per page, with Previous and Next, in the same style as Notices.
 - Logging a contact doesn't remove the booking. It leaves the list when the store answers. If the booking no longer needs a follow-up when the BD saves the log (the store answered, or the customer cancelled), a message says so and nothing is recorded.
 
@@ -380,7 +389,7 @@ This is how V1.6.0 works on a computer. The backend is in production. Merchant O
 - **AC45** A booking has waited 13 hours: it shows in Follow-ups, longest wait first. When the store answers, it's gone after a refresh and the tab number goes down.
 - **AC84** With 27 bookings, Follow-ups shows 20, and Next shows the other 7. The tab shows 27.
 - **AC46** Call opens the phone app and WhatsApp opens a chat, both with the right number, the owner's login phone. "Last contact" doesn't change until Rizky logs it.
-- **AC47** Rizky logs "WhatsApp" without a note: it saves, the card shows the method and time, and the booking stays in the list. With both empty, Save can't be tapped.
+- **AC47** Rizky logs "WhatsApp" without a note: it saves, the card shows the method and time, and the booking stays in the list. With both empty, Save can't be tapped, and the line "Fill in at least one" shows.
 - **AC48** The store answers, or the customer cancels, while Rizky is on the phone. Rizky saves the log: a message says this booking no longer needs a follow-up, and nothing is recorded.
 - **AC49** Every notice type (list in the appendix) shows its text without being cut off, and its button opens the right service or store on the phone.
 - **AC50** After reading a notice, the number on the tab goes down.
@@ -461,6 +470,8 @@ Ops do both on the computer. Today, if a KTP photo is blurry, the BD isn't told.
 | 8 | If someone else saved the store, merchant documents or payout account first, saving is refused with a message and Refresh. The same goes for sending back and verifying | FR-493 |
 | 9 | "Signed" on the power of attorney is saved, and counts for the missing list | FR-494 |
 | 10 | Complete documents, and a service waiting to go live, show a clock when nothing is left for the BD to do | FR-494 |
+| 11 | A line in the merchant documents says that a number is typed again only to change it. An emptied field is saved empty | FR-496 |
+| 12 | The text for unlinking a place says what happens to the services | FR-495 |
 
 The filter **Waiting for verification** is on the computer only.
 
@@ -561,7 +572,7 @@ Only new texts are listed. Everything else reuses the V1.6.0 texts.
 | Password reset, message | Kata sandi sudah direset. | Password reset. | 密码已重置。 |
 | Link place, map button | Peta | Map | 地图 |
 | Private document refused | File tidak bisa diunggah. Maks. 10 MB, format JPG, PNG, WebP, atau PDF. | This file can't be uploaded. Max 10 MB, JPG, PNG, WebP or PDF. | 文件无法上传。每个不超过 10 MB，格式为 JPG、PNG、WebP 或 PDF。 |
-| Someone else saved first | Data ini sudah diubah orang lain. Muat ulang dulu. | This profile was changed by someone else. Please refresh. | 资料已被他人修改，请刷新。 |
+| Someone else saved first | Data ini sudah diubah orang lain. Muat ulang dulu. Isianmu di halaman ini akan hilang. | This profile was changed by someone else. Please refresh. What you typed on this page will be cleared. | 资料已被他人修改，请刷新。刷新后，你在这一页填的内容会清空。 |
 | Someone else saved first, button | Muat ulang | Refresh | 刷新 |
 | New store, responsible BD, hint | Pilih BD | Choose a BD | 选择 BD |
 | New store, no BD chosen | Pilih BD dulu. | Choose a BD first. | 请先选择负责 BD。 |
@@ -577,6 +588,15 @@ Only new texts are listed. Everything else reuses the V1.6.0 texts.
 | Place just linked by another store | Lokasi ini baru saja dihubungkan ke toko lain. Pilih lokasi lain. | Another store has just linked this place. Choose another one. | 这个场所刚被别的门店关联，请重新选择。 |
 | Payout account, other bank `[DEV]` | Bank lain / Nama bank | Other bank / Bank name | 其他银行 / 银行名 |
 | Company name, field `[DEV]` | Nama perusahaan | Company name | 公司名 |
+| Merchant documents, numbers already saved | Isi nomor lagi hanya kalau mau mengubahnya. | Type a number again only if you want to change it. | 要改号码才重新填写。 |
+| Unlink a place, text | {lokasi} tidak lagi terhubung dengan toko ini. Layanannya berubah jadi Menunggu tayang, lalu otomatis tayang lagi setelah kamu menghubungkan lokasi baru. | {place} will no longer be linked to this store. Its services change to Waiting to go live, then go live again automatically after you link a new place. | {场所} 不再和这家门店关联。服务会变成「待上架」，关联新场所后自动重新上架。 |
+| Confirm page, labels above the names | Toko / Lokasi | Store / Place | 门店 / 场所 |
+| Service photos, first photo | Sampul | Cover | 封面 |
+| Service photos, order | Tahan dan geser untuk mengatur urutan; foto pertama jadi sampul. | Hold and drag to reorder; the first photo is the cover. | 长按拖动调整顺序，第一张为封面。 |
+| Delete a variant, title | Hapus varian ini? | Delete this variant? | 删除这个规格？ |
+| Delete a variant, text | Nama dan harga {varian} akan hilang. | The name and prices of {variant} will be lost. | {规格} 的名称和价格会一起删除。 |
+| Delete a variant, buttons | Hapus / Batal | Delete / Cancel | 删除 / 取消 |
+| Log contact, nothing filled in | Isi minimal salah satu. | Fill in at least one. | 至少填一项。 |
 
 `[DEV]` "Please use a computer" was written when Merchant Ops was only in Chinese. Check that it exists in all three languages. The labels for the SIP-DRH expiry date, other bank, bank name and company name follow the live site if they are worded differently there. Under "Map and location both missing", three links use existing texts: Try again, Choose a place (back to the search) and Skip for now. The texts that mention Reset password must use the same name as the button on the store page.
 
@@ -614,6 +634,7 @@ Only new texts are listed. Everything else reuses the V1.6.0 texts.
 - **What counts as a change after sending back:** the existing check for changed fields leaves out store photos, the "Signed" tick and the payout account (except the holder name). Here they all count.
 - **"Signed" tick:** the backend stores only the scan of the power of attorney. Add the tick, or it is lost when an incomplete form is opened again.
 - **Two people editing:** store details and services have a version number, merchant documents and the payout account don't. Add one, and refuse a save based on an old version. Sending back and verifying must send the version too; today they only send the action. Check place info too.
+- **Emptied fields in merchant documents:** today a field that isn't sent keeps its old value. Saving must be able to tell "number not typed again" (keep it) from "field emptied" or "photo removed" (clear it).
 - **Linked place before pet-service details:** the place is linked correctly, but there is no call that returns it until the details are saved. Add one.
 - **Filter:** documents are stored encrypted and the store list doesn't read them. Store a separate "complete" mark for the filter.
 - **Follow-ups number:** the list comes in pages of 20 without a total. The tab needs a total.
@@ -664,3 +685,4 @@ Section numbers and question numbers in older rows are those of that day's versi
 | 2026-12-30 | Claude | From the UI draft: 11 new texts (§11). How the pin looks before it is set, where NIB shows, what the team lead's cards show, how the verification filter and the two windows work (FR-493, FR-495, FR-496, FR-520). No change to the business rules. |
 | 2026-12-30 | Claude | After the independent UI review: fields for another bank and for a company, how a saved account is changed, delisted services open read-only, Follow-ups has pages, custom dates stay visible, and ops' send back and verify also check for a newer version. "KTP name" is now "owner name" in the missing list. Three phone differences added (§8), three texts added and one removed (§11). |
 | 2026-12-30 | Claude | After the second UI review: rules that were only in the drawings or only in §11 are now in the features (company name, place just linked, Services tab before pet-service details, delisted services in the checklist, empty filter results), the notes for developers cover them, and AC78 to AC87 are added. |
+| 2026-12-30 | Hex / Claude | Hex's answers to the UI draft: saved numbers stay unless typed again and emptied fields are saved empty, the unlink text matches what the backend does, the browser asks for location when Link place opens, labels Store and Place on the confirm page, the "saved first" message warns that refreshing clears the page, service photos can be put in order, deleting a variant asks first (FR-493, FR-495 to FR-498). Added AC88 to AC93; AC47 and AC59 changed. |
