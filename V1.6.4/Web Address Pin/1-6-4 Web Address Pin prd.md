@@ -20,7 +20,7 @@ updated: 2026-12-30
 - **Source:** Hex's handoff "Web store address map pin (V1.6.4)" (2026-12-23). Albar decided the open points on 2026-12-28; Hex reviewed the logic on 2026-12-30.
 - **Decisions:** Hex's answers of 2026-12-30 are in §9 and written into the rules.
 - **Code baseline:** `petgo-platform` `origin/dev_1.6.2` (`b5b9e7108`, 2026-12-30), with the pin and live-price work merged. Production numbers are from 2026-12-23. Developers re-check on the 1.6.4 base branch.
-- **Numbering:** FR-499 to FR-503, AC1 to AC72. AC56 to AC72 were added later, so they aren't in order inside the sections.
+- **Numbering:** FR-499 to FR-503, AC1 to AC73. AC56 to AC73 were added later, so they aren't in order inside the sections.
 - **Markers:** `[DEV]` = dev to confirm.
 
 ## 1. Why
@@ -109,6 +109,8 @@ The field **Lokasi di peta** (Location on map) is the last field of the address 
 
 The field is always visible, so the form doesn't jump when a district is chosen.
 
+In the full form (account pages and cart, and editing at checkout), the five fields that are already required also get `*`: recipient name, phone, area, postcode and full address. Today only the short checkout form shows it. What is required doesn't change.
+
 **What the field shows**
 
 | State | Text | On tap |
@@ -147,6 +149,7 @@ The field is always visible, so the form doesn't jump when a district is chosen.
 - **AC8** New address: mark a pin before choosing any area, then choose Kelapa Gading → the pin stays, and no "area changed" text shows.
 - **AC9** Edit the phone number of an old Jakarta address without a pin → it can't be saved until a pin is added.
 - **AC10** Add an address with a pin on the web, then open it in App 1.6.2 → it shows as marked, and App checkout doesn't ask for a pin.
+- **AC73** Open the full address form → recipient name, phone, area, postcode and full address are marked `*`; saving with one of them empty is blocked as today.
 
 ### FR-500: Web map screen
 
@@ -566,3 +569,4 @@ The web store is in Indonesian and English. "App" = the same text as the V1.6.2 
 | 2026-12-30 | Claude | Independent review: map-failure cases completed (pinned address, switching address, heavy items without a Reguler price), notice order now includes areas we don't deliver to, saving states added, code facts corrected. Added AC66 to AC72. |
 | 2026-12-30 | Hex | Final. The UI draft is updated next. |
 | 2026-12-30 | Claude | Details set while updating the UI draft: how long the search message stays (FR-500), and the look of the pin notice during a map failure (FR-501). No rule changed. |
+| 2026-12-30 | Hex | Required fields of the full address form get `*`, like the short checkout form (FR-499, AC73). |
