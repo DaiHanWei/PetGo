@@ -1,6 +1,6 @@
 ---
 title: "Web Store Address Pin"
-status: draft
+status: final
 created: 2026-12-28
 updated: 2026-12-30
 ---
@@ -564,3 +564,4 @@ The web store is in Indonesian and English. "App" = the same text as the V1.6.2 
 | 2026-12-30 | Albar | After a look at staging: when the address form is opened by direct link on desktop, the map opens in a window over the page (FR-500, AC12, A10). |
 | 2026-12-30 | Hex / Claude | Logic review: Reguler allowed when the map can't load (H2, H3), "use my location" removed (H4), address search added (H5), Q1 to Q5 closed. §4 checked against `dev_1.6.2`. Google cost and AC56 to AC65 added; AC16 to AC18, AC20, AC32, AC33 and AC54 rewritten. |
 | 2026-12-30 | Claude | Independent review: map-failure cases completed (pinned address, switching address, heavy items without a Reguler price), notice order now includes areas we don't deliver to, saving states added, code facts corrected. Added AC66 to AC72. |
+| 2026-12-30 | Hex | Final. The UI draft is updated next. |
