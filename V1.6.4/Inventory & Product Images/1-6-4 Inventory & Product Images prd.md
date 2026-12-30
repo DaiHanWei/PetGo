@@ -531,7 +531,7 @@ None. All questions from the first draft were answered by Hex on 2026-12-30.
 
 ## 9. Copy (zh / en / id)
 
-New text only. Existing labels (Product, Variant, Actual stock, Purchase inbound, etc.) are reused. Rows from the first draft were checked by Albar (2026-12-22 and 23); rows marked ★ were added or changed on 2026-12-30 and their Indonesian still needs Albar's check.
+New text only. Existing labels (Product, Variant, Actual stock, Purchase inbound, etc.) are reused. Rows from the first draft were checked by Albar (2026-12-22 and 23); rows marked ★ were added or changed on 2026-12-30, and their Indonesian has been reviewed too (Hex, 2026-12-30).
 
 | Place | 中文 | English | Bahasa Indonesia |
 |---|---|---|---|
