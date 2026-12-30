@@ -16,7 +16,7 @@ updated: 2026-12-30
   4. Web checkout asks Lalamove for a live Sameday price when the address has a pin.
 - **Who it is for:** product (Albar, Hex), backend, web and App developers, design, QA, ops.
 - **Release:** V1.6.4 (date not set). Web store and backend, plus one line of text in the App address form (FR-499). No admin change.
-- **UI design:** visual draft, `ui-web-1-6-4-web-address-pin-integrated-v1.html` in the same folder. Updated on 2026-12-30 to match this PRD.
+- **UI design:** final (2026-12-30), `ui-web-1-6-4-web-address-pin-integrated-v1.html` in the same folder, 39 screens. One file per screen in `拆页-网页/`; start at `00-目录.html`.
 - **Source:** Hex's handoff "Web store address map pin (V1.6.4)" (2026-12-23). Albar decided the open points on 2026-12-28; Hex reviewed the logic on 2026-12-30.
 - **Decisions:** Hex's answers of 2026-12-30 are in §9 and written into the rules.
 - **Code baseline:** `petgo-platform` `origin/dev_1.6.2` (`b5b9e7108`, 2026-12-30), with the pin and live-price work merged. Production numbers are from 2026-12-23. Developers re-check on the 1.6.4 base branch.
@@ -574,3 +574,4 @@ The web store is in Indonesian and English. "App" = the same text as the V1.6.2 
 | 2026-12-30 | Claude | Details set while updating the UI draft: how long the search message stays (FR-500), and the look of the pin notice during a map failure (FR-501). No rule changed. |
 | 2026-12-30 | Hex | Required fields of the full address form get `*`, like the short checkout form (FR-499, AC73). |
 | 2026-12-30 | Hex | The helper text also shows outside the three cities; the pin stays optional there. The App gets the same text in this release (FR-499, AC4, AC74). |
+| 2026-12-30 | Hex | UI design final and split into one file per screen. |
